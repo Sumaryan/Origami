@@ -1,0 +1,74 @@
+/* ============================================================================
+   06-PRINT.CSS — Pratinjau lembar A4 & aturan cetak (@media print)
+   Catatan: Kertas fisik A4 memakai warna tinta hitam di atas putih (#FFFFFF).
+   ============================================================================ */
+
+/* ---------- Pratinjau lembar A4 di layar ---------- */
+.og-a4-wrap {
+  overflow-x: auto;
+  padding: var(--og-sp-5);
+  background: var(--og-paper-2);
+  border: 1px solid var(--og-line);
+  border-radius: var(--og-rad-sm);
+}
+.og-a4-sheet {
+  width: 210mm; max-width: 100%; min-height: 250mm;
+  margin: 0 auto; padding: 16mm 18mm;
+  background: #FFFFFF; color: #11161A;
+  border: 1px solid #C6CDD2; box-shadow: var(--og-elev-3);
+  font-size: 12px; line-height: 1.5;
+}
+.og-a4-sheet--landscape { width: 297mm; min-height: 185mm; }
+.og-a4-sheet h2, .og-a4-sheet h3, .og-a4-sheet th, .og-a4-sheet td, .og-a4-sheet p { color: #11161A; }
+.og-a4-kop {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-bottom: 10px; border-bottom: 3px double #11161A; margin-bottom: 14px;
+}
+.og-a4-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.og-a4-kpi > div { padding: 8px 10px; border: 1px solid #8D969E; border-radius: 3px; background: #F6F8F9; }
+.og-a4-kpi b { display: block; font-family: var(--og-font-display); font-size: 18px; color: #11161A; }
+.og-a4-kpi span { font-size: 11px; color: #3D474F; }
+.og-a4-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 11.5px; }
+.og-a4-table th, .og-a4-table td { border: 1px solid #8D969E; padding: 6px 8px; text-align: left; }
+.og-a4-table thead th { background: #EAEFF2; font-family: var(--og-font-mono); font-size: 10.5px; text-transform: uppercase; }
+.og-a4-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; text-align: center; }
+.og-a4-sign__space { height: 48px; }
+
+/* ---------- Aturan cetak ---------- */
+@media print {
+  :root, [data-theme] {
+    color-scheme: light !important;
+    --og-paper: #FFFFFF; --og-paper-2: #FFFFFF;
+    --og-sheet: #FFFFFF; --og-sheet-2: #F2F4F6;
+    --og-fold: #D3D9DE; --og-fold-bg: #FFFFFF;
+    --og-ink: #11161A; --og-ink-2: #3D474F; --og-ink-3: #4E5861;
+    --og-line: #B8C0C7; --og-control-border: #7D868E;
+    --og-primary: #1F5A43; --og-primary-strong: #153F2F; --og-primary-soft: #E6F0EB; --og-primary-ink: #153F2F; --og-on-primary: #FFFFFF;
+    --og-accent: #B8361F; --og-accent-strong: #9A2C18; --og-accent-soft: #FBEAE6; --og-accent-ink: #8E2815; --og-on-accent: #FFFFFF;
+    --og-danger: #B42D18; --og-danger-strong: #8E2815; --og-danger-soft: #FBEAE6; --og-danger-ink: #8E2815; --og-on-danger: #FFFFFF;
+    --og-success: #1F7A4F; --og-success-soft: #E6F2EC; --og-success-ink: #14532E;
+    --og-warning: #8C5200; --og-warning-soft: #FBF1DB; --og-warning-ink: #6B3F00;
+    --og-info: #194A80; --og-info-soft: #E6EFF8; --og-info-ink: #194A80;
+    --og-violet: #4A3592; --og-violet-soft: #EEEAF8; --og-violet-ink: #4A3592; --og-on-violet: #FFFFFF;
+  }
+  body { background: #FFFFFF !important; color: #11161A !important; padding: 0 !important; }
+  .og-sidebar, .og-topbar, .og-bottomnav, .og-scrim, .og-toasts, .og-no-print, dialog { display: none !important; }
+  .og-frame, .og-app, .og-main, .og-content {
+    display: block !important; border: 0 !important; box-shadow: none !important;
+    padding: 0 !important; margin: 0 !important; max-width: none !important; background: #FFFFFF !important;
+  }
+  .og-card { box-shadow: none !important; break-inside: avoid; }
+  body.og-print-a4 .og-page > *:not(#laporanA4) { display: none !important; }
+  body.og-print-a4 #laporanA4 {
+    border: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  body.og-print-a4 #laporanA4::after { display: none !important; }
+  body.og-print-a4 #laporanA4 > *:not(.og-a4-wrap) { display: none !important; }
+  body.og-print-a4 .og-a4-wrap { padding: 0 !important; border: 0 !important; background: none !important; overflow: visible !important; }
+  body.og-print-a4 .og-a4-sheet {
+    width: 100% !important; min-height: 0 !important;
+    border: 0 !important; box-shadow: none !important; padding: 0 !important;
+  }
+}

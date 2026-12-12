@@ -1,0 +1,451 @@
+/* ============================================================================
+   00-TOKENS.CSS — Variabel desain Origami UI Kit v1.0
+   ----------------------------------------------------------------------------
+   Isi: skala non-warna (:root), 4 tema warna ([data-theme]), kerapatan
+   ([data-density]) dan layout ([data-layout]).
+   Semua nama token WAJIB sama di setiap tema (dicek oleh tools/audit-html.js).
+   Pasangan warna dicek kontrasnya oleh tools/audit-kontras.js.
+   Di Google Apps Script: salin berkas ini ke Tema.html (dibungkus <style>).
+   ============================================================================ */
+
+/* ---------- Token umum (tidak bergantung tema) ---------- */
+:root {
+  color-scheme: light;
+
+  /* Spasi (kelipatan 4px) */
+  --og-sp-1: 4px;  --og-sp-2: 8px;  --og-sp-3: 12px; --og-sp-4: 16px;
+  --og-sp-5: 20px; --og-sp-6: 24px; --og-sp-8: 32px; --og-sp-10: 40px; --og-sp-12: 48px;
+
+  /* Tipografi */
+  --og-font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --og-font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --og-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --og-fs-2xs: 11px; --og-fs-xs: 12px; --og-fs-sm: 13px; --og-fs-md: 14px;
+  --og-fs-lg: 16px;  --og-fs-xl: 19px; --og-fs-2xl: 24px; --og-fs-3xl: 32px; --og-fs-4xl: 40px;
+
+  /* Radius: Origami bersudut tegas */
+  --og-rad-xs: 3px; --og-rad-sm: 6px; --og-rad-md: 10px; --og-rad-lg: 14px; --og-rad-pill: 999px;
+
+  /* Ukuran lipatan kertas (dog-ear) */
+  --og-fold-size: 24px;
+  --og-fold-size-sm: 12px;
+
+  /* Elevasi (warna bayangan mengikuti tema lewat --og-shadow-rgb) */
+  --og-elev-0: none;
+  --og-elev-1: 0 1px 2px rgb(var(--og-shadow-rgb) / .08), 0 1px 0 rgb(var(--og-shadow-rgb) / .04);
+  --og-elev-2: 0 2px 6px rgb(var(--og-shadow-rgb) / .08), 0 1px 2px rgb(var(--og-shadow-rgb) / .06);
+  --og-elev-3: 0 10px 28px rgb(var(--og-shadow-rgb) / .14), 0 2px 6px rgb(var(--og-shadow-rgb) / .08);
+  --og-elev-4: 0 22px 52px rgb(var(--og-shadow-rgb) / .26), 0 4px 12px rgb(var(--og-shadow-rgb) / .12);
+
+  /* Gerak */
+  --og-dur: 160ms;
+  --og-ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* Lapisan z-index */
+  --og-z-sticky: 10; --og-z-nav: 30; --og-z-mobile-nav: 40; --og-z-popover: 60;
+  --og-z-drawer: 80; --og-z-modal: 90; --og-z-toast: 150;
+
+  /* Pola garis grafik (jenis garis tidak hanya bergantung warna) */
+  --og-dash-1: none; --og-dash-2: 7 4; --og-dash-3: 2 4;
+  --og-dash-4: 10 4 2 4; --og-dash-5: 1 5; --og-dash-6: 14 5;
+
+  /* Lebar sidebar & tinggi topbar */
+  --og-side-w: 248px;
+  --og-topbar-h: 64px;
+
+  /* Kerapatan bawaan: nyaman */
+  --og-pad-card: 18px 20px;
+  --og-pad-cell: 11px 14px;
+  --og-gap: 16px;
+  --og-pad-x: 28px;
+  --og-pad-page: 24px var(--og-pad-x);
+}
+
+/* ---------- Kerapatan ringkas ---------- */
+[data-density="compact"] {
+  --og-pad-card: 12px 14px;
+  --og-pad-cell: 7px 10px;
+  --og-gap: 10px;
+  --og-pad-x: 18px;
+  --og-pad-page: 16px var(--og-pad-x);
+}
+
+/* ---------- Layout sasis (bawaan) vs layar penuh ---------- */
+:root, [data-layout="chassis"] {
+  --og-frame-pad: 20px;
+  --og-frame-max: 1480px;
+  --og-frame-rad: var(--og-rad-lg);
+  --og-frame-border: 1px;
+  --og-frame-shadow: var(--og-elev-3);
+}
+[data-layout="full"] {
+  --og-frame-pad: 0px;
+  --og-frame-max: none;
+  --og-frame-rad: 0px;
+  --og-frame-border: 0px;
+  --og-frame-shadow: none;
+}
+
+/* ============================================================================
+   TEMA 1 (BAWAAN): MOMIJI — abu kertas, hijau hutan, merah kesemek, lavender
+   ============================================================================ */
+:root,
+[data-theme="momiji"] {
+  color-scheme: light;
+  --og-paper: #ECEFF1;
+  --og-paper-2: #F5F7F8;
+  --og-sheet: #FAFBFB;
+  --og-sheet-2: #F1F3F5;
+  --og-fold: #D3D9DE;
+  --og-fold-bg: var(--og-paper);
+  --og-line: #D5DADE;
+  --og-control-border: #7D868E;
+  --og-field-bg: #FFFFFF;
+  --og-ink: #1C2227;
+  --og-ink-2: #4E5861;
+  --og-ink-3: #5A646D;
+
+  --og-primary: #1F5A43;
+  --og-primary-strong: #153F2F;
+  --og-primary-soft: #DCEBE3;
+  --og-primary-ink: #1A4D39;
+  --og-on-primary: #FFFFFF;
+
+  --og-accent: #E0482F;
+  --og-accent-strong: #B8361F;
+  --og-accent-soft: #FBE3DD;
+  --og-accent-ink: #9A2C18;
+  --og-on-accent: #FFFFFF;
+
+  --og-violet: #8F78D6;
+  --og-violet-soft: #E6E0F8;
+  --og-violet-ink: #4A3592;
+  --og-on-violet: #120A2A;
+
+  --og-success: #1F7A4F;  --og-success-soft: #D9EFE3;  --og-success-ink: #14532E;
+  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-danger:  #D13F27;  --og-danger-strong: #B42D18;  --og-danger-soft:  #FBE3DD;  --og-danger-ink:  #8E2815;  --og-on-danger: #FFFFFF;
+  --og-info:    #2563A8;  --og-info-soft:    #DCE9F7;  --og-info-ink:    #194A80;
+
+  --og-focus: #1F5A43;
+  --og-focus-dark: #F5C76B;
+
+  --og-c1: #1F5A43; --og-c2: #E0482F; --og-c3: #8F78D6;
+  --og-c4: #2563A8; --og-c5: #B26A00; --og-c6: #4E5861;
+
+  --og-st-hadir-bg: #D9EFE3; --og-st-hadir-ink: #14532E;
+  --og-st-izin-bg:  #DCE9F7; --og-st-izin-ink:  #194A80;
+  --og-st-sakit-bg: #FBEBCB; --og-st-sakit-ink: #6B3F00;
+  --og-st-alpa-bg:  #FBE3DD; --og-st-alpa-ink:  #8E2815;
+  --og-st-libur-bg: #E4E8EB; --og-st-libur-ink: #2F3840;
+
+  --og-heat-0: #E3E8EB; --og-heat-1: #CFE3D8; --og-heat-2: #8FC2A6;
+  --og-heat-3: #4F9272; --og-heat-4: #1F5A43;
+
+  --og-side-bg: #F5F7F8;
+  --og-side-hover: var(--og-sheet-2);
+  --og-side-line: var(--og-line);
+  --og-side-ink: #1C2227;
+  --og-side-ink-2: #4E5861;
+  --og-ribbon-bg: #1F5A43;
+  --og-ribbon-tab: #E0482F;
+  --og-on-ribbon: #FFFFFF;
+
+  --og-dark-surface: #16322A;
+  --og-on-dark: #F1F6F3;
+
+  --og-shadow-rgb: 28 40 48;
+  --og-pat: rgb(255 255 255 / .45);
+  --og-backdrop: rgb(18 26 31 / .55);
+}
+
+/* ============================================================================
+   TEMA 2: NILA — indigo, amber, lavender
+   ============================================================================ */
+[data-theme="nila"] {
+  color-scheme: light;
+  --og-paper: #ECEEF6;
+  --og-paper-2: #F6F7FB;
+  --og-sheet: #FBFBFE;
+  --og-sheet-2: #F0F1F8;
+  --og-fold: #D2D6EA;
+  --og-fold-bg: var(--og-paper);
+  --og-line: #D6D9EA;
+  --og-control-border: #7A80A0;
+  --og-field-bg: #FFFFFF;
+  --og-ink: #1A1D33;
+  --og-ink-2: #4A4F6E;
+  --og-ink-3: #565C7B;
+
+  --og-primary: #3F4BA8;
+  --og-primary-strong: #2B3580;
+  --og-primary-soft: #E0E3F6;
+  --og-primary-ink: #353F96;
+  --og-on-primary: #FFFFFF;
+
+  --og-accent: #C46F00;
+  --og-accent-strong: #965100;
+  --og-accent-soft: #FDECCB;
+  --og-accent-ink: #6B3A00;
+  --og-on-accent: #FFFFFF;
+
+  --og-violet: #8E6FD8;
+  --og-violet-soft: #E8E0F9;
+  --og-violet-ink: #4A3592;
+  --og-on-violet: #120A2A;
+
+  --og-success: #1F7A4F;  --og-success-soft: #D9EFE3;  --og-success-ink: #14532E;
+  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-danger:  #CC3B5A;  --og-danger-strong: #B02342;  --og-danger-soft:  #FBE1E7;  --og-danger-ink:  #8A1D3B;  --og-on-danger: #FFFFFF;
+  --og-info:    #1F7F96;  --og-info-soft:    #D8EEF3;  --og-info-ink:    #124F5E;
+
+  --og-focus: #3F4BA8;
+  --og-focus-dark: #F5C76B;
+
+  --og-c1: #3F4BA8; --og-c2: #C46F00; --og-c3: #8E6FD8;
+  --og-c4: #1F7F96; --og-c5: #CC3B5A; --og-c6: #4A4F6E;
+
+  --og-st-hadir-bg: #D9EFE3; --og-st-hadir-ink: #14532E;
+  --og-st-izin-bg:  #D8EEF3; --og-st-izin-ink:  #124F5E;
+  --og-st-sakit-bg: #FBEBCB; --og-st-sakit-ink: #6B3F00;
+  --og-st-alpa-bg:  #FBE1E7; --og-st-alpa-ink:  #8A1D3B;
+  --og-st-libur-bg: #E4E6F0; --og-st-libur-ink: #2F334D;
+
+  --og-heat-0: #E4E6F0; --og-heat-1: #D2D6F0; --og-heat-2: #9AA3DD;
+  --og-heat-3: #5F6BC0; --og-heat-4: #3F4BA8;
+
+  --og-side-bg: #F6F7FB;
+  --og-side-hover: var(--og-sheet-2);
+  --og-side-line: var(--og-line);
+  --og-side-ink: #1A1D33;
+  --og-side-ink-2: #4A4F6E;
+  --og-ribbon-bg: #3F4BA8;
+  --og-ribbon-tab: #E8A02A;
+  --og-on-ribbon: #FFFFFF;
+
+  --og-dark-surface: #1E2354;
+  --og-on-dark: #F0F1FA;
+
+  --og-shadow-rgb: 26 29 51;
+  --og-pat: rgb(255 255 255 / .45);
+  --og-backdrop: rgb(20 22 44 / .55);
+}
+
+/* ============================================================================
+   TEMA 3: SAKURA — plum, mawar, sage
+   ============================================================================ */
+[data-theme="sakura"] {
+  color-scheme: light;
+  --og-paper: #F4EDF0;
+  --og-paper-2: #FAF6F8;
+  --og-sheet: #FFFBFC;
+  --og-sheet-2: #F6EEF2;
+  --og-fold: #E4D3DC;
+  --og-fold-bg: var(--og-paper);
+  --og-line: #E2D4DB;
+  --og-control-border: #8A7480;
+  --og-field-bg: #FFFFFF;
+  --og-ink: #2A1B25;
+  --og-ink-2: #5C4655;
+  --og-ink-3: #675060;
+
+  --og-primary: #6B2D5C;
+  --og-primary-strong: #4A1D40;
+  --og-primary-soft: #F1DFEC;
+  --og-primary-ink: #5E2551;
+  --og-on-primary: #FFFFFF;
+
+  --og-accent: #D6456B;
+  --og-accent-strong: #B0284D;
+  --og-accent-soft: #FBE0E7;
+  --og-accent-ink: #8A1D3B;
+  --og-on-accent: #FFFFFF;
+
+  --og-violet: #8E6FD8;
+  --og-violet-soft: #E8E0F9;
+  --og-violet-ink: #4A3592;
+  --og-on-violet: #120A2A;
+
+  --og-success: #2E7D55;  --og-success-soft: #DCEFE3;  --og-success-ink: #17532F;
+  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-danger:  #CF3A4E;  --og-danger-strong: #B3261E;  --og-danger-soft:  #FBE1E4;  --og-danger-ink:  #8A1D2C;  --og-on-danger: #FFFFFF;
+  --og-info:    #2F6F8C;  --og-info-soft:    #DAEAF1;  --og-info-ink:    #174A60;
+
+  --og-focus: #6B2D5C;
+  --og-focus-dark: #F5C76B;
+
+  --og-c1: #6B2D5C; --og-c2: #D6456B; --og-c3: #8E6FD8;
+  --og-c4: #2F6F8C; --og-c5: #B26A00; --og-c6: #5C4655;
+
+  --og-st-hadir-bg: #DCEFE3; --og-st-hadir-ink: #17532F;
+  --og-st-izin-bg:  #DAEAF1; --og-st-izin-ink:  #174A60;
+  --og-st-sakit-bg: #FBEBCB; --og-st-sakit-ink: #6B3F00;
+  --og-st-alpa-bg:  #FBE1E4; --og-st-alpa-ink:  #8A1D2C;
+  --og-st-libur-bg: #EAE2E6; --og-st-libur-ink: #3A2A34;
+
+  --og-heat-0: #EAE2E6; --og-heat-1: #EBCFE3; --og-heat-2: #C98FBA;
+  --og-heat-3: #9A5088; --og-heat-4: #6B2D5C;
+
+  --og-side-bg: #FAF6F8;
+  --og-side-hover: var(--og-sheet-2);
+  --og-side-line: var(--og-line);
+  --og-side-ink: #2A1B25;
+  --og-side-ink-2: #5C4655;
+  --og-ribbon-bg: #6B2D5C;
+  --og-ribbon-tab: #D6456B;
+  --og-on-ribbon: #FFFFFF;
+
+  --og-dark-surface: #3A1633;
+  --og-on-dark: #F9EEF5;
+
+  --og-shadow-rgb: 42 27 37;
+  --og-pat: rgb(255 255 255 / .45);
+  --og-backdrop: rgb(36 20 31 / .55);
+}
+
+/* ============================================================================
+   TEMA 4: SUMI — mode gelap (tinta hitam)
+   ============================================================================ */
+[data-theme="sumi"] {
+  color-scheme: dark;
+
+  --og-paper: #121517;
+  --og-paper-2: #171B1E;
+  --og-sheet: #1B2024;
+  --og-sheet-2: #232A2F;
+  --og-fold: #2E373D;
+  --og-fold-bg: var(--og-paper);
+  --og-line: #2E373D;
+  --og-control-border: #7C8790;
+  --og-field-bg: #141A1D;
+  --og-ink: #ECEFF1;
+  --og-ink-2: #B4BEC6;
+  --og-ink-3: #9AA6AF;
+
+  --og-primary: #4FB585;
+  --og-primary-strong: #6FCB9F;
+  --og-primary-soft: #1E3A2D;
+  --og-primary-ink: #7FD3A9;
+  --og-on-primary: #0B1E15;
+
+  --og-accent: #FF7A5C;
+  --og-accent-strong: #E85D40;
+  --og-accent-soft: #3A211B;
+  --og-accent-ink: #FFA894;
+  --og-on-accent: #1A0703;
+
+  --og-violet: #A58FF0;
+  --og-violet-soft: #2B2548;
+  --og-violet-ink: #C9BBFF;
+  --og-on-violet: #1B1238;
+
+  --og-success: #5CC48D;  --og-success-soft: #1B3328;  --og-success-ink: #9BE3BC;
+  --og-warning: #F0A93B;  --og-warning-soft: #3A2D14;  --og-warning-ink: #F7CB84;
+  --og-danger:  #FF7A5C;  --og-danger-strong: #F26457;  --og-danger-soft:  #3A211B;  --og-danger-ink:  #FFA894;  --og-on-danger: #1A0504;
+  --og-info:    #6AA9EE;  --og-info-soft:    #1B2D44;  --og-info-ink:    #A5CBF6;
+
+  --og-focus: #7FD3A9;
+  --og-focus-dark: #F5C76B;
+
+  --og-c1: #4FB585; --og-c2: #FF7A5C; --og-c3: #A58FF0;
+  --og-c4: #6AA9EE; --og-c5: #F0A93B; --og-c6: #B4BEC6;
+
+  --og-st-hadir-bg: #1B3328; --og-st-hadir-ink: #9BE3BC;
+  --og-st-izin-bg:  #1B2D44; --og-st-izin-ink:  #A5CBF6;
+  --og-st-sakit-bg: #3A2D14; --og-st-sakit-ink: #F7CB84;
+  --og-st-alpa-bg:  #3A211B; --og-st-alpa-ink:  #FFA894;
+  --og-st-libur-bg: #2A3238; --og-st-libur-ink: #D3DAE0;
+
+  --og-heat-0: #262E33; --og-heat-1: #20392E; --og-heat-2: #2C6B50;
+  --og-heat-3: #3C9470; --og-heat-4: #6FCB9F;
+
+  --og-side-bg: #171B1E;
+  --og-side-hover: var(--og-sheet-2);
+  --og-side-line: var(--og-line);
+  --og-side-ink: #ECEFF1;
+  --og-side-ink-2: #B4BEC6;
+  --og-ribbon-bg: #2C6B50;
+  --og-ribbon-tab: #FF7A5C;
+  --og-on-ribbon: #FFFFFF;
+
+  --og-dark-surface: #0C0F11;
+  --og-on-dark: #ECEFF1;
+
+  --og-shadow-rgb: 0 0 0;
+  --og-pat: rgb(0 0 0 / .4);
+  --og-backdrop: rgb(0 0 0 / .65);
+}
+
+/* ============================================================================
+   TEMA 5: WASHI — kertas krem hangat, sidebar arang, teal, & terakota
+   ============================================================================ */
+[data-theme="washi"] {
+  color-scheme: light;
+
+  --og-paper: #F2EDE4;
+  --og-paper-2: #F7F3EC;
+  --og-sheet: #FBF9F4;
+  --og-sheet-2: #EFE9DF;
+  --og-fold: #DDD4C6;
+  --og-fold-bg: var(--og-paper);
+  --og-line: #DCD3C5;
+  --og-control-border: #7A7065;
+  --og-field-bg: #FFFFFF;
+  --og-ink: #26211E;
+  --og-ink-2: #574E47;
+  --og-ink-3: #635951;
+
+  --og-primary: #18686F;
+  --og-primary-strong: #114E54;
+  --og-primary-soft: #DBEBE9;
+  --og-primary-ink: #125056;
+  --og-on-primary: #FFFFFF;
+
+  --og-accent: #D65532;
+  --og-accent-strong: #BA4222;
+  --og-accent-soft: #F9E4DB;
+  --og-accent-ink: #942F14;
+  --og-on-accent: #FFFFFF;
+
+  --og-violet: #6E5F7B;
+  --og-violet-soft: #EAE4F0;
+  --og-violet-ink: #4B3C59;
+  --og-on-violet: #FFFFFF;
+
+  --og-success: #1F7A4F;  --og-success-soft: #DBEBE3;  --og-success-ink: #14532E;
+  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-danger:  #C83A28;  --og-danger-strong: #AD2A1A;  --og-danger-soft:  #FBE2DE;  --og-danger-ink:  #892114;  --og-on-danger: #FFFFFF;
+  --og-info:    #1E6B8A;  --og-info-soft:    #DCECF2;  --og-info-ink:    #134A61;
+
+  --og-focus: #18686F;
+  --og-focus-dark: #F5C76B;
+
+  --og-c1: #18686F; --og-c2: #D65532; --og-c3: #6E5F7B;
+  --og-c4: #1E6B8A; --og-c5: #B26A00; --og-c6: #574E47;
+
+  --og-st-hadir-bg: #DBEBE3; --og-st-hadir-ink: #14532E;
+  --og-st-izin-bg:  #DCECF2; --og-st-izin-ink:  #134A61;
+  --og-st-sakit-bg: #FBEBCB; --og-st-sakit-ink: #6B3F00;
+  --og-st-alpa-bg:  #FBE2DE; --og-st-alpa-ink:  #892114;
+  --og-st-libur-bg: #E5DED4; --og-st-libur-ink: #38302B;
+
+  --og-heat-0: #E5DED4; --og-heat-1: #CBE0DD; --og-heat-2: #87B9B5;
+  --og-heat-3: #458E8C; --og-heat-4: #18686F;
+
+  --og-side-bg: #2E2926;
+  --og-side-hover: #3D3632;
+  --og-side-line: #49413C;
+  --og-side-ink: #F5F0E8;
+  --og-side-ink-2: #C8BEB3;
+  --og-ribbon-bg: #BA4222;
+  --og-ribbon-tab: #E8924F;
+  --og-on-ribbon: #FFFFFF;
+
+  --og-dark-surface: #26211E;
+  --og-on-dark: #F5F0E8;
+
+  --og-shadow-rgb: 46 38 32;
+  --og-pat: rgb(255 255 255 / .45);
+  --og-backdrop: rgb(30 24 20 / .58);
+}
+

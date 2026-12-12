@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     gas/Index.html — Template Siap Pakai Origami UI Kit untuk Google Apps Script
+     Di Apps Script: buat Tema.html (<style>isi 00-tokens.css</style>),
+     Gaya.html (<style>isi 01..06.css</style>), dan Skrip.html (<script>origami.js</script>).
+     ========================================================================== -->
+<html lang="id" data-theme="<?= typeof temaAwal !== 'undefined' ? temaAwal : 'momiji' ?>"<?= (typeof temaDariUrl !== 'undefined' && temaDariUrl) ? ' data-theme-url="1"' : '' ?> data-layout="<?= typeof layoutAwal !== 'undefined' ? layoutAwal : 'full' ?>"<?= (typeof layoutDariUrl !== 'undefined' && layoutDariUrl) ? ' data-layout-url="1"' : '' ?> data-density="comfortable" data-nav-style="ribbon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Origami Workspace — Google Apps Script</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <?!= include('Tema'); ?>
+  <?!= include('Gaya'); ?>
+</head>
+<body>
+  <!-- Sprite ikon minimal untuk notifikasi toast OG.toast() -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v5M12 17.5v.5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </defs>
+  </svg>
+  <div class="og-frame">
+    <header class="og-topbar" role="banner">
+      <strong class="og-brand__name">ORIGAMI · GAS</strong>
+      <div class="og-topbar__tools">
+        <div class="og-popover-anchor">
+          <button type="button" class="og-btn og-btn--sm" data-popover="popGasTampilan" aria-expanded="false" aria-controls="popGasTampilan" aria-label="Pengaturan tampilan">
+            <svg class="og-icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+            <span class="og-btn__text">Tampilan</span>
+          </button>
+          <div class="og-popover" id="popGasTampilan" role="dialog" aria-label="Pengaturan tampilan" hidden>
+            <div class="og-popover__group">
+              <p class="og-popover__title">Tema warna</p>
+              <div class="og-btn-group" role="group" aria-label="Pilih tema" style="flex-wrap:wrap">
+                <button type="button" class="og-btn og-btn--xs" data-set-theme="momiji" aria-pressed="true">Momiji</button>
+                <button type="button" class="og-btn og-btn--xs" data-set-theme="nila" aria-pressed="false">Nila</button>
+                <button type="button" class="og-btn og-btn--xs" data-set-theme="sakura" aria-pressed="false">Sakura</button>
+                <button type="button" class="og-btn og-btn--xs" data-set-theme="sumi" aria-pressed="false">Sumi</button>
+                <button type="button" class="og-btn og-btn--xs" data-set-theme="washi" aria-pressed="false">Washi</button>
+              </div>
+            </div>
+            <div class="og-popover__group">
+              <p class="og-popover__title">Layout</p>
+              <div class="og-btn-group" role="group" aria-label="Pilih layout">
+                <button type="button" class="og-btn og-btn--xs" data-set-layout="chassis" aria-pressed="false">Sasis</button>
+                <button type="button" class="og-btn og-btn--xs" data-set-layout="full" aria-pressed="true">Layar Penuh</button>
+              </div>
+            </div>
+            <div class="og-popover__group">
+              <p class="og-popover__title">Kerapatan</p>
+              <div class="og-btn-group" role="group" aria-label="Pilih kerapatan">
+                <button type="button" class="og-btn og-btn--xs" data-set-density="comfortable" aria-pressed="true">Nyaman</button>
+                <button type="button" class="og-btn og-btn--xs" data-set-density="compact" aria-pressed="false">Ringkas</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="og-content">
+      <section class="og-stack og-stack--lg">
+        <header class="og-page__head">
+          <div>
+            <h1 class="og-page__title">Ruang Kerja Apps Script</h1>
+            <p class="og-page__sub">Contoh integrasi Origami UI Kit dengan <code>google.script.run</code></p>
+          </div>
+          <button type="button" class="og-btn og-btn--sm" id="btnMuatServer">Muat Ringkasan Server</button>
+        </header>
+
+        <div class="og-grid">
+          <article class="og-card og-card--fold og-metric og-span-3">
+            <p class="og-metric__label"><b>01</b> // Anggota Aktif</p>
+            <p class="og-metric__value" id="mAnggota">128</p>
+          </article>
+          <article class="og-card og-card--fold og-metric og-span-3">
+            <p class="og-metric__label"><b>02</b> // Penyelesaian</p>
+            <p class="og-metric__value" id="mSelesai">94,6%</p>
+          </article>
+          <article class="og-card og-card--fold og-metric og-span-3">
+            <p class="og-metric__label"><b>03</b> // Menunggu Tinjau</p>
+            <p class="og-metric__value" id="mTinjau">12</p>
+          </article>
+          <article class="og-card og-card--fold og-metric og-span-3">
+            <p class="og-metric__label"><b>04</b> // Laporan Arsip</p>
+            <p class="og-metric__value" id="mLaporan">342</p>
+          </article>
+
+          <section class="og-card og-card--fold og-span-12">
+            <header class="og-card__head"><h2 class="og-card__title">Kirim Usulan Contoh ke Server GAS</h2></header>
+            <form id="gasForm" class="og-form-grid">
+              <div class="og-field">
+                <label class="og-label" for="gasJudul">Judul Usulan</label>
+                <input class="og-input" id="gasJudul" type="text" required placeholder="Mis. Rekap Arsip Desember 2026">
+              </div>
+              <div class="og-field">
+                <label class="og-label" for="gasUnit">Unit</label>
+                <select class="og-select" id="gasUnit">
+                  <option value="Operasional">Operasional</option>
+                  <option value="Keuangan">Keuangan</option>
+                  <option value="Layanan">Layanan</option>
+                </select>
+              </div>
+              <div class="og-span-all og-row og-row--end">
+                <button type="submit" class="og-btn og-btn--primary">Kirim ke Server</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="og-toasts" id="ogToasts" popover="manual" aria-live="polite" aria-atomic="false"></div>
+
+  <?!= include('Skrip'); ?>
+  <script>
+    (function () {
+      var btn = document.getElementById('btnMuatServer');
+      var form = document.getElementById('gasForm');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (window.google && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler(function (d) {
+                document.getElementById('mAnggota').textContent = d.anggotaAktif;
+                document.getElementById('mSelesai').textContent = d.tingkatPenyelesaian;
+                document.getElementById('mTinjau').textContent = d.menungguTinjauan;
+                document.getElementById('mLaporan').textContent = d.laporanTersimpan;
+                OG.toast('Ringkasan diperbarui dari Apps Script.', { type: 'success' });
+              })
+              .withFailureHandler(function (err) { OG.toast(err.message, { type: 'danger' }); })
+              .ambilRingkasanDummy();
+          } else {
+            OG.toast('Mode pratinjau lokal (di luar Apps Script).', { type: 'info' });
+          }
+        });
+      }
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var payload = {
+            judul: document.getElementById('gasJudul').value,
+            unit: document.getElementById('gasUnit').value
+          };
+          if (window.google && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler(function (res) { OG.toast(res.pesan, { type: 'success' }); form.reset(); })
+              .withFailureHandler(function (err) { OG.toast(err.message, { type: 'danger' }); })
+              .simpanUsulanDummy(payload);
+          } else {
+            OG.toast('Simulasi lokal: "' + payload.judul + '" diterima.', { type: 'success' });
+            form.reset();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
