@@ -1,5 +1,5 @@
 /* ============================================================================
-   03-COMPONENTS.CSS — Komponen Origami v1.1 (kartu, tombol, badge, formulir,
+   03-COMPONENTS.CSS — Komponen Origami v1.1.1 (kartu, tombol, badge, formulir,
    tabel, tab, akordeon, menu, popover, dokumen, kalender, tema)
    ============================================================================ */
 
@@ -118,6 +118,8 @@
   --btn-fold-bg: var(--og-sheet);
 }
 .og-savebar .og-btn { --btn-fold-bg: var(--og-dark-surface); }
+.og-savebar .og-btn--primary { --btn-bg: var(--og-on-dark); --btn-fg: var(--og-dark-surface); }
+.og-savebar .og-btn--primary:hover { background: var(--og-on-dark); filter: brightness(.93); }
 .og-danger-zone .og-btn { --btn-fold-bg: var(--og-danger-soft); }
 .og-bulkbar .og-btn { --btn-fold-bg: var(--og-primary-soft); }
 .og-dialog__head .og-btn, .og-dialog__foot .og-btn, .og-dropzone .og-btn { --btn-fold-bg: var(--og-sheet-2); }
@@ -527,7 +529,7 @@
 }
 .og-tab:hover { color: var(--og-ink); background: var(--og-sheet-2); }
 .og-tab[aria-selected="true"] { color: var(--og-primary-ink); background: var(--og-primary-soft); }
-.og-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--og-ribbon-tab); }
+.og-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--og-primary); }
 .og-tabpanel { padding-top: var(--og-sp-4); }
 
 /* ---------- Akordeon ---------- */
@@ -606,6 +608,11 @@
   padding: 12px 16px 28px; background: var(--og-dark-surface); color: var(--og-on-dark);
   display: flex; align-items: center; justify-content: space-between;
 }
+.og-profile-pop__eyebrow { color: var(--og-on-dark); }
+.og-profile-pop__banner .og-badge--approved {
+  background: var(--og-on-dark); color: var(--og-dark-surface); border-color: var(--og-on-dark);
+}
+.og-profile-pop__name { font-size: var(--og-fs-md); }
 .og-profile-pop__body { padding: 0 16px 14px; margin-top: -22px; position: relative; display: flex; flex-direction: column; gap: 10px; }
 .og-profile-pop__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
 .og-profile-pop__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -631,10 +638,10 @@
     position: fixed;
     right: 12px;
     left: 12px;
-    top: calc(var(--og-topbar-h) + 8px);
+    top: calc(var(--og-topbar-h) + var(--og-frame-pad) + 6px);
     width: auto;
     max-width: none;
-    max-height: calc(100dvh - var(--og-topbar-h) - 82px);
+    max-height: calc(100dvh - var(--og-topbar-h) - var(--og-frame-pad) - 76px);
     overflow-y: auto;
   }
 }
@@ -781,11 +788,16 @@
 }
 .og-cal__pill--accent { background: var(--og-accent-soft); color: var(--og-accent-ink); border-left-color: var(--og-accent-strong); }
 .og-cal__pill--violet { background: var(--og-violet-soft); color: var(--og-violet-ink); border-left-color: var(--og-violet); }
+.og-cal__dots { display: none; gap: 3px; margin-top: auto; flex-wrap: wrap; }
+.og-cal__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--og-primary); }
+.og-cal__dot--accent { background: var(--og-accent-strong); }
+.og-cal__dot--violet { background: var(--og-violet); }
 .og-cal--mini .og-cal__day { min-height: 36px; align-items: center; justify-content: center; padding: 2px; }
 .og-cal--mini .og-cal__num { align-self: center; }
 @media (max-width: 640px) {
-  .og-cal__day { min-height: 54px; padding: 4px; }
-  .og-cal__pill { font-size: 9.5px; padding: 1px 3px; }
+  .og-cal__day { min-height: 50px; padding: 4px; }
+  .og-cal__pill, .og-cal__more { display: none; }
+  .og-cal__dots { display: flex; }
 }
 .og-agenda-item {
   display: flex; gap: var(--og-sp-3); align-items: flex-start; padding: 10px 12px;
@@ -815,7 +827,7 @@
 .og-notif-item:last-child { border-bottom: 0; }
 .og-notif-item.is-unread { background: var(--og-primary-soft); }
 
-/* ---------- Fitur Produksi v1.1: Dokumen Rahasia, Lampiran, Kalender 3-Mode, Stepper, Copy Field, PIN, A4 ---------- */
+/* ---------- Fitur Produksi v1.1.1: Dokumen Rahasia, Lampiran, Kalender 3-Mode, Stepper, Copy Field, PIN, A4 ---------- */
 .og-check-banner {
   display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
   background: var(--og-sheet-2); border: 1px solid var(--og-control-border);

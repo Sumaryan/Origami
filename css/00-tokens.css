@@ -1,5 +1,5 @@
 /* ============================================================================
-   00-TOKENS.CSS — Variabel desain Origami UI Kit v1.1
+   00-TOKENS.CSS — Variabel desain Origami UI Kit v1.1.1
    ----------------------------------------------------------------------------
    Isi: skala non-warna (:root), 5 tema warna ([data-theme]), kerapatan
    ([data-density]) dan layout ([data-layout]).
@@ -156,6 +156,10 @@
 
   --og-dark-surface: #16322A;
   --og-on-dark: #F1F6F3;
+  --og-dark-success: #5CC48D;
+  --og-dark-info: #78B6F5;
+  --og-dark-warning: #F5C76B;
+  --og-dark-danger: #FF8770;
 
   --og-shadow-rgb: 28 40 48;
   --og-pat: rgb(255 255 255 / .18);
@@ -231,6 +235,10 @@
 
   --og-dark-surface: #1E2354;
   --og-on-dark: #F0F1FA;
+  --og-dark-success: #5CC48D;
+  --og-dark-info: #68C8E0;
+  --og-dark-warning: #F5C76B;
+  --og-dark-danger: #FF829B;
 
   --og-shadow-rgb: 26 29 51;
   --og-pat: rgb(255 255 255 / .18);
@@ -306,6 +314,10 @@
 
   --og-dark-surface: #3A1633;
   --og-on-dark: #F9EEF5;
+  --og-dark-success: #64C994;
+  --og-dark-info: #78C2E3;
+  --og-dark-warning: #F5C76B;
+  --og-dark-danger: #FF8296;
 
   --og-shadow-rgb: 42 27 37;
   --og-pat: rgb(255 255 255 / .18);
@@ -376,12 +388,16 @@
   --og-side-ink: #ECEFF1;
   --og-side-ink-2: #B4BEC6;
   --og-ribbon-bg: #4FB585;
-  --og-ribbon-tab: #FF7A5C;
+  --og-ribbon-tab: #0B1E15;
   --og-on-ribbon: #0B1E15;
   --og-ribbon-fold: #286649;
 
   --og-dark-surface: #0C0F11;
   --og-on-dark: #ECEFF1;
+  --og-dark-success: #5CC48D;
+  --og-dark-info: #6AA9EE;
+  --og-dark-warning: #F0A93B;
+  --og-dark-danger: #FF7A5C;
 
   --og-shadow-rgb: 0 0 0;
   --og-pat: rgb(0 0 0 / .22);
@@ -458,6 +474,10 @@
 
   --og-dark-surface: #26211E;
   --og-on-dark: #F5F0E8;
+  --og-dark-success: #5CC48D;
+  --og-dark-info: #6EC0E0;
+  --og-dark-warning: #F5C76B;
+  --og-dark-danger: #FF8570;
 
   --og-shadow-rgb: 46 38 32;
   --og-pat: rgb(255 255 255 / .18);

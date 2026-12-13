@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!-- ==========================================================================
-     gas/Index.html — Template Siap Pakai Origami UI Kit v1.1 untuk GAS
+     gas/Index.html — Template Siap Pakai Origami UI Kit v1.1.1 untuk GAS
      Di Apps Script: buat Tema.html (<style>isi 00-tokens.css</style>),
      Gaya.html (<style>isi 01..06.css</style>), dan Skrip.html (<script>origami.js</script>).
      ========================================================================== -->
-<html lang="id" data-theme="<?= typeof temaAwal !== 'undefined' ? temaAwal : 'momiji' ?>"<?= (typeof temaDariUrl !== 'undefined' && temaDariUrl) ? ' data-theme-url="1"' : '' ?> data-layout="<?= typeof layoutAwal !== 'undefined' ? layoutAwal : 'full' ?>"<?= (typeof layoutDariUrl !== 'undefined' && layoutDariUrl) ? ' data-layout-url="1"' : '' ?><?= (typeof embedAwal !== 'undefined' && embedAwal) ? ' data-embed="1"' : '' ?> data-density="comfortable" data-nav-style="ribbon">
+<html lang="id" data-theme="<?= typeof temaAwal !== 'undefined' ? temaAwal : 'momiji' ?>"<?= (typeof temaDariUrl !== 'undefined' && temaDariUrl) ? ' data-theme-url="1"' : '' ?> data-layout="<?= typeof layoutAwal !== 'undefined' ? layoutAwal : 'full' ?>"<?= (typeof layoutDariUrl !== 'undefined' && layoutDariUrl) ? ' data-layout-url="1"' : '' ?><?= (typeof embedAwal !== 'undefined' && embedAwal) ? ' data-embed="1"' : '' ?> data-density="<?= typeof densityAwal !== 'undefined' ? densityAwal : 'comfortable' ?>"<?= (typeof densityDariUrl !== 'undefined' && densityDariUrl) ? ' data-density-url="1"' : '' ?> data-nav-style="<?= typeof navStyleAwal !== 'undefined' ? navStyleAwal : 'ribbon' ?>"<?= (typeof navDariUrl !== 'undefined' && navDariUrl) ? ' data-nav-style-url="1"' : '' ?>>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" id="ogMetaThemeColor" content="#1F5A43">
-  <title>Origami Workspace v1.1 — Google Apps Script</title>
+  <title>Origami Workspace v1.1.1 — Google Apps Script</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
 
   <div class="og-frame">
     <header class="og-topbar" role="banner">
-      <strong class="og-brand__name">ORIGAMI · GAS v1.1</strong>
+      <strong class="og-brand__name">ORIGAMI · GAS v1.1.1</strong>
       <div class="og-topbar__tools">
         <div class="og-popover-anchor">
           <button type="button" class="og-btn og-btn--sm" data-popover="popGasTampilan" aria-expanded="false" aria-controls="popGasTampilan" aria-label="Pengaturan tampilan">
@@ -83,7 +83,7 @@
         <header class="og-page__head">
           <div>
             <h1 class="og-page__title">Ruang Kerja Apps Script</h1>
-            <p class="og-page__sub">Contoh integrasi Origami UI Kit v1.1 dengan <code>OG.fetch()</code> dan <code>google.script.run</code></p>
+            <p class="og-page__sub">Contoh integrasi Origami UI Kit v1.1.1 dengan <code>OG.fetch()</code> dan <code>google.script.run</code></p>
           </div>
           <button type="button" class="og-btn og-btn--sm" id="btnMuatServer">Muat Ringkasan Server</button>
         </header>

@@ -1,5 +1,5 @@
 /* ============================================================================
-   02-LAYOUT.CSS — Shell aplikasi: sasis/layar penuh, sidebar, topbar, grid (v1.1)
+   02-LAYOUT.CSS — Shell aplikasi: sasis/layar penuh, sidebar, topbar, grid (v1.1.1)
    ============================================================================ */
 
 /* ---------- Bingkai (sasis atau layar penuh lewat data-layout) ---------- */
@@ -37,11 +37,9 @@
 .og-sidebar__inner {
   position: sticky;
   top: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  max-height: 100dvh;
-  overflow-y: auto;
-  overflow-x: visible;
+  min-height: calc(100vh - 2 * var(--og-frame-pad) - 2 * var(--og-frame-border));
+  min-height: calc(100dvh - 2 * var(--og-frame-pad) - 2 * var(--og-frame-border));
+  overflow: visible;
   display: flex; flex-direction: column;
 }
 .og-brand {
@@ -279,7 +277,8 @@ html[data-view="login"] .og-login { display: grid; }
   position: relative;
 }
 .og-secret-input:not(.is-revealed) {
-  -webkit-text-security: disc;
+  letter-spacing: .24em;
+  font-family: var(--og-font-mono);
 }
 @media (max-width: 760px) {
   .og-login { padding: var(--og-sp-4); }
@@ -346,8 +345,14 @@ html[data-view="login"] .og-login { display: grid; }
   .og-bottomnav__link .og-icon { width: 22px; height: 22px; }
   .og-bottomnav__link[aria-current="page"] { color: var(--og-primary-ink); }
   .og-bottomnav__link[aria-current="page"]::before {
-    content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 3px; background: var(--og-ribbon-tab);
+    content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 3px; background: var(--og-primary);
   }
+}
+@media (max-width: 420px) {
+  .og-topbar { gap: 6px; padding-inline: 10px; }
+  .og-topbar__tools { gap: 6px; }
+  .og-user-chip { padding-right: 6px; gap: 4px; }
+  .og-user-chip__text { display: none; }
 }
 /* Layar penuh & mode embed (?embed=1 untuk Google Sites) */
 [data-layout="full"] .og-topbar { top: 0; }

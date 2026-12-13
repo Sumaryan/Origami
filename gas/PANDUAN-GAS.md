@@ -1,4 +1,4 @@
-# Panduan Memasang Origami UI Kit v1.1 di Google Apps Script (`HtmlService`)
+# Panduan Memasang Origami UI Kit v1.1.1 di Google Apps Script (`HtmlService`)
 
 Origami UI Kit dirancang dari awal agar bebas *build tool* dan berjalan mulus di dalam iframe `HtmlService` Google Apps Script.
 
@@ -17,7 +17,7 @@ Buat 5 berkas di proyek Apps Script Anda:
 - **Layout bawaan**: untuk aplikasi yang tertanam di iframe Web App, gunakan `data-layout="full"` agar ruang layar maksimal, atau `data-layout="chassis"` bila ingin tampilan berbingkai.
 - **Penyimpanan preferensi**: `origami.js` sudah membungkus akses `localStorage` dengan `try/catch` + cadangan memori (`OG.storage`), sehingga tidak akan galat ketika iframe memblokir penyimpanan lokal.
 - **Pemanggilan backend (`OG.fetch`)**: gunakan `OG.fetch('namaFungsiServer', arg1, ...)` untuk memanggil fungsi di `Code.gs` dengan dukungan `Promise`, *timeout* 15 detik otomatis, dan *mock* otomatis (`OG.mocks`) saat diuji secara lokal di luar Apps Script.
-- **Parameter URL & keamanan**: Anda dapat membuka Web App dengan `?theme=washi&layout=chassis` (mendukung 5 tema: `momiji`, `nila`, `sakura`, `sumi`, `washi`). `Code.gs` memvalidasi nilai `theme` dan `layout` terhadap daftar aman (*whitelist*) serta menandai parameter URL eksplisit (`data-theme-url` / `data-layout-url`).
+- **Parameter URL & keamanan**: Anda dapat membuka Web App dengan `?theme=washi&layout=chassis&density=compact&nav-style=wrap`. `Code.gs` memvalidasi seluruh nilai terhadap daftar aman (*whitelist*) serta menandai parameter URL eksplisit (`data-*-url`).
 - **Mode embed Google Sites (`?embed=1`)**: tambahkan `?embed=1` saat menyematkan aplikasi di iframe Google Sites untuk otomatis mengaktifkan layout layar penuh tanpa bingkai dan menampilkan tombol **Buka Penuh** di topbar.
 
 ## 3. Pemecahan Masalah Umum (GAS & Iframe)

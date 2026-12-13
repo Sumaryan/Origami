@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================================
-   audit-html.js — Audit statis menyeluruh HTML, GAS Index, CSS, JS, dan BOM (v1.1)
+   audit-html.js — Audit statis menyeluruh HTML, GAS Index, CSS, JS, dan BOM (v1.1.1)
    Pakai: node tools/audit-html.js
    Exit code 1 bila ditemukan 1 galat saja.
    ============================================================================ */
@@ -62,7 +62,7 @@ const tokensCss = fs.readFileSync(path.join(cssDir, '00-tokens.css'), 'utf8').re
 const temaNama = ['momiji', 'nila', 'sakura', 'sumi', 'washi'];
 const petaTema = {};
 for (const t of temaNama) {
-  const re = new RegExp('(?:^|\})\s*(?::root\s*,\s*)?\[data-theme="' + t + '"\]\s*\{([\s\S]*?)\n\}', 'm');
+  const re = new RegExp('(?:^|\\})\\s*(?::root\\s*,\\s*)?\\[data-theme="' + t + '"\\]\\s*\\{([\\s\\S]*?)\\n\\}', 'm');
   const m = tokensCss.match(re);
   if (!m) { tambah('Blok tema hilang: ' + t); continue; }
   const set = new Set();

@@ -1,12 +1,5 @@
-# Berkas sementara sistem operasi
 .DS_Store
 Thumbs.db
-ehthumbs.db
-Desktop.ini
-
-# Konfigurasi editor & berkas sementara
-.vscode/
-.idea/
-*.swp
-*.tmp
+*.zip
 *.log
+node_modules/

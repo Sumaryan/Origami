@@ -1,5 +1,5 @@
 /* ============================================================================
-   06-PRINT.CSS — Pratinjau lembar A4 & aturan cetak (@media print) v1.1
+   06-PRINT.CSS — Pratinjau lembar A4 & aturan cetak (@media print) v1.1.1
    Catatan: Kertas fisik A4 memakai warna tinta hitam di atas putih (#FFFFFF).
    ============================================================================ */
 
@@ -12,19 +12,19 @@
   border-radius: var(--og-rad-sm);
 }
 .og-a4-sheet {
-  width: 210mm; max-width: 100%; min-height: 250mm;
+  width: 210mm; min-width: 680px; min-height: 250mm;
   margin: 0 auto; padding: 16mm 18mm;
   background: #FFFFFF; color: #11161A;
   border: 1px solid #C6CDD2; box-shadow: var(--og-elev-3);
   font-size: 12px; line-height: 1.5;
 }
-.og-a4-sheet--landscape { width: 297mm; min-height: 185mm; }
+.og-a4-sheet--landscape { width: 297mm; min-width: 960px; min-height: 185mm; }
 .og-a4-sheet h2, .og-a4-sheet h3, .og-a4-sheet th, .og-a4-sheet td, .og-a4-sheet p { color: #11161A; }
 .og-a4-kop {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-bottom: 10px; border-bottom: 3px double #11161A; margin-bottom: 14px;
 }
-.og-a4-kop h2 { font-size: 16px; color: #11161A; }
+.og-a4-kop__title { font-size: 16px; color: #11161A; }
 .og-a4-note {
   margin-top: 12px; padding: 8px 10px;
   border: 1px solid #8D969E; background: #F6F8F9;
@@ -63,7 +63,9 @@
     --og-dark-surface: #F2F4F6; --og-on-dark: #11161A;
   }
   body { background: #FFFFFF !important; color: #11161A !important; padding: 0 !important; }
-  pre, .og-surface--dark { background: #F2F4F6 !important; color: #11161A !important; border: 1px solid #9AA4AC !important; }
+  pre, .og-surface--dark, .og-login__hero { background: #F2F4F6 !important; color: #11161A !important; border: 1px solid #9AA4AC !important; }
+  .og-login { background: #FFFFFF !important; min-height: 0 !important; padding: 0 !important; }
+  .og-login__box { box-shadow: none !important; border: 1px solid #9AA4AC !important; }
   .og-sidebar, .og-topbar, .og-bottomnav, .og-scrim, .og-toasts, .og-no-print, dialog { display: none !important; }
   .og-frame, .og-app, .og-main, .og-content {
     display: block !important; border: 0 !important; box-shadow: none !important;
@@ -82,7 +84,7 @@
   body.og-print-a4 #laporanA4 > *:not(.og-a4-wrap) { display: none !important; }
   body.og-print-a4 .og-a4-wrap { padding: 0 !important; border: 0 !important; background: none !important; overflow: visible !important; }
   body.og-print-a4 .og-a4-sheet {
-    width: 100% !important; min-height: 0 !important;
+    width: 100% !important; min-width: 0 !important; min-height: 0 !important;
     border: 0 !important; box-shadow: none !important; padding: 0 !important;
   }
 }

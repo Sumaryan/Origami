@@ -12,7 +12,7 @@ const css = fs.readFileSync(path.join(__dirname, '..', 'css', '00-tokens.css'), 
   .replace(/\/\*[\s\S]*?\*\//g, '');
 
 function blokTema(nama) {
-  const re = new RegExp('(?:^|\})\s*(?::root\s*,\s*)?\[data-theme="' + nama + '"\]\s*\{([\s\S]*?)\n\}', 'm');
+  const re = new RegExp('(?:^|\\})\\s*(?::root\\s*,\\s*)?\\[data-theme="' + nama + '"\\]\\s*\\{([\\s\\S]*?)\\n\\}', 'm');
   const m = css.match(re);
   if (!m) throw new Error('Blok tema tidak ditemukan: ' + nama);
   const peta = {};
@@ -62,28 +62,31 @@ const pasangan = [];
 const add = (fg, bg, min, ket, opsi) => pasangan.push({ fg, bg, min, ket, ...(opsi || {}) });
 
 /* Pasangan teks (>= 4,5:1) */
-[['ink', 'paper'], ['ink', 'sheet'], ['ink', 'sheet-2'], ['ink', 'field-bg'], ['ink-2', 'sheet'], ['ink-2', 'paper'], ['ink-2', 'sheet-2'],
+[['ink', 'paper'], ['ink', 'sheet'], ['ink', 'sheet-2'], ['ink', 'field-bg'], ['ink', 'primary-soft'],
+ ['ink-2', 'sheet'], ['ink-2', 'paper'], ['ink-2', 'sheet-2'], ['ink-2', 'primary-soft'], ['ink-2', 'danger-soft'],
  ['ink-3', 'field-bg'], ['ink-3', 'sheet'], ['ink-3', 'paper'], ['ink-3', 'sheet-2'],
  ['primary-ink', 'sheet'], ['primary-ink', 'primary-soft'], ['primary-ink', 'sheet-2'], ['accent-ink', 'sheet'], ['accent-ink', 'accent-soft'],
  ['on-primary', 'primary'], ['on-primary', 'primary-strong'], ['on-accent', 'accent-strong'], ['on-danger', 'danger-strong'],
  ['violet-ink', 'violet-soft'], ['violet-ink', 'sheet'], ['on-violet', 'violet'],
- ['success-ink', 'success-soft'], ['warning-ink', 'warning-soft'], ['danger-ink', 'danger-soft'], ['info-ink', 'info-soft'],
+ ['success-ink', 'success-soft'], ['warning-ink', 'warning-soft'], ['danger-ink', 'danger-soft'], ['info-ink', 'info-soft'], ['info-soft', 'info-ink'],
  ['st-hadir-ink', 'st-hadir-bg'], ['st-izin-ink', 'st-izin-bg'], ['st-sakit-ink', 'st-sakit-bg'], ['st-alpa-ink', 'st-alpa-bg'], ['st-libur-ink', 'st-libur-bg'],
  ['side-ink', 'side-bg'], ['side-ink-2', 'side-bg'], ['side-ink', 'side-hover'], ['side-ink-2', 'side-hover'],
- ['on-ribbon', 'ribbon-bg'], ['on-dark', 'dark-surface']
+ ['on-ribbon', 'ribbon-bg'], ['on-dark', 'dark-surface'], ['dark-surface', 'on-dark']
 ].forEach(([f, b]) => add(f, b, T, 'Teks'));
 
 /* Warna cetak fisik (#11161A di atas #FFFFFF) */
 add('#11161A', '#FFFFFF', T, 'Teks', { label: '<code>#11161A</code> / <code>#FFFFFF</code> (Cetak)' });
 
-/* Pasangan non-teks: batas, fokus, tombol berisi, trek bar & seri grafik (>= 3,0:1) */
+/* Pasangan non-teks: batas, fokus, tombol berisi, toast gelap, trek bar & seri grafik (>= 3,0:1) */
 [['control-border', 'sheet'], ['control-border', 'sheet-2'], ['control-border', 'field-bg'], ['control-border', 'paper'],
  ['focus', 'sheet'], ['focus', 'paper'], ['focus', 'field-bg'], ['focus-dark', 'dark-surface'],
- ['primary', 'sheet'], ['primary', 'sheet-2'], ['primary', 'paper'], ['primary', 'paper-2'],
+ ['primary', 'sheet'], ['primary', 'sheet-2'], ['primary', 'paper'], ['primary', 'paper-2'], ['primary', 'primary-soft'],
  ['accent', 'sheet'], ['accent-strong', 'sheet'], ['accent-strong', 'sheet-2'], ['accent-strong', 'paper'], ['accent-strong', 'paper-2'],
  ['danger', 'sheet'], ['danger-strong', 'sheet'], ['danger-strong', 'sheet-2'], ['danger-strong', 'paper'],
  ['violet', 'sheet'], ['violet', 'paper-2'],
  ['warning', 'sheet'], ['warning', 'line'], ['warning', 'paper-2'], ['success', 'sheet'], ['info', 'sheet'],
+ ['dark-success', 'dark-surface'], ['dark-info', 'dark-surface'], ['dark-warning', 'dark-surface'], ['dark-danger', 'dark-surface'],
+ ['on-dark', 'dark-surface'], ['sheet', 'ribbon-bg'],
  ['ribbon-bg', 'side-bg'], ['ribbon-bg', 'paper'],
  ['c1', 'sheet'], ['c2', 'sheet'], ['c3', 'sheet'], ['c4', 'sheet'], ['c5', 'sheet'], ['c6', 'sheet'],
  ['c1', 'paper-2'], ['c2', 'paper-2'], ['c3', 'paper-2']
@@ -102,9 +105,6 @@ add('primary', 'side-bg', N, 'Non-teks', {
   fgByTheme: { washi: 'side-ink' },
   label: 'Logo sidebar / <code>--og-side-bg</code>'
 });
-
-/* Logo layar Login (--og-on-dark) di atas panel gelap --og-dark-surface */
-add('on-dark', 'dark-surface', N, 'Non-teks', { label: 'Logo Login / <code>--og-dark-surface</code>' });
 
 /* Centang stepper selesai (--og-sheet di atas --og-success) */
 add('sheet', 'success', N, 'Non-teks', { label: 'Centang stepper / <code>--og-success</code>' });

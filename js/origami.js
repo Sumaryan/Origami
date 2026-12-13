@@ -1,5 +1,5 @@
 /* ============================================================================
-   origami.js — JS vanilla seperlunya untuk Origami UI Kit v1.1
+   origami.js — JS vanilla seperlunya untuk Origami UI Kit v1.1.1
    ----------------------------------------------------------------------------
    Semua handler memakai event delegation di document. Tanpa library.
    Di Google Apps Script: salin ke Skrip.html (dibungkus <script>).
@@ -109,7 +109,12 @@
     perbaruiTautanEmbed();
   }
 
-  /* ---------- Pengaman layar Login agar tidak memicu dialog Save Password browser ---------- */
+  /* ---------- Pengaman layar Login lintas browser (bebas Save Password & kompatibel Firefox) ---------- */
+  function renderSecretField(inp) {
+    if (!inp) return;
+    var raw = typeof inp._secretVal === 'string' ? inp._secretVal : '';
+    inp.value = inp.classList.contains('is-revealed') ? raw : new Array(raw.length + 1).join('\u2022');
+  }
   function aturStatusLoginDom(aktif) {
     var lg = $('#page-login');
     if (!lg) return;
@@ -119,14 +124,25 @@
       lg.classList.add('is-active');
       $$('input, button, select, textarea', lg).forEach(function (el) { el.disabled = false; });
       var pin = $('#loginPin');
-      if (pin && !pin.value) pin.value = '123456';
+      if (pin) {
+        if (!pin._secretVal) pin._secretVal = pin.getAttribute('data-default-secret') || '123456';
+        renderSecretField(pin);
+      }
       var pass = $('#loginPass');
-      if (pass && !pass.value) pass.value = 'origami-demo';
+      if (pass) {
+        if (!pass._secretVal) pass._secretVal = pass.getAttribute('data-default-secret') || 'origami-demo';
+        renderSecretField(pass);
+      }
     } else {
       lg.classList.remove('is-active');
       $$('input[data-secret-field]', lg).forEach(function (inp) {
+        inp._secretVal = '';
         inp.value = '';
         inp.classList.remove('is-revealed');
+      });
+      $$('[data-toggle-secret]', lg).forEach(function (btn) {
+        btn.textContent = 'Tampilkan';
+        btn.setAttribute('aria-pressed', 'false');
       });
       $$('input, select, textarea', lg).forEach(function (el) { el.disabled = true; });
       lg.setAttribute('inert', '');
@@ -146,7 +162,7 @@
       closeNav();
       closePopovers();
       closeMenus();
-      doc.title = 'Pratinjau Login — Origami UI Kit v1.1';
+      doc.title = 'Pratinjau Login — Origami UI Kit v1.1.1';
       setHash('login', opsi);
       perbaruiTautanEmbed();
       var u = $('#loginPin') || $('#loginUser');
@@ -164,7 +180,7 @@
     });
     var judul = halaman ? halaman.getAttribute('data-title') : '';
     var crumb = $('#crumbCurrent'); if (crumb) crumb.textContent = judul;
-    doc.title = judul + ' — Origami UI Kit v1.1';
+    doc.title = judul + ' — Origami UI Kit v1.1.1';
     closeNav();
     closePopovers();
     closeMenus();
@@ -234,6 +250,9 @@
       var s1 = $('#fltStatus'), s2 = $('#logStatus'), u1 = $('#fltUnit'), u2 = $('#logUnit');
       if (s1 && s2) s1.value = s2.value;
       if (u1 && u2) u1.value = u2.value;
+    }
+    if (id === 'dlgStandar' && OG._isiFormAgenda) {
+      OG._isiFormAgenda();
     }
     if (id === 'dlgEditProfil' && OG._isiFormProfil) {
       OG._isiFormProfil();
@@ -493,6 +512,7 @@
         closeMenus();
         if (sum) sum.focus();
       }
+      if (OG._tutupCalloutGrafik) OG._tutupCalloutGrafik();
     }
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); OG.openDialog('dlgPalette'); return; }
     var tag = (e.target && e.target.tagName) || '';
@@ -520,7 +540,7 @@
 
 
 /* ============================================================================
-   MODUL INTERAKTIF ORIGAMI v1.1 — Dasbor, Dokumen, Kalender, Tabel, Stepper,
+   MODUL INTERAKTIF ORIGAMI v1.1.1 — Dasbor, Dokumen, Kalender, Tabel, Stepper,
    Profil, Notifikasi, Grafik, Palette, Asisten, Sinkronisasi, & Laporan A4
    ============================================================================ */
 (function () {
@@ -586,7 +606,7 @@
   }
   OG.copy = salinTeks;
 
-  /* ---------- Profil & Notifikasi Topbar ---------- */
+  /* ---------- Profil & Notifikasi Topbar (sinkron dua arah Popover <-> Drawer) ---------- */
   function inisialNama(nama) {
     return String(nama || 'BS').trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0] ? w[0].toUpperCase() : ''; }).join('') || 'BS';
   }
@@ -615,12 +635,24 @@
     if (u) u.value = profilAktif.unit;
     if (e) e.value = profilAktif.email;
   };
+  OG._isiFormAgenda = function () {
+    var tglInp = $('#mdlTgl');
+    if (tglInp) tglInp.value = calSelectedIso || OG.date.format(calYear, calMonth, 11);
+  };
   function perbaruiDotNotif() {
-    var unread = $$('#topNotifList [data-notif-item].is-unread').length;
+    var unread = $$('#topNotifList [data-notif-key].is-unread').length;
     var dot = $('#topNotifDot');
     if (dot) dot.hidden = unread === 0;
     var cnt = $('#topNotifCount');
     if (cnt) cnt.textContent = unread > 0 ? (unread + ' Baru') : 'Semua Dibaca';
+  }
+  function tandaiNotifDibaca(nid) {
+    if (nid) {
+      $$('[data-notif-key="' + nid + '"]').forEach(function (el) { el.classList.remove('is-unread'); });
+    } else {
+      $$('[data-notif-key].is-unread').forEach(function (el) { el.classList.remove('is-unread'); });
+    }
+    perbaruiDotNotif();
   }
 
   /* ---------- Animasi Count-up KPI Dasbor ---------- */
@@ -666,6 +698,12 @@
       tip.hidden = false;
     }
   }
+  function tutupCalloutGrafik(stage) {
+    var ctx = stage || doc;
+    $$('.og-chart-pt.is-active', ctx).forEach(function (p) { p.classList.remove('is-active'); });
+    $$('.og-chart-tip', ctx).forEach(function (tip) { tip.hidden = true; });
+  }
+  OG._tutupCalloutGrafik = tutupCalloutGrafik;
 
   /* ---------- 1. Delegasi klik & pointer untuk komponen interaktif ---------- */
   var confirmTimers = new WeakMap();
@@ -675,6 +713,14 @@
     if (!(t instanceof Element)) return;
     var pt = t.closest('.og-chart-pt');
     if (pt) aktifkanTitikGrafik(pt);
+  });
+  doc.addEventListener('mouseout', function (e) {
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    var stage = t.closest('.og-chart-stage');
+    if (stage && (!e.relatedTarget || !(e.relatedTarget instanceof Element) || !stage.contains(e.relatedTarget))) {
+      tutupCalloutGrafik(stage);
+    }
   });
   doc.addEventListener('focusin', function (e) {
     var t = e.target;
@@ -690,6 +736,25 @@
     var pt = t.closest('.og-chart-pt');
     if (pt) { aktifkanTitikGrafik(pt); return; }
 
+    /* Legenda donat interaktif */
+    var dLeg = t.closest('.og-donut-leg');
+    if (dLeg) {
+      var wrap = dLeg.closest('.og-donut-wrap');
+      var hole = wrap ? $('.og-donut__hole', wrap) : null;
+      var sudah = dLeg.classList.contains('is-active');
+      if (wrap) $$('.og-donut-leg', wrap).forEach(function (b) { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
+      if (hole) {
+        if (sudah) {
+          hole.innerHTML = '<b>92%</b><span>Capaian</span>';
+        } else {
+          dLeg.classList.add('is-active');
+          dLeg.setAttribute('aria-pressed', 'true');
+          hole.innerHTML = '<b>' + esc(dLeg.getAttribute('data-donut-val') || '92%') + '</b><span>' + esc(dLeg.getAttribute('data-donut-lbl') || 'Capaian') + '</span>';
+        }
+      }
+      return;
+    }
+
     /* Toggle rentang grafik (7 Hari / 6 Bulan) + footer dinamis */
     var cr = t.closest('[data-chart-range]');
     if (cr) {
@@ -697,6 +762,7 @@
       var grup = cr.closest('.og-segmented');
       if (grup) $$('[data-chart-range]', grup).forEach(function (b) { b.setAttribute('aria-pressed', b === cr ? 'true' : 'false'); });
       var kartu = cr.closest('.og-card') || doc;
+      tutupCalloutGrafik(kartu);
       $$('[data-chart-pane]', kartu).forEach(function (p) { p.hidden = p.getAttribute('data-chart-pane') !== val; });
       var foot = $('#trenFoot', kartu);
       if (foot) {
@@ -780,16 +846,14 @@
       }
     }
 
-    /* Notifikasi topbar (klik satu item atau tandai semua dibaca) */
-    var nItem = t.closest('[data-notif-item]');
+    /* Notifikasi topbar & drawer (sinkron dua arah) */
+    var nItem = t.closest('[data-notif-key]');
     if (nItem) {
-      nItem.classList.remove('is-unread');
-      perbaruiDotNotif();
+      tandaiNotifDibaca(nItem.getAttribute('data-notif-key'));
       return;
     }
-    if (t.closest('#btnMarkAllNotifTop')) {
-      $$('#topNotifList [data-notif-item]').forEach(function (x) { x.classList.remove('is-unread'); });
-      perbaruiDotNotif();
+    if (t.closest('#btnMarkAllNotifTop') || t.closest('#btnReadAllNotif')) {
+      tandaiNotifDibaca(null);
       OG.toast('Semua notifikasi ditandai sudah dibaca.', { type: 'info' });
       return;
     }
@@ -807,13 +871,14 @@
       return;
     }
 
-    /* Toggle tampilkan/sembunyikan PIN & Sandi Demo pada layar Login */
+    /* Toggle tampilkan/sembunyikan PIN & Sandi Demo pada layar Login (lintas browser) */
     var secretTgl = t.closest('[data-toggle-secret]');
     if (secretTgl) {
       var targetInp = doc.getElementById(secretTgl.getAttribute('data-toggle-secret'));
       if (targetInp) {
         var lihat = !targetInp.classList.contains('is-revealed');
         targetInp.classList.toggle('is-revealed', lihat);
+        renderSecretField(targetInp);
         secretTgl.textContent = lihat ? 'Sembunyikan' : 'Tampilkan';
         secretTgl.setAttribute('aria-pressed', lihat ? 'true' : 'false');
       }
@@ -1034,18 +1099,9 @@
 
     /* Jalankan simulasi sinkronisasi */
     if (t.closest('#btnRunSync')) { jalankanSync(); return; }
-
-    /* Tandai semua notifikasi sudah dibaca (drawer) */
-    if (t.closest('#btnReadAllNotif')) {
-      $$('#dlgNotif .og-notif-item.is-unread').forEach(function (n) { n.classList.remove('is-unread'); });
-      $$('#topNotifList [data-notif-item]').forEach(function (x) { x.classList.remove('is-unread'); });
-      perbaruiDotNotif();
-      OG.toast('Semua notifikasi ditandai sudah dibaca.', { type: 'info' });
-      return;
-    }
   });
 
-  /* ---------- 2. Tab aksesibel (keyboard) ---------- */
+  /* ---------- 2. Tab aksesibel & masking input rahasia lintas browser ---------- */
   function aktifkanTab(tab) {
     var list = tab.closest('[role="tablist"]');
     if (!list) return;
@@ -1058,6 +1114,53 @@
       if (panel) panel.hidden = !aktif;
     });
   }
+  doc.addEventListener('beforeinput', function (e) {
+    var inp = e.target;
+    if (!(inp instanceof HTMLInputElement) || !inp.hasAttribute('data-secret-field')) return;
+    if (inp.classList.contains('is-revealed')) return;
+    var cur = typeof inp._secretVal === 'string' ? inp._secretVal : '';
+    var start = inp.selectionStart !== null ? inp.selectionStart : cur.length;
+    var end = inp.selectionEnd !== null ? inp.selectionEnd : cur.length;
+    var tp = e.inputType || '';
+    if (tp === 'insertText' || tp === 'insertFromPaste') {
+      var ins = e.data !== null && e.data !== undefined ? String(e.data) : '';
+      if (inp.inputMode === 'numeric') ins = ins.replace(/\D+/g, '');
+      var maxLen = inp.maxLength > 0 ? inp.maxLength : 128;
+      var sisa = Math.max(0, maxLen - (cur.length - (end - start)));
+      ins = ins.slice(0, sisa);
+      e.preventDefault();
+      inp._secretVal = cur.slice(0, start) + ins + cur.slice(end);
+      renderSecretField(inp);
+      var pos1 = start + ins.length;
+      try { inp.setSelectionRange(pos1, pos1); } catch (err) { /* abaikan */ }
+    } else if (tp === 'deleteContentBackward') {
+      e.preventDefault();
+      var pos2 = start;
+      if (start !== end) { inp._secretVal = cur.slice(0, start) + cur.slice(end); }
+      else if (start > 0) { inp._secretVal = cur.slice(0, start - 1) + cur.slice(end); pos2 = start - 1; }
+      renderSecretField(inp);
+      try { inp.setSelectionRange(pos2, pos2); } catch (err) { /* abaikan */ }
+    } else if (tp === 'deleteContentForward') {
+      e.preventDefault();
+      if (start !== end) { inp._secretVal = cur.slice(0, start) + cur.slice(end); }
+      else if (end < cur.length) { inp._secretVal = cur.slice(0, start) + cur.slice(end + 1); }
+      renderSecretField(inp);
+      try { inp.setSelectionRange(start, start); } catch (err) { /* abaikan */ }
+    }
+  });
+  doc.addEventListener('copy', function (e) {
+    var inp = e.target;
+    if (inp instanceof HTMLInputElement && inp.hasAttribute('data-secret-field') && !inp.classList.contains('is-revealed')) {
+      e.preventDefault();
+    }
+  });
+  doc.addEventListener('cut', function (e) {
+    var inp = e.target;
+    if (inp instanceof HTMLInputElement && inp.hasAttribute('data-secret-field') && !inp.classList.contains('is-revealed')) {
+      e.preventDefault();
+    }
+  });
+
   doc.addEventListener('keydown', function (e) {
     var pt = e.target && e.target.closest ? e.target.closest('.og-chart-pt') : null;
     if (pt) {
@@ -1153,6 +1256,16 @@
   doc.addEventListener('input', function (e) {
     var t = e.target;
     if (!(t instanceof Element)) return;
+    if (t instanceof HTMLInputElement && t.hasAttribute('data-secret-field')) {
+      if (t.classList.contains('is-revealed')) {
+        t._secretVal = t.value;
+      } else if (!/^\u2022*$/.test(t.value)) {
+        var raw = t.value.replace(/\u2022/g, '');
+        t._secretVal = (t._secretVal || '') + raw;
+        renderSecretField(t);
+      }
+      return;
+    }
     if (t.matches('input.og-range[data-out]')) {
       var out = doc.getElementById(t.getAttribute('data-out'));
       if (out) out.textContent = t.value + (t.getAttribute('data-unit') || '');
@@ -1339,7 +1452,7 @@
   function kirimPesanAsisten(q) {
     if (!q) return;
     tambahPesanChat(q, true);
-    var balas = 'Ringkasan Origami v1.1: capaian saat ini 94,6% dengan 12 item menunggu tinjauan. Gunakan Ctrl+K untuk berpindah halaman cepat.';
+    var balas = 'Ringkasan Origami v1.1.1: capaian saat ini 94,6% dengan 12 item menunggu tinjauan. Gunakan Ctrl+K untuk berpindah halaman cepat.';
     if (/tema|warna|gelap|sumi|washi|menu|pita/i.test(q)) balas = 'Origami menyediakan 5 tema (Momiji, Nila, Sakura, Sumi gelap, dan Washi hangat) serta 2 gaya menu (Nomor / Ikon) lewat tombol Tampilan atau Katalog UI Kit.';
     else if (/layout|sasis|penuh|embed/i.test(q)) balas = 'Origami mendukung layout Sasis (chassis), Layar Penuh (full), dan mode ?embed=1 untuk penyematan di Google Sites.';
     else if (/gas|apps script/i.test(q)) balas = 'Folder gas/ berisi Code.gs, Index.html, dan PANDUAN-GAS.md siap salin untuk Google Apps Script HtmlService.';
@@ -1615,13 +1728,14 @@
     OG.toast(isReset ? 'Formulir dokumen direset ke bawaan.' : 'Contoh surat tugas berhasil dimuat.', { type: isReset ? 'info' : 'success' });
   }
   function prosesBerkasDokumen(file) {
+    var fi = $('#docFileInput');
     if (!/\.(pdf|png|jpe?g)$/i.test(file.name)) {
-      var fiExt = $('#docFileInput'); if (fiExt) fiExt.value = '';
+      if (fi) fi.value = '';
       OG.toast('Format berkas tidak didukung. Gunakan PDF, PNG, atau JPG.', { type: 'danger' });
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      var fi = $('#docFileInput'); if (fi) fi.value = '';
+      if (fi) fi.value = '';
       OG.toast('Ukuran berkas melebihi batas maksimal 10 MB.', { type: 'danger' });
       return;
     }
@@ -1661,6 +1775,7 @@
       renderLampiranDokumen();
       OG.toast('Berkas PDF "' + file.name + '" siap diverifikasi.', { type: 'info' });
     }
+    if (fi) fi.value = '';
   }
   function hashFallback(str) {
     var h = 2166136261;
@@ -1678,6 +1793,7 @@
     var hUtama = $('#h-cal-utama'); if (hUtama) hUtama.textContent = judulBln;
     var hMini = $('#h-cal-mini-month'); if (hMini) hMini.textContent = OG.date.monthShort(calMonth) + ' ' + calYear;
     var bAgenda = $('#calBadgeMonth'); if (bAgenda) bAgenda.textContent = OG.date.monthShort(calMonth) + ' ' + calYear;
+    var navBadge = $('#navCalBadge'); if (navBadge) navBadge.textContent = String(AGENDA.length);
 
     var grid = $('#calGrid');
     var altPane = $('#calAltPane');
@@ -1707,7 +1823,11 @@
             return '<span class="og-cal__pill' + pc + '">' + esc(a.judul) + '</span>';
           }).join('');
           if (evs.length > 2) pills += '<span class="og-cal__more">+' + (evs.length - 2) + ' lagi</span>';
-          html += '<button type="button" class="' + cls + '" data-cal-iso="' + iso + '" aria-pressed="' + (iso === calSelectedIso ? 'true' : 'false') + '" aria-label="' + OG.date.label(iso) + (evs.length ? ', ' + evs.length + ' agenda' : '') + '"><span class="og-cal__num">' + d + '</span>' + pills + '</button>';
+          var dots = evs.length ? ('<span class="og-cal__dots" aria-hidden="true">' + evs.slice(0, 4).map(function (a) {
+            var dc = a.warna === 'accent' ? ' og-cal__dot--accent' : (a.warna === 'violet' ? ' og-cal__dot--violet' : '');
+            return '<span class="og-cal__dot' + dc + '"></span>';
+          }).join('') + '</span>') : '';
+          html += '<button type="button" class="' + cls + '" data-cal-iso="' + iso + '" aria-pressed="' + (iso === calSelectedIso ? 'true' : 'false') + '" aria-label="' + OG.date.label(iso) + (evs.length ? ', ' + evs.length + ' agenda' : '') + '"><span class="og-cal__num">' + d + '</span>' + pills + dots + '</button>';
         }
         var totalSel = firstDow + jmlHari;
         var sisaSel = (7 - (totalSel % 7)) % 7;
@@ -1749,8 +1869,10 @@
   }
   function renderKartuAgenda(a) {
     var ac = a.warna === 'accent' ? ' og-agenda-item--accent' : (a.warna === 'violet' ? ' og-agenda-item--violet' : '');
+    var pa = OG.date.parse(a.iso);
+    var tglPendek = pa.d + ' ' + OG.date.monthShort(pa.m);
     return '<div class="og-agenda-item' + ac + '">' +
-      '<span class="og-agenda-item__time">' + esc(OG.date.shortLabel(a.iso).slice(0, 6)) + ' · ' + esc(a.jam) + '</span>' +
+      '<span class="og-agenda-item__time">' + esc(tglPendek) + ' · ' + esc(a.jam) + '</span>' +
       '<div class="og-grow"><b>' + esc(a.judul) + '</b><p class="og-hint">Unit ' + esc(a.unit) + '</p></div>' +
       '<button type="button" class="og-btn og-btn--xs og-btn--ghost" data-cal-del="' + esc(a.id) + '" aria-label="Hapus agenda ' + esc(a.judul) + '"><svg class="og-icon" aria-hidden="true"><use href="#i-trash"/></svg></button>' +
     '</div>';

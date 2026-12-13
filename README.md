@@ -1,18 +1,21 @@
-# Origami UI Kit v1.1
+# Origami UI Kit v1.1.1
 
 UI kit HTML & CSS murni bertema **Origami** (lipatan kertas sudut kanan atas, pita menu bertab aksen, grafik bersegi/facet, dan sudut tegas) tanpa framework dan tanpa *build tool*. Siap dipakai di proyek web standar maupun **Google Apps Script (`HtmlService`)**.
 
-## Pembaruan Utama di v1.1
+## Pembaruan Utama di v1.1.1
 
-- **Bebas Pop-up *Save Password* Browser:** Perbaikan menyeluruh pada layar Pratinjau Login (masking input visual non-kredensial + isolasi `inert`/`disabled` saat tidak aktif) sehingga peramban tidak lagi memunculkan dialog simpan sandi saat pengguna berpindah ke **Cek Dokumen**.
-- **Topbar & Sidebar Presisi:** Topbar tetap menempel (*sticky*) di semua mode (`chassis`, `full`, `?embed=1`) dan tinggi sidebar menyatu penuh ke tepi bawah viewport tanpa celah.
-- **Interaktivitas Lengkap di Seluruh 7 Halaman:** Callout titik grafik & *count-up* KPI pada Dasbor; mode Rahasia, kompresi gambar lokal `<canvas>`, dan manajemen lampiran + *Undo* pada Cek Dokumen; navigasi antar-bulan, filter kategori, 3 mode tampilan, & tambah/hapus agenda pada Kalender; drawer detail dinamis, paginasi aktif, pengurutan kolom + mobile sort, & stepper nyata pada Data & Formulir; serta popover Profil & Pusat Notifikasi pada topbar.
-- **Audit WCAG 2.1 AA & Cetak Mode Gelap:** Cakupan 90+ pasangan warna per tema di `tools/audit-kontras.js` serta penyesuaian palet grafik & heatmap pada `@media print`.
+- **Bebas Pop-up *Save Password* Lintas Browser (Termasuk Firefox):** Masking karakter `•` berbasis JS + CSS pada input sensitif (`[data-secret-field]`) + isolasi `inert`/`disabled` saat keluar dari halaman login sehingga aman di Chrome, Edge, Safari, maupun Firefox.
+- **Kontras WCAG 2.1 AA & SC 1.4.11 Teruji Penuh:** 100+ pasangan token dan komponen diuji di seluruh 5 tema, termasuk komponen di atas permukaan gelap (`--og-dark-surface`), indikator tab aktif, dan cetak dari mode gelap (`sumi`).
+- **Tampilan Mobile & Cetak A4 Presisi:** Topbar adaptif hingga `320px`, indikator titik kalender seluler, pratinjau Lembar Laporan A4 proporsional yang dapat digulir, dan pita menu aktif 3D yang tetap utuh.
+- **Interaktivitas Lengkap di Seluruh 7 Halaman:** Callout titik grafik + legenda donat interaktif & *count-up* KPI pada Dasbor; mode Rahasia, kompresi gambar lokal `<canvas>`, dan manajemen lampiran + *Undo* pada Cek Dokumen; navigasi antar-bulan, filter kategori, 3 mode tampilan, & tambah/hapus agenda pada Kalender; drawer detail dinamis, paginasi aktif, pengurutan kolom + mobile sort, & stepper nyata pada Data & Formulir; serta popover Profil & Pusat Notifikasi yang tersinkron dua arah.
 
 ## Struktur Berkas
 
 | Berkas | Fungsi |
 |---|---|
+| `.gitattributes`, `.gitignore`, `.nojekyll` | Konfigurasi akhir baris LF Git, pengecualian arsip, dan GitHub Pages |
+| `CHANGELOG.md` | Catatan riwayat perubahan versi (`v1.0.0` → `v1.1.1`) |
+| `LICENSE` | Lisensi sumber terbuka MIT |
 | `index.html` | Demo interaktif lengkap: shell, 7 halaman, layar login 2-tab, dan 12 dialog |
 | `css/00-tokens.css` | Variabel `:root` (`--og-*`), 5 tema warna, 2 layout, 2 kerapatan |
 | `css/01-base.css` | Reset, tipografi, fokus keyboard, dan kelas utilitas |
@@ -25,19 +28,9 @@ UI kit HTML & CSS murni bertema **Origami** (lipatan kertas sudut kanan atas, pi
 | `gas/` | Template `Code.gs`, `Index.html`, dan `PANDUAN-GAS.md` untuk Google Apps Script |
 | `tools/` | Skrip audit Node: `audit-kontras.js` (WCAG AA) dan `audit-html.js` (HTML/CSS statis) |
 
-## Kustomisasi Cepat
-
-Ubah atribut pada tag `<html>` atau klik tombol **Tampilan** di topbar:
-
-- **Tema (`data-theme`)**: `momiji` (bawaan), `nila`, `sakura`, `sumi` (mode gelap), `washi` (kertas krem hangat & sidebar arang).
-- **Layout (`data-layout`)**: `chassis` (sasis berbingkai, maks. 1480px) atau `full` (layar penuh).
-- **Kerapatan (`data-density`)**: `comfortable` (nyaman) atau `compact` (ringkas).
-- **Gaya Menu (`data-nav-style`)**: `ribbon` (menu bernomor, bawaan) atau `wrap` (menu berikon).
-- **Mode Embed Google Sites (`?embed=1`)**: memaksa tampilan penuh tanpa bingkai luar dan menampilkan tombol **Buka Penuh** ke tab baru.
-
 ## Menjalankan Audit Mandiri
 
-Dari dalam direktori proyek (`origami-ui-kit-v1.1`):
+Dari dalam direktori proyek (`origami-ui-kit-v1.1.1`):
 
 ```bash
 node tools/audit-kontras.js

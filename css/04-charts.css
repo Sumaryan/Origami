@@ -1,5 +1,5 @@
 /* ============================================================================
-   04-CHARTS.CSS — Grafik Origami v1.1 (CSS + SVG): garis lipat, donat facet,
+   04-CHARTS.CSS — Grafik Origami v1.1.1 (CSS + SVG): garis lipat, donat facet,
    gauge, batang, progress miring, sparkline, heatmap, matriks kehadiran
    ============================================================================ */
 
@@ -27,7 +27,11 @@
 .og-hbar { display: grid; grid-template-columns: 56px minmax(0, 1fr) 34px; align-items: center; gap: 10px; font-size: var(--og-fs-sm); }
 .og-hbar__name { font-weight: 600; white-space: nowrap; }
 .og-hbar__val { font-family: var(--og-font-display); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-.og-hbar--interactive { cursor: pointer; padding: 3px 6px; margin-inline: -6px; border-radius: var(--og-rad-xs); transition: background var(--og-dur) var(--og-ease); }
+.og-hbar--interactive {
+  width: 100%; background: none; border: 0; font: inherit; color: inherit; text-align: left;
+  cursor: pointer; padding: 4px 6px; margin-inline: -6px; border-radius: var(--og-rad-xs);
+  transition: background var(--og-dur) var(--og-ease);
+}
 .og-hbar--interactive:hover, .og-hbar--interactive:focus-visible { background: var(--og-sheet-2); }
 .og-hbar__track, .og-progress__track {
   height: 10px; background: var(--og-paper-2);

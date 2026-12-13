@@ -1,5 +1,5 @@
 /* ============================================================================
-   05-OVERLAYS.CSS — Dialog native, drawer, sheet, command palette, toast, chat (v1.1)
+   05-OVERLAYS.CSS — Dialog native, drawer, sheet, command palette, toast, chat (v1.1.1)
    ============================================================================ */
 
 /* ---------- Dialog dasar (<dialog class="og-dialog">) ---------- */
@@ -112,7 +112,7 @@
 }
 .og-chat-chips {
   display: flex; flex-wrap: wrap; gap: 6px;
-  padding: 10px 18px 0;
+  padding: 10px 18px 12px;
   border-top: 1px solid var(--og-line);
   background: var(--og-sheet-2);
 }
@@ -139,17 +139,17 @@
   display: flex; align-items: center; gap: 10px;
   padding: 11px 14px;
   background: var(--og-dark-surface); color: var(--og-on-dark);
-  border-left: 5px solid var(--og-success);
+  border-left: 5px solid var(--og-dark-success);
   border-radius: var(--og-rad-sm);
   box-shadow: var(--og-elev-3);
   font-size: var(--og-fs-sm);
   transition: opacity 150ms var(--og-ease), transform 150ms var(--og-ease);
 }
 .og-toast.is-leaving { opacity: 0; transform: translateY(6px); }
-.og-toast--success { border-left-color: var(--og-success); }
-.og-toast--info { border-left-color: var(--og-info); }
-.og-toast--warning { border-left-color: var(--og-warning); }
-.og-toast--danger { border-left-color: var(--og-danger); }
+.og-toast--success { border-left-color: var(--og-dark-success); }
+.og-toast--info { border-left-color: var(--og-dark-info); }
+.og-toast--warning { border-left-color: var(--og-dark-warning); }
+.og-toast--danger { border-left-color: var(--og-dark-danger); }
 .og-toast__msg { flex: 1; }
 .og-toast__undo { --btn-bg: transparent; --btn-fg: var(--og-on-dark); --btn-bd: var(--og-on-dark); }
 .og-toast__undo:hover { background: rgb(255 255 255 / .14); border-color: var(--og-on-dark); }
