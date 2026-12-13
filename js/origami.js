@@ -1,5 +1,5 @@
 /* ============================================================================
-   origami.js — JS vanilla seperlunya untuk Origami UI Kit v1.1.1
+   origami.js — JS vanilla seperlunya untuk Origami UI Kit v1.1.2
    ----------------------------------------------------------------------------
    Semua handler memakai event delegation di document. Tanpa library.
    Di Google Apps Script: salin ke Skrip.html (dibungkus <script>).
@@ -162,7 +162,7 @@
       closeNav();
       closePopovers();
       closeMenus();
-      doc.title = 'Pratinjau Login — Origami UI Kit v1.1.1';
+      doc.title = 'Pratinjau Login — Origami UI Kit v1.1.2';
       setHash('login', opsi);
       perbaruiTautanEmbed();
       var u = $('#loginPin') || $('#loginUser');
@@ -180,7 +180,7 @@
     });
     var judul = halaman ? halaman.getAttribute('data-title') : '';
     var crumb = $('#crumbCurrent'); if (crumb) crumb.textContent = judul;
-    doc.title = judul + ' — Origami UI Kit v1.1.1';
+    doc.title = judul + ' — Origami UI Kit v1.1.2';
     closeNav();
     closePopovers();
     closeMenus();
@@ -540,7 +540,7 @@
 
 
 /* ============================================================================
-   MODUL INTERAKTIF ORIGAMI v1.1.1 — Dasbor, Dokumen, Kalender, Tabel, Stepper,
+   MODUL INTERAKTIF ORIGAMI v1.1.2 — Dasbor, Dokumen, Kalender, Tabel, Stepper,
    Profil, Notifikasi, Grafik, Palette, Asisten, Sinkronisasi, & Laporan A4
    ============================================================================ */
 (function () {
@@ -620,7 +620,7 @@
     var avPop = $('#popUserAvatar'); if (avPop) avPop.textContent = ini;
     var nmPop = $('#popUserName'); if (nmPop) nmPop.textContent = profilAktif.name;
     var rlPop = $('#popUserRole'); if (rlPop) rlPop.textContent = profilAktif.role + ' · ' + profilAktif.unit;
-    var avKat = $('#katUserAvatar'); if (avKat) avKat.textContent = ini;
+    var avKat = $('#katUserAvatarText'); if (avKat) avKat.textContent = ini;
     var nmKat = $('#katUserName'); if (nmKat) nmKat.textContent = profilAktif.name;
     var rlKat = $('#katUserRole'); if (rlKat) rlKat.textContent = profilAktif.role + ' · ' + profilAktif.unit;
     var chatFirst = $('#chatLog .og-chat-msg');
@@ -733,6 +733,7 @@
     var t = e.target;
     if (!(t instanceof Element)) return;
 
+    if (!t.closest('.og-chart-stage')) tutupCalloutGrafik();
     var pt = t.closest('.og-chart-pt');
     if (pt) { aktifkanTitikGrafik(pt); return; }
 
@@ -1122,7 +1123,7 @@
     var start = inp.selectionStart !== null ? inp.selectionStart : cur.length;
     var end = inp.selectionEnd !== null ? inp.selectionEnd : cur.length;
     var tp = e.inputType || '';
-    if (tp === 'insertText' || tp === 'insertFromPaste') {
+    if (tp === 'insertText') {
       var ins = e.data !== null && e.data !== undefined ? String(e.data) : '';
       if (inp.inputMode === 'numeric') ins = ins.replace(/\D+/g, '');
       var maxLen = inp.maxLength > 0 ? inp.maxLength : 128;
@@ -1147,6 +1148,24 @@
       renderSecretField(inp);
       try { inp.setSelectionRange(start, start); } catch (err) { /* abaikan */ }
     }
+  });
+  doc.addEventListener('paste', function (e) {
+    var inp = e.target;
+    if (!(inp instanceof HTMLInputElement) || !inp.hasAttribute('data-secret-field')) return;
+    if (inp.classList.contains('is-revealed')) return;
+    e.preventDefault();
+    var clip = (e.clipboardData && e.clipboardData.getData('text')) || '';
+    if (inp.inputMode === 'numeric') clip = clip.replace(/\D+/g, '');
+    var cur = typeof inp._secretVal === 'string' ? inp._secretVal : '';
+    var start = inp.selectionStart !== null ? inp.selectionStart : cur.length;
+    var end = inp.selectionEnd !== null ? inp.selectionEnd : cur.length;
+    var maxLen = inp.maxLength > 0 ? inp.maxLength : 128;
+    var sisa = Math.max(0, maxLen - (cur.length - (end - start)));
+    clip = clip.slice(0, sisa);
+    inp._secretVal = cur.slice(0, start) + clip + cur.slice(end);
+    renderSecretField(inp);
+    var pos = start + clip.length;
+    try { inp.setSelectionRange(pos, pos); } catch (err) { /* abaikan */ }
   });
   doc.addEventListener('copy', function (e) {
     var inp = e.target;
@@ -1452,7 +1471,7 @@
   function kirimPesanAsisten(q) {
     if (!q) return;
     tambahPesanChat(q, true);
-    var balas = 'Ringkasan Origami v1.1.1: capaian saat ini 94,6% dengan 12 item menunggu tinjauan. Gunakan Ctrl+K untuk berpindah halaman cepat.';
+    var balas = 'Ringkasan Origami v1.1.2: capaian saat ini 94,6% dengan 12 item menunggu tinjauan. Gunakan Ctrl+K untuk berpindah halaman cepat.';
     if (/tema|warna|gelap|sumi|washi|menu|pita/i.test(q)) balas = 'Origami menyediakan 5 tema (Momiji, Nila, Sakura, Sumi gelap, dan Washi hangat) serta 2 gaya menu (Nomor / Ikon) lewat tombol Tampilan atau Katalog UI Kit.';
     else if (/layout|sasis|penuh|embed/i.test(q)) balas = 'Origami mendukung layout Sasis (chassis), Layar Penuh (full), dan mode ?embed=1 untuk penyematan di Google Sites.';
     else if (/gas|apps script/i.test(q)) balas = 'Folder gas/ berisi Code.gs, Index.html, dan PANDUAN-GAS.md siap salin untuk Google Apps Script HtmlService.';
@@ -1715,6 +1734,9 @@
     var stmt = $('#docVerifyStmt'); if (stmt) stmt.checked = false;
     var sec = $('#docSecretToggle'); if (sec) sec.checked = false;
     var vb = $('#docVerifyBanner'); if (vb) { vb.classList.remove('is-verified'); vb.classList.remove('is-secret'); }
+    var curl = $('#docCloudUrl'); if (curl) curl.value = '';
+    var cf = $('#docCloudField'); if (cf) cf.classList.remove('is-invalid');
+    var sf = $('#docStmtField'); if (sf) sf.classList.remove('is-invalid');
     docAttachments = [
       { id: 'att-1', name: 'surat-tugas-verifikasi-q4-2026.pdf', size: '184 KB', type: 'PDF', dataUrl: '' },
       { id: 'att-2', name: 'lampiran-checklist-arsip-q4.pdf', size: '96 KB', type: 'PDF', dataUrl: '' }

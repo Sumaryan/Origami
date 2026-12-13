@@ -1,4 +1,4 @@
-# Panduan Memasang Origami UI Kit v1.1.1 di Google Apps Script (`HtmlService`)
+# Panduan Memasang Origami UI Kit v1.1.2 di Google Apps Script (`HtmlService`)
 
 Origami UI Kit dirancang dari awal agar bebas *build tool* dan berjalan mulus di dalam iframe `HtmlService` Google Apps Script.
 

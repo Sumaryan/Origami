@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" id="ogMetaThemeColor" content="#1F5A43">
-  <title>Origami UI Kit v1.1.1 — Workspace UI Kit HTML &amp; CSS Murni</title>
+  <title>Origami UI Kit v1.1.2 — Workspace UI Kit HTML &amp; CSS Murni</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -111,7 +111,7 @@
             </svg>
             <span>
               <strong class="og-brand__name">ORIGAMI</strong>
-              <small class="og-brand__ver">Workspace UI Kit v1.1.1</small>
+              <small class="og-brand__ver">Workspace UI Kit v1.1.2</small>
             </span>
           </a>
 
@@ -1502,7 +1502,7 @@
                 </header>
                 <div class="og-profile">
                   <div class="og-profile__top og-row--start">
-                    <span class="og-avatar og-avatar--xl" id="katUserAvatar">BS<span class="og-avatar__status" aria-hidden="true"></span></span>
+                    <span class="og-avatar og-avatar--xl" id="katUserAvatar"><span id="katUserAvatarText">BS</span><span class="og-avatar__status" aria-hidden="true"></span></span>
                     <div>
                       <p class="og-profile__name" id="katUserName">Budi Santoso</p>
                       <p class="og-hint" id="katUserRole">Koordinator Ruang Kerja · Unit Operasional</p>
@@ -1638,7 +1638,7 @@
                 </div>
               </div>
 
-              <div class="og-a4-wrap">
+              <div class="og-a4-wrap" tabindex="0" role="region" aria-label="Area gulir lembar laporan A4">
                 <article class="og-a4-sheet" id="a4Sheet" aria-label="Pratinjau lembar laporan A4">
                   <div class="og-a4-kop">
                     <div>
@@ -1685,7 +1685,7 @@
           <section class="og-page" id="page-dokumentasi" data-page="dokumentasi" data-title="Dokumentasi" aria-labelledby="h1-dokumentasi">
             <header class="og-page__head">
               <div>
-                <h1 class="og-page__title" id="h1-dokumentasi" tabindex="-1">Dokumentasi Origami UI Kit v1.1.1</h1>
+                <h1 class="og-page__title" id="h1-dokumentasi" tabindex="-1">Dokumentasi Origami UI Kit v1.1.2</h1>
                 <p class="og-page__sub">Arsitektur berkas CSS/JS, API JavaScript <code>OG.*</code>, kustomisasi tema &amp; layout, serta panduan Google Apps Script</p>
               </div>
             </header>
@@ -1805,7 +1805,7 @@ function include(nama) {
             </svg>
             <div>
               <strong class="og-brand__name">ORIGAMI</strong>
-              <small class="og-login__ver">Workspace UI Kit v1.1.1</small>
+              <small class="og-login__ver">Workspace UI Kit v1.1.2</small>
             </div>
           </div>
           <div class="og-stack">
@@ -1970,7 +1970,7 @@ function include(nama) {
     <div class="og-dialog__body og-stack">
       <p class="og-hint">Contoh varian <code>.og-dialog--lg</code> untuk menampilkan perbandingan ringkas atau rincian multi-kolom.</p>
       <div class="og-card og-card--flush">
-        <div class="og-table-wrap og-table-wrap--bare">
+        <div class="og-table-wrap og-table-wrap--bare" tabindex="0" role="region" aria-label="Tabel ringkasan lapisan paket">
           <table class="og-table">
             <thead><tr><th scope="col">Lapisan</th><th scope="col">Berkas</th><th scope="col">Status</th></tr></thead>
             <tbody>
@@ -2083,9 +2083,9 @@ function include(nama) {
       <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup notifikasi"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </header>
     <div class="og-dialog__body og-dialog__body--flush">
-      <div class="og-notif-item is-unread" data-notif-key="n1"><span class="og-avatar og-avatar--sm">SW</span><div><b>Sari Wulandari</b> menyelesaikan verifikasi laporan keuangan.<p class="og-hint">12 menit lalu</p></div></div>
-      <div class="og-notif-item is-unread" data-notif-key="n2"><span class="og-avatar og-avatar--sm og-avatar--accent">DP</span><div><b>Dimas Pratama</b> memperbarui skema arsip unit TI.<p class="og-hint">48 menit lalu</p></div></div>
-      <div class="og-notif-item" data-notif-key="n3"><span class="og-avatar og-avatar--sm og-avatar--violet">NK</span><div><b>Nadia Kusuma</b> mengajukan penyesuaian jadwal.<p class="og-hint">2 jam lalu</p></div></div>
+      <button type="button" class="og-notif-item is-unread" data-notif-key="n1"><span class="og-avatar og-avatar--sm">SW</span><div><b>Sari Wulandari</b> menyelesaikan verifikasi laporan keuangan.<p class="og-hint">12 menit lalu</p></div></button>
+      <button type="button" class="og-notif-item is-unread" data-notif-key="n2"><span class="og-avatar og-avatar--sm og-avatar--accent">DP</span><div><b>Dimas Pratama</b> memperbarui skema arsip unit TI.<p class="og-hint">48 menit lalu</p></div></button>
+      <button type="button" class="og-notif-item" data-notif-key="n3"><span class="og-avatar og-avatar--sm og-avatar--violet">NK</span><div><b>Nadia Kusuma</b> mengajukan penyesuaian jadwal.<p class="og-hint">2 jam lalu</p></div></button>
     </div>
     <footer class="og-dialog__foot">
       <button type="button" class="og-btn og-btn--sm" id="btnReadAllNotif">Tandai Semua Dibaca</button>
@@ -2099,7 +2099,7 @@ function include(nama) {
       <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup lembar"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </header>
     <div class="og-dialog__body og-stack og-stack--sm">
-      <button type="button" class="og-btn og-btn--block" data-route="dokumen" data-close-dialog><svg class="og-icon" aria-hidden="true"><use href="#i-upload"/></svg> Unggah &amp; Cek Dokumen</button>
+      <button type="button" class="og-btn og-btn--block og-w-full" data-route="dokumen" data-close-dialog><svg class="og-icon" aria-hidden="true"><use href="#i-upload"/></svg> Unggah &amp; Cek Dokumen</button>
       <button type="button" class="og-btn og-btn--block" data-route="katalog" data-scroll-to="laporanA4" data-close-dialog><svg class="og-icon" aria-hidden="true"><use href="#i-printer"/></svg> Buka Laporan A4</button>
       <button type="button" class="og-btn og-btn--block og-btn--ghost" data-close-dialog>Batal</button>
     </div>
@@ -2141,7 +2141,7 @@ function include(nama) {
     </div>
     <footer class="og-dialog__foot">
       <button type="button" class="og-btn og-btn--sm" data-close-dialog>Tutup</button>
-      <button type="button" class="og-btn og-btn--sm og-btn--primary og-w-full" id="btnRunSync"><svg class="og-icon" aria-hidden="true"><use href="#i-refresh"/></svg> Mulai Sinkron</button>
+      <button type="button" class="og-btn og-btn--sm og-btn--primary" id="btnRunSync"><svg class="og-icon" aria-hidden="true"><use href="#i-refresh"/></svg> Mulai Sinkron</button>
     </footer>
   </dialog>
 

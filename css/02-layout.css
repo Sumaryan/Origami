@@ -1,5 +1,5 @@
 /* ============================================================================
-   02-LAYOUT.CSS — Shell aplikasi: sasis/layar penuh, sidebar, topbar, grid (v1.1.1)
+   02-LAYOUT.CSS — Shell aplikasi: sasis/layar penuh, sidebar, topbar, grid (v1.1.2)
    ============================================================================ */
 
 /* ---------- Bingkai (sasis atau layar penuh lewat data-layout) ---------- */
@@ -326,6 +326,7 @@ html[data-view="login"] .og-login { display: grid; }
   :root:not([data-layout="full"]), [data-layout="chassis"] { --og-frame-pad: 8px; }
   .og-topbar__tools { min-width: 0; }
   .og-date-chip, .og-topbar .og-btn__text { display: none; }
+  .og-topbar__tools .og-btn--sm:not(.og-embed-open) { width: 32px; padding: 0; }
   .og-user-chip__text { max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .og-input, .og-select, .og-textarea, .og-tagbox__input, .og-palette__input { font-size: 16px; }
   .og-crumbs { display: none; }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================================
-   audit-html.js — Audit statis menyeluruh HTML, GAS Index, CSS, JS, dan BOM (v1.1.1)
+   audit-html.js — Audit statis menyeluruh HTML, GAS Index, CSS, JS, dan BOM (v1.1.2)
    Pakai: node tools/audit-html.js
    Exit code 1 bila ditemukan 1 galat saja.
    ============================================================================ */

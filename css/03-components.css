@@ -1,5 +1,5 @@
 /* ============================================================================
-   03-COMPONENTS.CSS — Komponen Origami v1.1.1 (kartu, tombol, badge, formulir,
+   03-COMPONENTS.CSS — Komponen Origami v1.1.2 (kartu, tombol, badge, formulir,
    tabel, tab, akordeon, menu, popover, dokumen, kalender, tema)
    ============================================================================ */
 
@@ -823,11 +823,16 @@
 .og-layout-preview__in::before { content: ""; background: var(--og-primary); opacity: .85; }
 .og-layout-preview--full { padding: 0; }
 .og-layout-preview--full .og-layout-preview__in { border: 0; border-radius: 0; }
-.og-notif-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-bottom: 1px solid var(--og-line); font-size: var(--og-fs-sm); }
+.og-notif-item {
+  display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 12px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--og-line);
+  font-size: var(--og-fs-sm); text-align: left; color: var(--og-ink); cursor: pointer;
+}
+.og-notif-item:hover { background: var(--og-sheet-2); }
 .og-notif-item:last-child { border-bottom: 0; }
 .og-notif-item.is-unread { background: var(--og-primary-soft); }
 
-/* ---------- Fitur Produksi v1.1.1: Dokumen Rahasia, Lampiran, Kalender 3-Mode, Stepper, Copy Field, PIN, A4 ---------- */
+/* ---------- Fitur Produksi v1.1.2: Dokumen Rahasia, Lampiran, Kalender 3-Mode, Stepper, Copy Field, PIN, A4 ---------- */
 .og-check-banner {
   display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
   background: var(--og-sheet-2); border: 1px solid var(--og-control-border);

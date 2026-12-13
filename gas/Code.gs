@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * Code.gs — Contoh Backend Google Apps Script untuk Origami UI Kit v1.1.1
+ * Code.gs — Contoh Backend Google Apps Script untuk Origami UI Kit v1.1.2
  * ----------------------------------------------------------------------------
  * Cara pakai: salin berkas ini ke Code.gs di editor Apps Script, lalu buat
  * berkas HTML: Index.html, Tema.html, Gaya.html, dan Skrip.html.
@@ -39,7 +39,7 @@ function doGet(e) {
   tpl.appUrl = appUrl;
 
   return tpl.evaluate()
-    .setTitle('Origami Workspace v1.1.1 — Contoh GAS')
+    .setTitle('Origami Workspace v1.1.2 — Contoh GAS')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
