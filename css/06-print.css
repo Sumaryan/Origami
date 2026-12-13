@@ -1,5 +1,5 @@
 /* ============================================================================
-   06-PRINT.CSS — Pratinjau lembar A4 & aturan cetak (@media print)
+   06-PRINT.CSS — Pratinjau lembar A4 & aturan cetak (@media print) v1.1
    Catatan: Kertas fisik A4 memakai warna tinta hitam di atas putih (#FFFFFF).
    ============================================================================ */
 
@@ -23,6 +23,12 @@
 .og-a4-kop {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding-bottom: 10px; border-bottom: 3px double #11161A; margin-bottom: 14px;
+}
+.og-a4-kop h2 { font-size: 16px; color: #11161A; }
+.og-a4-note {
+  margin-top: 12px; padding: 8px 10px;
+  border: 1px solid #8D969E; background: #F6F8F9;
+  font-size: 11.5px; color: #11161A;
 }
 .og-a4-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
 .og-a4-kpi > div { padding: 8px 10px; border: 1px solid #8D969E; border-radius: 3px; background: #F6F8F9; }
@@ -50,14 +56,22 @@
     --og-warning: #8C5200; --og-warning-soft: #FBF1DB; --og-warning-ink: #6B3F00;
     --og-info: #194A80; --og-info-soft: #E6EFF8; --og-info-ink: #194A80;
     --og-violet: #4A3592; --og-violet-soft: #EEEAF8; --og-violet-ink: #4A3592; --og-on-violet: #FFFFFF;
+    --og-c1: #1F5A43; --og-c2: #B8361F; --og-c3: #4A3592;
+    --og-c4: #194A80; --og-c5: #8C5200; --og-c6: #3D474F;
+    --og-heat-0: #EAEFF2; --og-heat-1: #CFE3D8; --og-heat-2: #8FC2A6;
+    --og-heat-3: #4F9272; --og-heat-4: #1F5A43;
+    --og-dark-surface: #F2F4F6; --og-on-dark: #11161A;
   }
   body { background: #FFFFFF !important; color: #11161A !important; padding: 0 !important; }
+  pre, .og-surface--dark { background: #F2F4F6 !important; color: #11161A !important; border: 1px solid #9AA4AC !important; }
   .og-sidebar, .og-topbar, .og-bottomnav, .og-scrim, .og-toasts, .og-no-print, dialog { display: none !important; }
   .og-frame, .og-app, .og-main, .og-content {
     display: block !important; border: 0 !important; box-shadow: none !important;
     padding: 0 !important; margin: 0 !important; max-width: none !important; background: #FFFFFF !important;
   }
   .og-card { box-shadow: none !important; break-inside: avoid; }
+  [data-theme="washi"] .og-metric::before { display: none !important; }
+  [data-theme="washi"] .og-metric__icon { color: #11161A !important; }
   body.og-print-a4 .og-page > *:not(#laporanA4) { display: none !important; }
   body.og-print-a4 #laporanA4 {
     border: 0 !important;

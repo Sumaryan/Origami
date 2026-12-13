@@ -1,5 +1,5 @@
 /* ============================================================================
-   01-BASE.CSS — Reset, tipografi dasar, utilitas, fokus
+   01-BASE.CSS — Reset, tipografi dasar, utilitas, fokus (v1.1)
    ============================================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -63,6 +63,7 @@ button { cursor: pointer; }
   fill: none; stroke: currentColor; stroke-width: 1.75;
   stroke-linecap: round; stroke-linejoin: round;
 }
+.og-svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- Fokus (selalu terlihat) ---------- */
 :focus-visible {
@@ -72,7 +73,9 @@ button { cursor: pointer; }
 }
 .og-surface--dark :focus-visible,
 .og-toast :focus-visible,
-.og-copybox :focus-visible { outline-color: var(--og-focus-dark); }
+.og-copybox :focus-visible,
+.og-savebar :focus-visible,
+.og-profile-pop__banner :focus-visible { outline-color: var(--og-focus-dark); }
 .og-dropzone:has(input:focus-visible) label.og-btn {
   outline: 2px solid var(--og-focus);
   outline-offset: 2px;
@@ -132,4 +135,18 @@ html.js .og-page:not(.is-active) { display: none; }
 /* Hormati preferensi gerak minimal */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Dukungan Windows High Contrast Mode */
+@media (forced-colors: active) {
+  .og-card, .og-btn, .og-badge, .og-chip, .og-popover, .og-dialog, .og-toast,
+  .og-cal__day, .og-input, .og-select, .og-textarea, .og-alert, .og-check-banner {
+    border: 1px solid CanvasText !important;
+  }
+  .og-nav__link[aria-current="page"], .og-bottomnav__link[aria-current="page"],
+  .og-cal__day.is-selected, .og-cal__day.is-range-edge,
+  .og-tab[aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px;
+  }
 }

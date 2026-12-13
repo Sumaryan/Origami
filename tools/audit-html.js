@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================================
-   audit-html.js — Audit statis menyeluruh HTML, GAS Index, CSS, JS, dan BOM.
+   audit-html.js — Audit statis menyeluruh HTML, GAS Index, CSS, JS, dan BOM (v1.1)
    Pakai: node tools/audit-html.js
    Exit code 1 bila ditemukan 1 galat saja.
    ============================================================================ */
@@ -62,7 +62,7 @@ const tokensCss = fs.readFileSync(path.join(cssDir, '00-tokens.css'), 'utf8').re
 const temaNama = ['momiji', 'nila', 'sakura', 'sumi', 'washi'];
 const petaTema = {};
 for (const t of temaNama) {
-  const re = new RegExp('(?:^|\\})\\s*(?::root\\s*,\\s*)?\\[data-theme="' + t + '"\\]\\s*\\{([\\s\\S]*?)\\n\\}', 'm');
+  const re = new RegExp('(?:^|\})\s*(?::root\s*,\s*)?\[data-theme="' + t + '"\]\s*\{([\s\S]*?)\n\}', 'm');
   const m = tokensCss.match(re);
   if (!m) { tambah('Blok tema hilang: ' + t); continue; }
   const set = new Set();
@@ -74,6 +74,17 @@ if (petaTema.momiji) {
     if (!petaTema[t]) continue;
     for (const k of petaTema.momiji) if (!petaTema[t].has(k)) tambah(`Token ${k} hilang di tema ${t}`);
     for (const k of petaTema[t]) if (!petaTema.momiji.has(k)) tambah(`Token ekstra ${k} di tema ${t}`);
+  }
+}
+
+/* Cek tidak ada opacity < 1 pada .og-nav__link[aria-current="page"] .og-nav__num di 02-layout.css */
+const layoutCss = fs.readFileSync(path.join(cssDir, '02-layout.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const reNavNum = /\.og-nav__link\[aria-current="page"\]\s+\.og-nav__num\s*\{([^}]*)\}/g;
+let mNav;
+while ((mNav = reNavNum.exec(layoutCss))) {
+  const mOp = mNav[1].match(/opacity\s*:\s*([0-9.]+)/);
+  if (mOp && parseFloat(mOp[1]) < 1) {
+    tambah('css/02-layout.css menurunkan opacity < 1 pada .og-nav__link[aria-current="page"] .og-nav__num (' + mOp[1] + ')');
   }
 }
 
@@ -96,11 +107,15 @@ const VOID = new Set(['meta', 'link', 'img', 'input', 'hr', 'br', 'source', 'col
 let totalIdUnik = 0;
 
 function auditDokumenHtml(labelBerkas, rawHtml, isGasTemplate) {
-  /* Bersihkan scriptlet GAS <?!= ... ?> dan <?= ... ?> agar parser tag tidak bingung */
   const html = isGasTemplate ? rawHtml.replace(/<\?[\s\S]*?\?>/g, '') : rawHtml;
 
   if (/\{\{gen:/.test(html)) tambah(`[${labelBerkas}] Masih ada placeholder {{gen:...}}`);
   if (/\b(TODO|FIXME|Lorem ipsum)\b/i.test(html)) tambah(`[${labelBerkas}] Teks placeholder TODO/FIXME/Lorem ipsum terdeteksi`);
+
+  /* Larang <input type="password"> di SPA agar tidak memicu dialog Save Password browser */
+  if (/<input\b[^>]*\btype="password"/i.test(html)) {
+    tambah(`[${labelBerkas}] Terdeteksi <input type="password"> yang dapat memicu pop-up Save Password saat navigasi SPA`);
+  }
 
   /* Kumpulkan semua ID & cek duplikat */
   const idSet = new Set();
@@ -133,6 +148,7 @@ function auditDokumenHtml(labelBerkas, rawHtml, isGasTemplate) {
   cekRef(/\bdata-out="([^"]+)"/g, 'data-out');
   cekRef(/\bdata-copy-target="([^"]+)"/g, 'data-copy-target');
   cekRef(/\bdata-scroll-to="([^"]+)"/g, 'data-scroll-to');
+  cekRef(/\bdata-toggle-secret="([^"]+)"/g, 'data-toggle-secret');
   cekRef(/<use\s+href="#([^"]+)"/g, 'SVG <use>');
   cekRef(/\bhref="#([^"]+)"/g, 'href="#..."');
 
@@ -144,6 +160,13 @@ function auditDokumenHtml(labelBerkas, rawHtml, isGasTemplate) {
   /* Semua <img> wajib punya alt */
   html.replace(/<img\b([^>]*)>/g, (full, attrs) => {
     if (!/\balt=/.test(attrs)) tambah(`[${labelBerkas}] Gambar tanpa atribut alt: ` + full.slice(0, 80));
+  });
+
+  /* Semua role="progressbar" wajib punya aria-valuemin, aria-valuemax, aria-valuenow */
+  html.replace(/<[^>]*\brole="progressbar"[^>]*>/g, full => {
+    if (!/\baria-valuemin=/.test(full) || !/\baria-valuemax=/.test(full) || !/\baria-valuenow=/.test(full)) {
+      tambah(`[${labelBerkas}] Progressbar tanpa atribut aria-value* lengkap: ` + full.slice(0, 90));
+    }
   });
 
   /* Semua input/select/textarea non-hidden wajib berlabel */
@@ -205,11 +228,9 @@ const jsRaw = fs.readFileSync(jsPath, 'utf8');
 const JS_NON_KELAS = new Set(['og-prefs', 'og-content', 'og-page-size', 'og-sidebar']);
 const jsKelasHilang = new Set();
 
-/* Tangkap semua token kelas og-* literal di string JS (termasuk multi-kelas dalam satu string) */
 jsRaw.replace(/['"`]([^'"`\n\r]*og-[a-z0-9_-]+[^'"`\n\r]*)['"`]/g, (_, isi) => {
   const mPref = isi.match(/(og-[a-z0-9_-]+--?)$/);
   if (mPref) {
-    /* Pola konkatenasi dinamis seperti 'og-toast--' + tipe */
     const pref = mPref[1];
     let cocok = false;
     for (const c of kelasCss) {

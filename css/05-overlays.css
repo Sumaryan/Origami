@@ -1,5 +1,5 @@
 /* ============================================================================
-   05-OVERLAYS.CSS — Dialog native, drawer, sheet, command palette, toast, chat
+   05-OVERLAYS.CSS — Dialog native, drawer, sheet, command palette, toast, chat (v1.1)
    ============================================================================ */
 
 /* ---------- Dialog dasar (<dialog class="og-dialog">) ---------- */
@@ -12,6 +12,7 @@
   box-shadow: var(--og-elev-4);
   width: min(520px, calc(100vw - 28px));
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   z-index: var(--og-z-modal);
   overflow: hidden;
 }
@@ -40,6 +41,7 @@
 .og-dialog--palette {
   margin: min(11vh, 84px) auto auto;
   width: min(580px, calc(100vw - 24px));
+  max-height: calc(100dvh - min(11vh, 84px) - 24px);
 }
 
 /* Bagian internal dialog */
@@ -51,6 +53,7 @@
 }
 .og-dialog__title { font-family: var(--og-font-display); font-size: var(--og-fs-lg); font-weight: 600; color: var(--og-ink); }
 .og-dialog__body { padding: 18px; overflow-y: auto; flex: 1; }
+.og-dialog__body--flush { padding: 0; }
 .og-dialog__foot {
   display: flex; align-items: center; justify-content: flex-end; gap: var(--og-sp-2); flex-wrap: wrap;
   padding: 12px 18px;
@@ -65,6 +68,8 @@
   border-bottom: 1px solid var(--og-line);
   background: var(--og-field-bg);
 }
+.og-palette__search:focus-within { box-shadow: inset 0 -2px 0 var(--og-focus); }
+.og-palette__empty { padding: 14px; }
 .og-palette__input {
   border: 0; outline: 0; width: 100%; background: transparent;
   font-size: var(--og-fs-md); color: var(--og-ink);
@@ -105,6 +110,19 @@
   background: var(--og-primary); color: var(--og-on-primary);
   border-color: var(--og-primary); align-self: flex-end;
 }
+.og-chat-chips {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 10px 18px 0;
+  border-top: 1px solid var(--og-line);
+  background: var(--og-sheet-2);
+}
+.og-chat-chip {
+  min-height: 28px; padding: 4px 10px;
+  background: var(--og-sheet); color: var(--og-ink);
+  border: 1px solid var(--og-control-border); border-radius: var(--og-rad-xs);
+  font-size: var(--og-fs-xs); font-weight: 600;
+}
+.og-chat-chip:hover { background: var(--og-primary-soft); color: var(--og-primary-ink); border-color: var(--og-primary); }
 
 /* ---------- Toast top-layer (popover="manual") ---------- */
 .og-toasts {
@@ -113,6 +131,7 @@
   z-index: var(--og-z-toast);
   display: flex; flex-direction: column; gap: 8px;
   max-width: min(400px, calc(100vw - 32px));
+  overflow: visible;
   pointer-events: none;
 }
 .og-toast {

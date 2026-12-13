@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * Code.gs — Contoh Backend Google Apps Script untuk Origami UI Kit v1.0
+ * Code.gs — Contoh Backend Google Apps Script untuk Origami UI Kit v1.1
  * ----------------------------------------------------------------------------
  * Cara pakai: salin berkas ini ke Code.gs di editor Apps Script, lalu buat
  * berkas HTML: Index.html, Tema.html, Gaya.html, dan Skrip.html.
@@ -9,7 +9,7 @@
 
 /**
  * Menayangkan halaman web utama melalui HtmlService.
- * Mendukung parameter ?layout=full atau ?theme=sumi di URL Web App.
+ * Mendukung parameter ?layout=full, ?theme=sumi, atau ?embed=1 di URL Web App.
  */
 function doGet(e) {
   var tpl = HtmlService.createTemplateFromFile('Index');
@@ -19,11 +19,15 @@ function doGet(e) {
   var reqLayout = e && e.parameter && e.parameter.layout ? String(e.parameter.layout) : '';
   tpl.temaDariUrl = TEMA_VALID.indexOf(reqTema) >= 0;
   tpl.layoutDariUrl = LAYOUT_VALID.indexOf(reqLayout) >= 0;
+  tpl.embedAwal = !!(e && e.parameter && String(e.parameter.embed) === '1');
   tpl.temaAwal = tpl.temaDariUrl ? reqTema : 'momiji';
-  tpl.layoutAwal = tpl.layoutDariUrl ? reqLayout : 'full';
+  tpl.layoutAwal = tpl.embedAwal ? 'full' : (tpl.layoutDariUrl ? reqLayout : 'full');
+  var appUrl = '';
+  try { appUrl = ScriptApp.getService().getUrl() || ''; } catch (err) { appUrl = ''; }
+  tpl.appUrl = appUrl;
 
   return tpl.evaluate()
-    .setTitle('Origami Workspace — Contoh GAS')
+    .setTitle('Origami Workspace v1.1 — Contoh GAS')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }

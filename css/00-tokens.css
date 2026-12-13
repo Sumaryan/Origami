@@ -1,7 +1,7 @@
 /* ============================================================================
-   00-TOKENS.CSS — Variabel desain Origami UI Kit v1.0
+   00-TOKENS.CSS — Variabel desain Origami UI Kit v1.1
    ----------------------------------------------------------------------------
-   Isi: skala non-warna (:root), 4 tema warna ([data-theme]), kerapatan
+   Isi: skala non-warna (:root), 5 tema warna ([data-theme]), kerapatan
    ([data-density]) dan layout ([data-layout]).
    Semua nama token WAJIB sama di setiap tema (dicek oleh tools/audit-html.js).
    Pasangan warna dicek kontrasnya oleh tools/audit-kontras.js.
@@ -42,7 +42,7 @@
   --og-ease: cubic-bezier(.22, 1, .36, 1);
 
   /* Lapisan z-index */
-  --og-z-sticky: 10; --og-z-nav: 30; --og-z-mobile-nav: 40; --og-z-popover: 60;
+  --og-z-sticky: 10; --og-z-nav: 30; --og-z-topbar: 35; --og-z-mobile-nav: 40; --og-z-popover: 60;
   --og-z-drawer: 80; --og-z-modal: 90; --og-z-toast: 150;
 
   /* Pola garis grafik (jenis garis tidak hanya bergantung warna) */
@@ -98,6 +98,8 @@
   --og-sheet-2: #F1F3F5;
   --og-fold: #D3D9DE;
   --og-fold-bg: var(--og-paper);
+  --og-fold-hi: #2B7357;
+  --og-fold-lo: #153F2F;
   --og-line: #D5DADE;
   --og-control-border: #7D868E;
   --og-field-bg: #FFFFFF;
@@ -123,7 +125,7 @@
   --og-on-violet: #120A2A;
 
   --og-success: #1F7A4F;  --og-success-soft: #D9EFE3;  --og-success-ink: #14532E;
-  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-warning: #9A5A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
   --og-danger:  #D13F27;  --og-danger-strong: #B42D18;  --og-danger-soft:  #FBE3DD;  --og-danger-ink:  #8E2815;  --og-on-danger: #FFFFFF;
   --og-info:    #2563A8;  --og-info-soft:    #DCE9F7;  --og-info-ink:    #194A80;
 
@@ -131,7 +133,7 @@
   --og-focus-dark: #F5C76B;
 
   --og-c1: #1F5A43; --og-c2: #E0482F; --og-c3: #8F78D6;
-  --og-c4: #2563A8; --og-c5: #B26A00; --og-c6: #4E5861;
+  --og-c4: #2563A8; --og-c5: #9A5A00; --og-c6: #4E5861;
 
   --og-st-hadir-bg: #D9EFE3; --og-st-hadir-ink: #14532E;
   --og-st-izin-bg:  #DCE9F7; --og-st-izin-ink:  #194A80;
@@ -150,12 +152,13 @@
   --og-ribbon-bg: #1F5A43;
   --og-ribbon-tab: #E0482F;
   --og-on-ribbon: #FFFFFF;
+  --og-ribbon-fold: #0F2E22;
 
   --og-dark-surface: #16322A;
   --og-on-dark: #F1F6F3;
 
   --og-shadow-rgb: 28 40 48;
-  --og-pat: rgb(255 255 255 / .45);
+  --og-pat: rgb(255 255 255 / .18);
   --og-backdrop: rgb(18 26 31 / .55);
 }
 
@@ -170,6 +173,8 @@
   --og-sheet-2: #F0F1F8;
   --og-fold: #D2D6EA;
   --og-fold-bg: var(--og-paper);
+  --og-fold-hi: #5361C2;
+  --og-fold-lo: #2B3580;
   --og-line: #D6D9EA;
   --og-control-border: #7A80A0;
   --og-field-bg: #FFFFFF;
@@ -195,7 +200,7 @@
   --og-on-violet: #120A2A;
 
   --og-success: #1F7A4F;  --og-success-soft: #D9EFE3;  --og-success-ink: #14532E;
-  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-warning: #9A5A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
   --og-danger:  #CC3B5A;  --og-danger-strong: #B02342;  --og-danger-soft:  #FBE1E7;  --og-danger-ink:  #8A1D3B;  --og-on-danger: #FFFFFF;
   --og-info:    #1F7F96;  --og-info-soft:    #D8EEF3;  --og-info-ink:    #124F5E;
 
@@ -222,12 +227,13 @@
   --og-ribbon-bg: #3F4BA8;
   --og-ribbon-tab: #E8A02A;
   --og-on-ribbon: #FFFFFF;
+  --og-ribbon-fold: #1E2661;
 
   --og-dark-surface: #1E2354;
   --og-on-dark: #F0F1FA;
 
   --og-shadow-rgb: 26 29 51;
-  --og-pat: rgb(255 255 255 / .45);
+  --og-pat: rgb(255 255 255 / .18);
   --og-backdrop: rgb(20 22 44 / .55);
 }
 
@@ -242,6 +248,8 @@
   --og-sheet-2: #F6EEF2;
   --og-fold: #E4D3DC;
   --og-fold-bg: var(--og-paper);
+  --og-fold-hi: #873B75;
+  --og-fold-lo: #4A1D40;
   --og-line: #E2D4DB;
   --og-control-border: #8A7480;
   --og-field-bg: #FFFFFF;
@@ -267,7 +275,7 @@
   --og-on-violet: #120A2A;
 
   --og-success: #2E7D55;  --og-success-soft: #DCEFE3;  --og-success-ink: #17532F;
-  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-warning: #9A5A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
   --og-danger:  #CF3A4E;  --og-danger-strong: #B3261E;  --og-danger-soft:  #FBE1E4;  --og-danger-ink:  #8A1D2C;  --og-on-danger: #FFFFFF;
   --og-info:    #2F6F8C;  --og-info-soft:    #DAEAF1;  --og-info-ink:    #174A60;
 
@@ -275,7 +283,7 @@
   --og-focus-dark: #F5C76B;
 
   --og-c1: #6B2D5C; --og-c2: #D6456B; --og-c3: #8E6FD8;
-  --og-c4: #2F6F8C; --og-c5: #B26A00; --og-c6: #5C4655;
+  --og-c4: #2F6F8C; --og-c5: #9A5A00; --og-c6: #5C4655;
 
   --og-st-hadir-bg: #DCEFE3; --og-st-hadir-ink: #17532F;
   --og-st-izin-bg:  #DAEAF1; --og-st-izin-ink:  #174A60;
@@ -294,12 +302,13 @@
   --og-ribbon-bg: #6B2D5C;
   --og-ribbon-tab: #D6456B;
   --og-on-ribbon: #FFFFFF;
+  --og-ribbon-fold: #381430;
 
   --og-dark-surface: #3A1633;
   --og-on-dark: #F9EEF5;
 
   --og-shadow-rgb: 42 27 37;
-  --og-pat: rgb(255 255 255 / .45);
+  --og-pat: rgb(255 255 255 / .18);
   --og-backdrop: rgb(36 20 31 / .55);
 }
 
@@ -315,6 +324,8 @@
   --og-sheet-2: #232A2F;
   --og-fold: #2E373D;
   --og-fold-bg: var(--og-paper);
+  --og-fold-hi: #3B8C68;
+  --og-fold-lo: #1E3A2D;
   --og-line: #2E373D;
   --og-control-border: #7C8790;
   --og-field-bg: #141A1D;
@@ -364,15 +375,16 @@
   --og-side-line: var(--og-line);
   --og-side-ink: #ECEFF1;
   --og-side-ink-2: #B4BEC6;
-  --og-ribbon-bg: #2C6B50;
+  --og-ribbon-bg: #4FB585;
   --og-ribbon-tab: #FF7A5C;
-  --og-on-ribbon: #FFFFFF;
+  --og-on-ribbon: #0B1E15;
+  --og-ribbon-fold: #286649;
 
   --og-dark-surface: #0C0F11;
   --og-on-dark: #ECEFF1;
 
   --og-shadow-rgb: 0 0 0;
-  --og-pat: rgb(0 0 0 / .4);
+  --og-pat: rgb(0 0 0 / .22);
   --og-backdrop: rgb(0 0 0 / .65);
 }
 
@@ -388,6 +400,8 @@
   --og-sheet-2: #EFE9DF;
   --og-fold: #DDD4C6;
   --og-fold-bg: var(--og-paper);
+  --og-fold-hi: #22848C;
+  --og-fold-lo: #14545A;
   --og-line: #DCD3C5;
   --og-control-border: #7A7065;
   --og-field-bg: #FFFFFF;
@@ -413,7 +427,7 @@
   --og-on-violet: #FFFFFF;
 
   --og-success: #1F7A4F;  --og-success-soft: #DBEBE3;  --og-success-ink: #14532E;
-  --og-warning: #B26A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
+  --og-warning: #9A5A00;  --og-warning-soft: #FBEBCB;  --og-warning-ink: #6B3F00;
   --og-danger:  #C83A28;  --og-danger-strong: #AD2A1A;  --og-danger-soft:  #FBE2DE;  --og-danger-ink:  #892114;  --og-on-danger: #FFFFFF;
   --og-info:    #1E6B8A;  --og-info-soft:    #DCECF2;  --og-info-ink:    #134A61;
 
@@ -421,7 +435,7 @@
   --og-focus-dark: #F5C76B;
 
   --og-c1: #18686F; --og-c2: #D65532; --og-c3: #6E5F7B;
-  --og-c4: #1E6B8A; --og-c5: #B26A00; --og-c6: #574E47;
+  --og-c4: #1E6B8A; --og-c5: #9A5A00; --og-c6: #574E47;
 
   --og-st-hadir-bg: #DBEBE3; --og-st-hadir-ink: #14532E;
   --og-st-izin-bg:  #DCECF2; --og-st-izin-ink:  #134A61;
@@ -432,20 +446,20 @@
   --og-heat-0: #E5DED4; --og-heat-1: #CBE0DD; --og-heat-2: #87B9B5;
   --og-heat-3: #458E8C; --og-heat-4: #18686F;
 
-  --og-side-bg: #2E2926;
-  --og-side-hover: #3D3632;
-  --og-side-line: #49413C;
+  --og-side-bg: #25201D;
+  --og-side-hover: #352E2A;
+  --og-side-line: #433B36;
   --og-side-ink: #F5F0E8;
   --og-side-ink-2: #C8BEB3;
-  --og-ribbon-bg: #BA4222;
-  --og-ribbon-tab: #E8924F;
+  --og-ribbon-bg: #C94B26;
+  --og-ribbon-tab: #F2A359;
   --og-on-ribbon: #FFFFFF;
+  --og-ribbon-fold: #7E2B14;
 
   --og-dark-surface: #26211E;
   --og-on-dark: #F5F0E8;
 
   --og-shadow-rgb: 46 38 32;
-  --og-pat: rgb(255 255 255 / .45);
+  --og-pat: rgb(255 255 255 / .18);
   --og-backdrop: rgb(30 24 20 / .58);
 }
-

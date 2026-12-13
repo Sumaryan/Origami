@@ -11,9 +11,8 @@ const path = require('path');
 const css = fs.readFileSync(path.join(__dirname, '..', 'css', '00-tokens.css'), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '');
 
-/* Ambil blok tema: ":root,\n[data-theme="momiji"] {" dan [data-theme="x"] { */
 function blokTema(nama) {
-  const re = new RegExp('(?:^|\\})\\s*(?::root\\s*,\\s*)?\\[data-theme="' + nama + '"\\]\\s*\\{([\\s\\S]*?)\\n\\}', 'm');
+  const re = new RegExp('(?:^|\})\s*(?::root\s*,\s*)?\[data-theme="' + nama + '"\]\s*\{([\s\S]*?)\n\}', 'm');
   const m = css.match(re);
   if (!m) throw new Error('Blok tema tidak ditemukan: ' + nama);
   const peta = {};
@@ -58,7 +57,6 @@ function rasio(a, b) {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-/* Pasangan: T = teks (4,5:1), N = non-teks / komponen / grafik (3,0:1) */
 const T = 4.5, N = 3.0;
 const pasangan = [];
 const add = (fg, bg, min, ket, opsi) => pasangan.push({ fg, bg, min, ket, ...(opsi || {}) });
@@ -78,14 +76,17 @@ const add = (fg, bg, min, ket, opsi) => pasangan.push({ fg, bg, min, ket, ...(op
 /* Warna cetak fisik (#11161A di atas #FFFFFF) */
 add('#11161A', '#FFFFFF', T, 'Teks', { label: '<code>#11161A</code> / <code>#FFFFFF</code> (Cetak)' });
 
-/* Pasangan non-teks: batas, fokus, tombol berisi di semua permukaan, dan seri grafik (>= 3,0:1) */
-[['control-border', 'sheet'], ['control-border', 'field-bg'], ['control-border', 'paper'],
+/* Pasangan non-teks: batas, fokus, tombol berisi, trek bar & seri grafik (>= 3,0:1) */
+[['control-border', 'sheet'], ['control-border', 'sheet-2'], ['control-border', 'field-bg'], ['control-border', 'paper'],
  ['focus', 'sheet'], ['focus', 'paper'], ['focus', 'field-bg'], ['focus-dark', 'dark-surface'],
- ['primary', 'sheet'], ['primary', 'sheet-2'], ['primary', 'paper'],
- ['accent', 'sheet'], ['accent-strong', 'sheet'], ['accent-strong', 'sheet-2'], ['accent-strong', 'paper'],
+ ['primary', 'sheet'], ['primary', 'sheet-2'], ['primary', 'paper'], ['primary', 'paper-2'],
+ ['accent', 'sheet'], ['accent-strong', 'sheet'], ['accent-strong', 'sheet-2'], ['accent-strong', 'paper'], ['accent-strong', 'paper-2'],
  ['danger', 'sheet'], ['danger-strong', 'sheet'], ['danger-strong', 'sheet-2'], ['danger-strong', 'paper'],
- ['violet', 'sheet'],
- ['c1', 'sheet'], ['c2', 'sheet'], ['c3', 'sheet'], ['c4', 'sheet'], ['c5', 'sheet'], ['c6', 'sheet']
+ ['violet', 'sheet'], ['violet', 'paper-2'],
+ ['warning', 'sheet'], ['warning', 'line'], ['warning', 'paper-2'], ['success', 'sheet'], ['info', 'sheet'],
+ ['ribbon-bg', 'side-bg'], ['ribbon-bg', 'paper'],
+ ['c1', 'sheet'], ['c2', 'sheet'], ['c3', 'sheet'], ['c4', 'sheet'], ['c5', 'sheet'], ['c6', 'sheet'],
+ ['c1', 'paper-2'], ['c2', 'paper-2'], ['c3', 'paper-2']
 ].forEach(([f, b]) => add(f, b, N, 'Non-teks'));
 
 /* Fokus aktif di sidebar: --og-focus-dark pada sidebar gelap (sumi, washi), --og-focus pada sidebar terang */
@@ -93,6 +94,26 @@ add('#11161A', '#FFFFFF', T, 'Teks', { label: '<code>#11161A</code> / <code>#FFF
   add('focus', sb, N, 'Non-teks', {
     fgByTheme: { sumi: 'focus-dark', washi: 'focus-dark' },
     label: 'Fokus sidebar aktif / <code>--og-' + sb + '</code>'
+  });
+});
+
+/* Logo utama sidebar di atas --og-side-bg (gading --og-side-ink di Washi, --og-primary di tema lain) */
+add('primary', 'side-bg', N, 'Non-teks', {
+  fgByTheme: { washi: 'side-ink' },
+  label: 'Logo sidebar / <code>--og-side-bg</code>'
+});
+
+/* Logo layar Login (--og-on-dark) di atas panel gelap --og-dark-surface */
+add('on-dark', 'dark-surface', N, 'Non-teks', { label: 'Logo Login / <code>--og-dark-surface</code>' });
+
+/* Centang stepper selesai (--og-sheet di atas --og-success) */
+add('sheet', 'success', N, 'Non-teks', { label: 'Centang stepper / <code>--og-success</code>' });
+
+/* Simulasi separuh atas bar warning 2-nada (+7% putih di atas --og-warning terhadap --og-line & --og-paper-2) */
+['line', 'paper-2'].forEach(bgTok => {
+  add('warning', bgTok, N, 'Non-teks', {
+    blendWhite: 0.07,
+    label: '<code>--og-warning</code> (+7% lipatan) / <code>--og-' + bgTok + '</code>'
   });
 });
 

@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Origami UI Kit v1.0 — Workspace UI Kit HTML &amp; CSS Murni</title>
+  <meta name="theme-color" id="ogMetaThemeColor" content="#1F5A43">
+  <title>Origami UI Kit v1.1 — Workspace UI Kit HTML &amp; CSS Murni</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -37,9 +38,10 @@
 </head>
 <body>
   <a href="#og-content" class="og-skip-link">Lewati ke konten utama</a>
+  <div class="og-sr-only" id="ogLiveRegion" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ===== Sprite ikon (gaya garis, 24x24) ===== -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <svg width="0" height="0" class="og-svg-sprite" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.9.8 3 2.7 3 5.6"/></symbol>
       <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
@@ -100,41 +102,43 @@
 
       <!-- ===== SIDEBAR ===== -->
       <aside class="og-sidebar" id="og-sidebar" aria-label="Navigasi utama">
-        <a class="og-brand" href="#page-dasbor" data-route="dasbor" aria-label="Origami — kembali ke Dasbor Utama">
-          <svg class="og-brand__logo" viewBox="0 0 40 40" aria-hidden="true">
-            <path class="og-logo-a" d="M4 4h22l10 10v22H4z"/>
-            <path class="og-logo-b" d="M26 4v10h10z"/>
-            <path class="og-logo-c" d="M11 15h11M11 22h18M11 29h9"/>
-          </svg>
-          <span>
-            <strong class="og-brand__name">ORIGAMI</strong>
-            <small class="og-brand__ver">Workspace UI Kit v1.0</small>
-          </span>
-        </a>
+        <div class="og-sidebar__inner">
+          <a class="og-brand" href="#page-dasbor" data-route="dasbor" aria-label="Origami — kembali ke Dasbor Utama">
+            <svg class="og-brand__logo" viewBox="0 0 40 40" aria-hidden="true">
+              <path class="og-logo-a" d="M4 4h22l10 10v22H4z"/>
+              <path class="og-logo-b" d="M26 4v10h10z"/>
+              <path class="og-logo-c" d="M11 15h11M11 22h18M11 29h9"/>
+            </svg>
+            <span>
+              <strong class="og-brand__name">ORIGAMI</strong>
+              <small class="og-brand__ver">Workspace UI Kit v1.1</small>
+            </span>
+          </a>
 
-        <nav class="og-nav" aria-label="Menu utama">
-          <p class="og-nav__label og-eyebrow">Menu Utama</p>
-          <ul class="og-nav__list">
-            <li class="og-nav__item"><a class="og-nav__link" href="#page-dasbor" data-route="dasbor"><span class="og-nav__num">01 /</span> Dasbor Utama</a></li>
-            <li class="og-nav__item"><a class="og-nav__link" href="#page-dokumen" data-route="dokumen"><span class="og-nav__num">02 /</span> Cek Dokumen <span class="og-badge og-badge--new og-nav__badge">Baru</span></a></li>
-            <li class="og-nav__item"><a class="og-nav__link" href="#page-kalender" data-route="kalender"><span class="og-nav__num">03 /</span> Kalender &amp; Jadwal <span class="og-badge og-badge--count og-nav__badge">9</span></a></li>
-            <li class="og-nav__item"><a class="og-nav__link" href="#page-data" data-route="data"><span class="og-nav__num">04 /</span> Data &amp; Formulir</a></li>
-            <li class="og-nav__item"><a class="og-nav__link" href="#page-grafik" data-route="grafik"><span class="og-nav__num">05 /</span> Grafik &amp; Token</a></li>
-            <li class="og-nav__item"><a class="og-nav__link" href="#page-katalog" data-route="katalog"><span class="og-nav__num">06 /</span> Katalog UI Kit</a></li>
-            <li class="og-nav__item"><a class="og-nav__link" href="#page-dokumentasi" data-route="dokumentasi"><span class="og-nav__num">07 /</span> Dokumentasi</a></li>
-          </ul>
-        </nav>
+          <nav class="og-nav" aria-label="Menu utama">
+            <p class="og-nav__label og-eyebrow">Menu Utama</p>
+            <ul class="og-nav__list">
+              <li class="og-nav__item"><a class="og-nav__link" href="#page-dasbor" data-route="dasbor"><svg class="og-icon og-nav__icon" aria-hidden="true"><use href="#i-grid"/></svg><span class="og-nav__num">01 /</span> Dasbor Utama</a></li>
+              <li class="og-nav__item"><a class="og-nav__link" href="#page-dokumen" data-route="dokumen"><svg class="og-icon og-nav__icon" aria-hidden="true"><use href="#i-file"/></svg><span class="og-nav__num">02 /</span> Cek Dokumen <span class="og-badge og-badge--new og-nav__badge">Baru</span></a></li>
+              <li class="og-nav__item"><a class="og-nav__link" href="#page-kalender" data-route="kalender"><svg class="og-icon og-nav__icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="og-nav__num">03 /</span> Kalender &amp; Jadwal <span class="og-badge og-badge--count og-nav__badge">10</span></a></li>
+              <li class="og-nav__item"><a class="og-nav__link" href="#page-data" data-route="data"><svg class="og-icon og-nav__icon" aria-hidden="true"><use href="#i-layers"/></svg><span class="og-nav__num">04 /</span> Data &amp; Formulir</a></li>
+              <li class="og-nav__item"><a class="og-nav__link" href="#page-grafik" data-route="grafik"><svg class="og-icon og-nav__icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="og-nav__num">05 /</span> Grafik &amp; Token</a></li>
+              <li class="og-nav__item"><a class="og-nav__link" href="#page-katalog" data-route="katalog"><svg class="og-icon og-nav__icon" aria-hidden="true"><use href="#i-layout"/></svg><span class="og-nav__num">06 /</span> Katalog UI Kit</a></li>
+              <li class="og-nav__item"><a class="og-nav__link" href="#page-dokumentasi" data-route="dokumentasi"><svg class="og-icon og-nav__icon" aria-hidden="true"><use href="#i-book"/></svg><span class="og-nav__num">07 /</span> Dokumentasi</a></li>
+            </ul>
+          </nav>
 
-        <div class="og-side-bottom">
-          <button type="button" class="og-assistant" data-open-dialog="dlgAsisten">
-            <svg class="og-icon" aria-hidden="true"><use href="#i-chat"/></svg>
-            <span>Tanya Asisten</span>
-            <svg class="og-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            <span class="og-assistant__fold" aria-hidden="true"></span>
-          </button>
-          <div class="og-side-links">
-            <a class="og-side-link" href="#page-login" data-route="login"><svg class="og-icon" aria-hidden="true"><use href="#i-login"/></svg> Pratinjau Login</a>
-            <button type="button" class="og-side-link" data-open-dialog="dlgKeluar"><svg class="og-icon" aria-hidden="true"><use href="#i-logout"/></svg> Keluar Sesi</button>
+          <div class="og-side-bottom">
+            <button type="button" class="og-assistant" data-open-dialog="dlgAsisten">
+              <svg class="og-icon" aria-hidden="true"><use href="#i-chat"/></svg>
+              <span>Tanya Asisten</span>
+              <svg class="og-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              <span class="og-assistant__fold" aria-hidden="true"></span>
+            </button>
+            <div class="og-side-links">
+              <a class="og-side-link" href="#page-login" data-route="login"><svg class="og-icon" aria-hidden="true"><use href="#i-login"/></svg> Pratinjau Login</a>
+              <button type="button" class="og-side-link" data-open-dialog="dlgKeluar"><svg class="og-icon" aria-hidden="true"><use href="#i-logout"/></svg> Keluar Sesi</button>
+            </div>
           </div>
         </div>
       </aside>
@@ -154,50 +158,122 @@
               <svg class="og-icon" aria-hidden="true"><use href="#i-search"/></svg>
               <span class="og-btn__text">Cari</span> <span class="og-kbd og-btn__text">Ctrl+K</span>
             </button>
+
+            <!-- Popover Pengaturan Tampilan -->
             <div class="og-popover-anchor">
               <button type="button" class="og-btn og-btn--sm" data-popover="popTampilan" aria-expanded="false" aria-controls="popTampilan" aria-label="Pengaturan tampilan">
                 <svg class="og-icon" aria-hidden="true"><use href="#i-sliders"/></svg>
                 <span class="og-btn__text">Tampilan</span>
               </button>
               <div class="og-popover" id="popTampilan" role="dialog" aria-label="Pengaturan tampilan" hidden>
+                <div class="og-popover__head">
+                  <span class="og-popover__heading">Pengaturan Tampilan</span>
+                  <span class="og-badge og-badge--neutral" id="popThemeActive">Momiji</span>
+                </div>
                 <div class="og-popover__group">
                   <p class="og-popover__title">Tema warna</p>
-                  <div class="og-btn-group" role="group" aria-label="Tema warna" style="flex-wrap:wrap">
-                    <button type="button" class="og-btn og-btn--sm" data-set-theme="momiji" aria-pressed="true">Momiji</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-theme="nila" aria-pressed="false">Nila</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-theme="sakura" aria-pressed="false">Sakura</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-theme="sumi" aria-pressed="false">Sumi</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-theme="washi" aria-pressed="false">Washi</button>
+                  <div class="og-theme-grid" role="group" aria-label="Tema warna">
+                    <button type="button" class="og-theme-opt" data-set-theme="momiji" aria-pressed="true"><span class="og-swatch-split og-swatch-split--momiji" aria-hidden="true"></span>Momiji</button>
+                    <button type="button" class="og-theme-opt" data-set-theme="nila" aria-pressed="false"><span class="og-swatch-split og-swatch-split--nila" aria-hidden="true"></span>Nila</button>
+                    <button type="button" class="og-theme-opt" data-set-theme="sakura" aria-pressed="false"><span class="og-swatch-split og-swatch-split--sakura" aria-hidden="true"></span>Sakura</button>
+                    <button type="button" class="og-theme-opt" data-set-theme="sumi" aria-pressed="false"><span class="og-swatch-split og-swatch-split--sumi" aria-hidden="true"></span>Sumi</button>
+                    <button type="button" class="og-theme-opt" data-set-theme="washi" aria-pressed="false"><span class="og-swatch-split og-swatch-split--washi" aria-hidden="true"></span>Washi</button>
                   </div>
                 </div>
                 <div class="og-popover__group">
                   <p class="og-popover__title">Gaya menu</p>
-                  <div class="og-btn-group" role="group" aria-label="Gaya menu">
-                    <button type="button" class="og-btn og-btn--sm" data-set-nav-style="ribbon" aria-pressed="true">Pita Runcing</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-nav-style="wrap" aria-pressed="false">Pita Bungkus</button>
+                  <div class="og-popover__seg" role="group" aria-label="Gaya menu">
+                    <button type="button" data-set-nav-style="ribbon" aria-pressed="true">Nomor</button>
+                    <button type="button" data-set-nav-style="wrap" aria-pressed="false">Ikon</button>
                   </div>
                 </div>
-                <div class="og-popover__group">
+                <div class="og-popover__group" data-embed-hide>
                   <p class="og-popover__title">Layout</p>
-                  <div class="og-btn-group" role="group" aria-label="Layout">
-                    <button type="button" class="og-btn og-btn--sm" data-set-layout="chassis" aria-pressed="true">Sasis</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-layout="full" aria-pressed="false">Layar Penuh</button>
+                  <div class="og-popover__seg" role="group" aria-label="Layout">
+                    <button type="button" data-set-layout="chassis" aria-pressed="true">Sasis</button>
+                    <button type="button" data-set-layout="full" aria-pressed="false">Layar Penuh</button>
                   </div>
                 </div>
                 <div class="og-popover__group">
                   <p class="og-popover__title">Kerapatan</p>
-                  <div class="og-btn-group" role="group" aria-label="Kerapatan">
-                    <button type="button" class="og-btn og-btn--sm" data-set-density="comfortable" aria-pressed="true">Nyaman</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-density="compact" aria-pressed="false">Ringkas</button>
+                  <div class="og-popover__seg" role="group" aria-label="Kerapatan">
+                    <button type="button" data-set-density="comfortable" aria-pressed="true">Nyaman</button>
+                    <button type="button" data-set-density="compact" aria-pressed="false">Ringkas</button>
                   </div>
                 </div>
               </div>
             </div>
-            <a class="og-btn og-btn--xs og-btn--primary og-embed-open" id="btnEmbedOpen" href="index.html" target="_blank" rel="noopener">
-              <svg class="og-icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg> Buka Penuh
+
+            <!-- Popover Pusat Notifikasi -->
+            <div class="og-popover-anchor">
+              <button type="button" class="og-btn og-btn--sm og-btn--icon og-notif-btn" id="btnTopNotif" data-popover="popNotif" aria-expanded="false" aria-controls="popNotif" aria-label="Notifikasi tim">
+                <svg class="og-icon" aria-hidden="true"><use href="#i-bell"/></svg>
+                <span class="og-notif-dot" id="topNotifDot" aria-hidden="true"></span>
+              </button>
+              <div class="og-popover" id="popNotif" role="dialog" aria-label="Pusat notifikasi" hidden>
+                <div class="og-popover__head">
+                  <span class="og-popover__heading">Notifikasi Tim</span>
+                  <span class="og-badge og-badge--new" id="topNotifCount">2 Baru</span>
+                </div>
+                <div class="og-notif-pop-list" id="topNotifList">
+                  <button type="button" class="og-notif-entry is-unread" data-notif-item>
+                    <b>Sari Wulandari · 12 mnt lalu</b>
+                    <span>Menyelesaikan verifikasi laporan keuangan bulanan.</span>
+                  </button>
+                  <button type="button" class="og-notif-entry is-unread" data-notif-item>
+                    <b>Dimas Pratama · 48 mnt lalu</b>
+                    <span>Memperbarui skema arsip digital unit TI serta pengujian.</span>
+                  </button>
+                  <button type="button" class="og-notif-entry" data-notif-item>
+                    <b>Nadia Kusuma · 2 jam lalu</b>
+                    <span>Mengajukan penyesuaian jadwal koordinasi unit layanan.</span>
+                  </button>
+                </div>
+                <div class="og-popover__foot og-row--between">
+                  <button type="button" class="og-btn og-btn--xs og-btn--ghost" id="btnMarkAllNotifTop">Tandai dibaca</button>
+                  <button type="button" class="og-btn og-btn--xs" data-open-dialog="dlgNotif">Lihat Semua</button>
+                </div>
+              </div>
+            </div>
+
+            <a class="og-btn og-btn--xs og-btn--primary og-embed-open" id="btnEmbedOpen" href="index.html" target="_blank" rel="noopener" aria-label="Buka demo layar penuh di tab baru">
+              <svg class="og-icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg> <span class="og-btn__text">Buka Penuh</span>
             </a>
-            <span class="og-btn og-btn--sm og-date-chip" style="pointer-events:none">Jumat, 11 Desember 2026</span>
-            <span class="og-user-chip"><span class="og-avatar" aria-hidden="true">BS</span> Budi Santoso · Koordinator</span>
+            <span class="og-date-chip">Jumat, 11 Desember 2026</span>
+
+            <!-- Kartu Nama Topbar + Popover Profil -->
+            <div class="og-popover-anchor">
+              <button type="button" class="og-user-chip" id="btnTopProfil" data-popover="popProfil" aria-expanded="false" aria-controls="popProfil" aria-label="Menu profil pengguna">
+                <span class="og-avatar" id="topUserAvatar" aria-hidden="true">BS</span>
+                <span class="og-user-chip__text" id="topUserName">Budi Santoso · Koordinator</span>
+                <svg class="og-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+              <div class="og-popover og-popover--profile" id="popProfil" role="dialog" aria-label="Profil pengguna" hidden>
+                <div class="og-profile-pop__banner">
+                  <span class="og-eyebrow" style="color:var(--og-on-dark)">Sesi Aktif</span>
+                  <span class="og-badge og-badge--approved">Online</span>
+                </div>
+                <div class="og-profile-pop__body">
+                  <div class="og-profile-pop__head">
+                    <span class="og-avatar og-avatar--lg" id="popUserAvatar">BS</span>
+                    <button type="button" class="og-btn og-btn--xs" data-open-dialog="dlgEditProfil"><svg class="og-icon" aria-hidden="true"><use href="#i-edit"/></svg> Sunting Profil</button>
+                  </div>
+                  <div>
+                    <b id="popUserName" style="font-size:var(--og-fs-md)">Budi Santoso</b>
+                    <p class="og-hint" id="popUserRole">Koordinator Ruang Kerja · Unit Operasional</p>
+                  </div>
+                  <div class="og-profile-pop__stats">
+                    <div><b>128</b><small>Anggota</small></div>
+                    <div><b>94,6%</b><small>Capaian</small></div>
+                    <div><b>342</b><small>Laporan</small></div>
+                  </div>
+                  <div class="og-row og-row--between">
+                    <button type="button" class="og-btn og-btn--xs og-btn--ghost" data-open-dialog="dlgPintasan">Pintasan (?)</button>
+                    <button type="button" class="og-btn og-btn--xs og-btn--danger" data-open-dialog="dlgKeluar">Keluar Sesi</button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
 
@@ -220,22 +296,22 @@
             <div class="og-grid">
               <article class="og-card og-card--fold og-metric og-span-3">
                 <p class="og-metric__label"><b>01</b> // Total Anggota Aktif</p>
-                <p class="og-metric__value">128</p>
+                <p class="og-metric__value" data-countup="128" data-decimals="0">128</p>
                 <p class="og-metric__foot"><span><span class="og-delta"><svg class="og-icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>+14%</span><span class="og-sr-only">naik 14 persen</span> bulan ini</span><svg class="og-icon og-metric__icon" aria-hidden="true"><use href="#i-users"/></svg></p>
               </article>
-              <article class="og-card og-card--fold og-metric og-span-3">
+              <article class="og-card og-card--fold og-metric og-metric--accent og-span-3">
                 <p class="og-metric__label"><b>02</b> // Tingkat Penyelesaian</p>
-                <p class="og-metric__value">94,6%</p>
+                <p class="og-metric__value" data-countup="94.6" data-decimals="1" data-suffix="%">94,6%</p>
                 <p class="og-metric__foot"><span><span class="og-delta"><svg class="og-icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>+2,4%</span><span class="og-sr-only">naik 2,4 persen</span> dari target</span><svg class="og-icon og-metric__icon" aria-hidden="true"><use href="#i-check-circle"/></svg></p>
               </article>
-              <article class="og-card og-card--fold og-metric og-span-3">
+              <article class="og-card og-card--fold og-metric og-metric--warn og-span-3">
                 <p class="og-metric__label"><b>03</b> // Menunggu Tinjauan</p>
-                <p class="og-metric__value">12</p>
-                <p class="og-metric__foot"><span><span class="og-delta og-delta--down"><svg class="og-icon" aria-hidden="true"><use href="#i-arrow-down-right"/></svg>−33%</span><span class="og-sr-only">turun 33 persen, membaik</span> pekan lalu</span><svg class="og-icon og-metric__icon" aria-hidden="true" style="color:var(--og-accent-ink)"><use href="#i-inbox"/></svg></p>
+                <p class="og-metric__value" data-countup="12" data-decimals="0">12</p>
+                <p class="og-metric__foot"><span><span class="og-delta og-delta--down"><svg class="og-icon" aria-hidden="true"><use href="#i-arrow-down-right"/></svg>−33%</span><span class="og-sr-only">turun 33 persen, membaik</span> pekan lalu</span><svg class="og-icon og-metric__icon" aria-hidden="true"><use href="#i-inbox"/></svg></p>
               </article>
               <article class="og-card og-card--fold og-metric og-span-3">
                 <p class="og-metric__label"><b>04</b> // Laporan Tersimpan</p>
-                <p class="og-metric__value">342</p>
+                <p class="og-metric__value" data-countup="342" data-decimals="0">342</p>
                 <p class="og-metric__foot"><span><span class="og-delta"><svg class="og-icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>+28%</span><span class="og-sr-only">naik 28 laporan</span> minggu ini</span><svg class="og-icon og-metric__icon" aria-hidden="true"><use href="#i-file"/></svg></p>
               </article>
 
@@ -250,12 +326,35 @@
                 </header>
                 <div class="og-line-split">
                   <div>
-                    <p class="og-eyebrow">Tren Capaian</p>
-                    <div data-chart-pane="7"><svg class="og-chart-svg" viewBox="0 0 440 195" role="img" aria-label="Tren capaian 7 hari terakhir"><defs><linearGradient id="ogAreaGrad_g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--og-primary)" stop-opacity="0.18"/><stop offset="100%" stop-color="var(--og-primary)" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ogAreaGrad_g7)" points="26,125.6 90.7,93.4 155.3,101.5 220,65.2 284.7,73.3 349.3,53.1 414,61.2 414,167 26,167"/><line class="og-axis" x1="18" y1="167" x2="422" y2="167"/><line class="og-guide" x1="26" y1="125.6" x2="26" y2="167"/><line class="og-guide" x1="90.7" y1="93.4" x2="90.7" y2="167"/><line class="og-guide" x1="155.3" y1="101.5" x2="155.3" y2="167"/><line class="og-guide" x1="220" y1="65.2" x2="220" y2="167"/><line class="og-guide" x1="284.7" y1="73.3" x2="284.7" y2="167"/><line class="og-guide" x1="349.3" y1="53.1" x2="349.3" y2="167"/><line class="og-guide" x1="414" y1="61.2" x2="414" y2="167"/><polygon class="og-fold-up-a" points="26,114.6 90.7,82.4 90.7,93.4 26,125.6"/><polygon class="og-fold-up-b" points="90.7,82.4 155.3,90.5 155.3,101.5 90.7,93.4"/><polygon class="og-fold-up-a" points="155.3,90.5 220,54.2 220,65.2 155.3,101.5"/><polygon class="og-fold-b" points="220,54.2 284.7,62.3 284.7,73.3 220,65.2"/><polygon class="og-fold-a" points="284.7,62.3 349.3,42.1 349.3,53.1 284.7,73.3"/><polygon class="og-fold-b" points="349.3,42.1 414,50.2 414,61.2 349.3,53.1"/><text class="og-val" x="26" y="106.6" text-anchor="middle">78</text><text x="26" y="187" text-anchor="middle">Sen</text><text class="og-val" x="90.7" y="74.4" text-anchor="middle">86</text><text x="90.7" y="187" text-anchor="middle">Sel</text><text class="og-val" x="155.3" y="82.5" text-anchor="middle">84</text><text x="155.3" y="187" text-anchor="middle">Rab</text><text class="og-val" x="220" y="46.2" text-anchor="middle">93</text><text x="220" y="187" text-anchor="middle">Kam</text><text class="og-val" x="284.7" y="54.3" text-anchor="middle">91</text><text x="284.7" y="187" text-anchor="middle">Jum</text><text class="og-val" x="349.3" y="34.1" text-anchor="middle">96</text><text x="349.3" y="187" text-anchor="middle">Sab</text><text class="og-val" x="414" y="42.2" text-anchor="middle">94</text><text x="414" y="187" text-anchor="middle">Min</text></svg><table class="og-sr-only"><caption>Tren capaian 7 hari terakhir</caption><thead><tr><th>Periode</th><th>Capaian</th></tr></thead><tbody><tr><td>Sen</td><td>78%</td></tr><tr><td>Sel</td><td>86%</td></tr><tr><td>Rab</td><td>84%</td></tr><tr><td>Kam</td><td>93%</td></tr><tr><td>Jum</td><td>91%</td></tr><tr><td>Sab</td><td>96%</td></tr><tr><td>Min</td><td>94%</td></tr></tbody></table></div>
-                    <div data-chart-pane="6" hidden><svg class="og-chart-svg" viewBox="0 0 440 195" role="img" aria-label="Tren capaian 6 bulan terakhir"><defs><linearGradient id="ogAreaGrad_g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--og-primary)" stop-opacity="0.18"/><stop offset="100%" stop-color="var(--og-primary)" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ogAreaGrad_g6)" points="26,141.7 103.6,113.5 181.2,105.5 258.8,81.3 336.4,73.3 414,57.1 414,167 26,167"/><line class="og-axis" x1="18" y1="167" x2="422" y2="167"/><line class="og-guide" x1="26" y1="141.7" x2="26" y2="167"/><line class="og-guide" x1="103.6" y1="113.5" x2="103.6" y2="167"/><line class="og-guide" x1="181.2" y1="105.5" x2="181.2" y2="167"/><line class="og-guide" x1="258.8" y1="81.3" x2="258.8" y2="167"/><line class="og-guide" x1="336.4" y1="73.3" x2="336.4" y2="167"/><line class="og-guide" x1="414" y1="57.1" x2="414" y2="167"/><polygon class="og-fold-up-a" points="26,130.7 103.6,102.5 103.6,113.5 26,141.7"/><polygon class="og-fold-up-b" points="103.6,102.5 181.2,94.5 181.2,105.5 103.6,113.5"/><polygon class="og-fold-up-a" points="181.2,94.5 258.8,70.3 258.8,81.3 181.2,105.5"/><polygon class="og-fold-b" points="258.8,70.3 336.4,62.3 336.4,73.3 258.8,81.3"/><polygon class="og-fold-a" points="336.4,62.3 414,46.1 414,57.1 336.4,73.3"/><text class="og-val" x="26" y="122.7" text-anchor="middle">74</text><text x="26" y="187" text-anchor="middle">Jul</text><text class="og-val" x="103.6" y="94.5" text-anchor="middle">81</text><text x="103.6" y="187" text-anchor="middle">Agu</text><text class="og-val" x="181.2" y="86.5" text-anchor="middle">83</text><text x="181.2" y="187" text-anchor="middle">Sep</text><text class="og-val" x="258.8" y="62.3" text-anchor="middle">89</text><text x="258.8" y="187" text-anchor="middle">Okt</text><text class="og-val" x="336.4" y="54.3" text-anchor="middle">91</text><text x="336.4" y="187" text-anchor="middle">Nov</text><text class="og-val" x="414" y="38.1" text-anchor="middle">95</text><text x="414" y="187" text-anchor="middle">Des</text></svg><table class="og-sr-only"><caption>Tren capaian 6 bulan terakhir</caption><thead><tr><th>Periode</th><th>Capaian</th></tr></thead><tbody><tr><td>Jul</td><td>74%</td></tr><tr><td>Agu</td><td>81%</td></tr><tr><td>Sep</td><td>83%</td></tr><tr><td>Okt</td><td>89%</td></tr><tr><td>Nov</td><td>91%</td></tr><tr><td>Des</td><td>95%</td></tr></tbody></table></div>
+                    <p class="og-eyebrow">Tren Capaian (Arahkan / Klik Titik)</p>
+                    <div data-chart-pane="7" class="og-chart-stage">
+                      <div class="og-chart-tip" hidden></div>
+                      <svg class="og-chart-svg" viewBox="0 0 440 195" role="img" aria-label="Tren capaian 7 hari terakhir"><defs><linearGradient id="ogAreaGrad_g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--og-primary)" stop-opacity="0.18"/><stop offset="100%" stop-color="var(--og-primary)" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ogAreaGrad_g7)" points="26,125.6 90.7,93.4 155.3,101.5 220,65.2 284.7,73.3 349.3,53.1 414,61.2 414,167 26,167"/><line class="og-axis" x1="18" y1="167" x2="422" y2="167"/><line class="og-guide" x1="26" y1="125.6" x2="26" y2="167"/><line class="og-guide" x1="90.7" y1="93.4" x2="90.7" y2="167"/><line class="og-guide" x1="155.3" y1="101.5" x2="155.3" y2="167"/><line class="og-guide" x1="220" y1="65.2" x2="220" y2="167"/><line class="og-guide" x1="284.7" y1="73.3" x2="284.7" y2="167"/><line class="og-guide" x1="349.3" y1="53.1" x2="349.3" y2="167"/><line class="og-guide" x1="414" y1="61.2" x2="414" y2="167"/><g class="og-fold-ribbon"><polygon class="og-fold-up-a" points="26,114.6 90.7,82.4 90.7,93.4 26,125.6"/><polygon class="og-fold-up-b" points="90.7,82.4 155.3,90.5 155.3,101.5 90.7,93.4"/><polygon class="og-fold-up-a" points="155.3,90.5 220,54.2 220,65.2 155.3,101.5"/><polygon class="og-fold-b" points="220,54.2 284.7,62.3 284.7,73.3 220,65.2"/><polygon class="og-fold-a" points="284.7,62.3 349.3,42.1 349.3,53.1 284.7,73.3"/><polygon class="og-fold-b" points="349.3,42.1 414,50.2 414,61.2 349.3,53.1"/></g><text class="og-val" x="26" y="106.6" text-anchor="middle">78</text><text x="26" y="187" text-anchor="middle">Sen</text><text class="og-val" x="90.7" y="74.4" text-anchor="middle">86</text><text x="90.7" y="187" text-anchor="middle">Sel</text><text class="og-val" x="155.3" y="82.5" text-anchor="middle">84</text><text x="155.3" y="187" text-anchor="middle">Rab</text><text class="og-val" x="220" y="46.2" text-anchor="middle">93</text><text x="220" y="187" text-anchor="middle">Kam</text><text class="og-val" x="284.7" y="54.3" text-anchor="middle">91</text><text x="284.7" y="187" text-anchor="middle">Jum</text><text class="og-val" x="349.3" y="34.1" text-anchor="middle">96</text><text x="349.3" y="187" text-anchor="middle">Sab</text><text class="og-val" x="414" y="42.2" text-anchor="middle">94</text><text x="414" y="187" text-anchor="middle">Min</text>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Senin: capaian 78 persen" data-pt-label="Senin" data-pt-val="78%" data-pt-x="6" data-pt-y="58"><circle class="og-pt-dot" cx="26" cy="114.6" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Selasa: capaian 86 persen" data-pt-label="Selasa" data-pt-val="86%" data-pt-x="21" data-pt-y="42"><circle class="og-pt-dot" cx="90.7" cy="82.4" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Rabu: capaian 84 persen" data-pt-label="Rabu" data-pt-val="84%" data-pt-x="35" data-pt-y="46"><circle class="og-pt-dot" cx="155.3" cy="90.5" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Kamis: capaian 93 persen" data-pt-label="Kamis" data-pt-val="93%" data-pt-x="50" data-pt-y="28"><circle class="og-pt-dot" cx="220" cy="54.2" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Jumat: capaian 91 persen" data-pt-label="Jumat" data-pt-val="91%" data-pt-x="65" data-pt-y="32"><circle class="og-pt-dot" cx="284.7" cy="62.3" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Sabtu: capaian 96 persen (Puncak)" data-pt-label="Sabtu (Puncak)" data-pt-val="96%" data-pt-x="79" data-pt-y="21"><circle class="og-pt-dot" cx="349.3" cy="42.1" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Minggu: capaian 94 persen" data-pt-label="Minggu" data-pt-val="94%" data-pt-x="94" data-pt-y="25"><circle class="og-pt-dot" cx="414" cy="50.2" r="4"/></g>
+                      </svg>
+                      <table class="og-sr-only"><caption>Tren capaian 7 hari terakhir</caption><thead><tr><th>Periode</th><th>Capaian</th></tr></thead><tbody><tr><td>Sen</td><td>78%</td></tr><tr><td>Sel</td><td>86%</td></tr><tr><td>Rab</td><td>84%</td></tr><tr><td>Kam</td><td>93%</td></tr><tr><td>Jum</td><td>91%</td></tr><tr><td>Sab</td><td>96%</td></tr><tr><td>Min</td><td>94%</td></tr></tbody></table>
+                    </div>
+                    <div data-chart-pane="6" class="og-chart-stage" hidden>
+                      <div class="og-chart-tip" hidden></div>
+                      <svg class="og-chart-svg" viewBox="0 0 440 195" role="img" aria-label="Tren capaian 6 bulan terakhir"><defs><linearGradient id="ogAreaGrad_g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--og-primary)" stop-opacity="0.18"/><stop offset="100%" stop-color="var(--og-primary)" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#ogAreaGrad_g6)" points="26,141.7 103.6,113.5 181.2,105.5 258.8,81.3 336.4,73.3 414,57.1 414,167 26,167"/><line class="og-axis" x1="18" y1="167" x2="422" y2="167"/><line class="og-guide" x1="26" y1="141.7" x2="26" y2="167"/><line class="og-guide" x1="103.6" y1="113.5" x2="103.6" y2="167"/><line class="og-guide" x1="181.2" y1="105.5" x2="181.2" y2="167"/><line class="og-guide" x1="258.8" y1="81.3" x2="258.8" y2="167"/><line class="og-guide" x1="336.4" y1="73.3" x2="336.4" y2="167"/><line class="og-guide" x1="414" y1="57.1" x2="414" y2="167"/><g class="og-fold-ribbon"><polygon class="og-fold-up-a" points="26,130.7 103.6,102.5 103.6,113.5 26,141.7"/><polygon class="og-fold-up-b" points="103.6,102.5 181.2,94.5 181.2,105.5 103.6,113.5"/><polygon class="og-fold-up-a" points="181.2,94.5 258.8,70.3 258.8,81.3 181.2,105.5"/><polygon class="og-fold-b" points="258.8,70.3 336.4,62.3 336.4,73.3 258.8,81.3"/><polygon class="og-fold-a" points="336.4,62.3 414,46.1 414,57.1 336.4,73.3"/></g><text class="og-val" x="26" y="122.7" text-anchor="middle">74</text><text x="26" y="187" text-anchor="middle">Jul</text><text class="og-val" x="103.6" y="94.5" text-anchor="middle">81</text><text x="103.6" y="187" text-anchor="middle">Agu</text><text class="og-val" x="181.2" y="86.5" text-anchor="middle">83</text><text x="181.2" y="187" text-anchor="middle">Sep</text><text class="og-val" x="258.8" y="62.3" text-anchor="middle">89</text><text x="258.8" y="187" text-anchor="middle">Okt</text><text class="og-val" x="336.4" y="54.3" text-anchor="middle">91</text><text x="336.4" y="187" text-anchor="middle">Nov</text><text class="og-val" x="414" y="38.1" text-anchor="middle">95</text><text x="414" y="187" text-anchor="middle">Des</text>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Juli 2026: 74 persen" data-pt-label="Juli 2026" data-pt-val="74%" data-pt-x="6" data-pt-y="66"><circle class="og-pt-dot" cx="26" cy="130.7" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Agustus 2026: 81 persen" data-pt-label="Agustus 2026" data-pt-val="81%" data-pt-x="24" data-pt-y="52"><circle class="og-pt-dot" cx="103.6" cy="102.5" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="September 2026: 83 persen" data-pt-label="September 2026" data-pt-val="83%" data-pt-x="41" data-pt-y="48"><circle class="og-pt-dot" cx="181.2" cy="94.5" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Oktober 2026: 89 persen" data-pt-label="Oktober 2026" data-pt-val="89%" data-pt-x="59" data-pt-y="36"><circle class="og-pt-dot" cx="258.8" cy="70.3" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="November 2026: 91 persen" data-pt-label="November 2026" data-pt-val="91%" data-pt-x="76" data-pt-y="32"><circle class="og-pt-dot" cx="336.4" cy="62.3" r="4"/></g>
+                        <g class="og-chart-pt" tabindex="0" role="button" aria-label="Desember 2026: 95 persen" data-pt-label="Desember 2026" data-pt-val="95%" data-pt-x="94" data-pt-y="24"><circle class="og-pt-dot" cx="414" cy="46.1" r="4"/></g>
+                      </svg>
+                      <table class="og-sr-only"><caption>Tren capaian 6 bulan terakhir</caption><thead><tr><th>Periode</th><th>Capaian</th></tr></thead><tbody><tr><td>Jul</td><td>74%</td></tr><tr><td>Agu</td><td>81%</td></tr><tr><td>Sep</td><td>83%</td></tr><tr><td>Okt</td><td>89%</td></tr><tr><td>Nov</td><td>91%</td></tr><tr><td>Des</td><td>95%</td></tr></tbody></table>
+                    </div>
                     <ul class="og-legend og-mt-2" aria-label="Keterangan warna pita tren">
-                      <li><span class="og-sw og-ser-2"></span> Fase tumbuh (&lt; 90%)</li>
-                      <li><span class="og-sw og-ser-1"></span> Melampaui SLA (≥ 90%)</li>
+                      <li><span class="og-sw og-ser-2"></span> Fase akselerasi (&lt; 90%)</li>
+                      <li><span class="og-sw og-ser-1"></span> Fase optimal (≥ 90%, di atas SLA 85%)</li>
                     </ul>
                   </div>
                   <span class="og-vr" aria-hidden="true"></span>
@@ -300,11 +399,11 @@
                   <span class="og-badge og-badge--neutral">Triwulan IV</span>
                 </header>
                 <ul class="og-hbar-list">
-                  <li class="og-hbar og-hbar--high" style="--v:94"><span class="og-hbar__name">Unit A:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">94</span></li>
-                  <li class="og-hbar og-hbar--high" style="--v:96"><span class="og-hbar__name">Unit B:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">96</span></li>
-                  <li class="og-hbar og-hbar--high" style="--v:95"><span class="og-hbar__name">Unit C:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">95</span></li>
-                  <li class="og-hbar og-hbar--mid" style="--v:84"><span class="og-hbar__name">Unit D:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">84</span></li>
-                  <li class="og-hbar og-hbar--high" style="--v:89"><span class="og-hbar__name">Unit E:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">89</span></li>
+                  <li class="og-hbar og-hbar--high og-hbar--interactive" style="--v:94" data-toast="Unit A (Operasional): Skor 94 — Melampaui SLA 85." data-toast-type="success"><span class="og-hbar__name">Unit A:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">94</span></li>
+                  <li class="og-hbar og-hbar--high og-hbar--interactive" style="--v:96" data-toast="Unit B (Keuangan): Skor 96 — Peringkat tertinggi Triwulan IV." data-toast-type="success"><span class="og-hbar__name">Unit B:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">96</span></li>
+                  <li class="og-hbar og-hbar--high og-hbar--interactive" style="--v:95" data-toast="Unit C (Layanan): Skor 95 — Melampaui SLA 85." data-toast-type="success"><span class="og-hbar__name">Unit C:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">95</span></li>
+                  <li class="og-hbar og-hbar--mid og-hbar--interactive" style="--v:84" data-toast="Unit D (Perencanaan): Skor 84 — Mendekati ambang optimal 85." data-toast-type="warning"><span class="og-hbar__name">Unit D:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">84</span></li>
+                  <li class="og-hbar og-hbar--high og-hbar--interactive" style="--v:89" data-toast="Unit E (TI &amp; Arsip): Skor 89 — Melampaui SLA 85." data-toast-type="success"><span class="og-hbar__name">Unit E:</span><span class="og-hbar__track" aria-hidden="true"><span class="og-hbar__fill"></span></span><span class="og-hbar__val">89</span></li>
                 </ul>
                 <ul class="og-legend og-mt-4" aria-label="Legenda ambang skor">
                   <li><span class="og-sw og-sw--low"></span> Rendah (&lt; 70)</li>
@@ -372,9 +471,12 @@
             <header class="og-page__head">
               <div>
                 <h1 class="og-page__title" id="h1-dokumen" tabindex="-1">Cek &amp; Verifikasi Dokumen</h1>
-                <p class="og-page__sub">Unggah berkas, hitung sidik SHA-256 lokal, dan cocokkan metadata di sisi pratinjau</p>
+                <p class="og-page__sub">Unggah berkas, kompres gambar lokal, hitung sidik SHA-256, dan cocokkan metadata di sisi pratinjau</p>
               </div>
               <div class="og-row">
+                <button type="button" class="og-btn og-btn--sm og-btn--ghost" id="btnDocReset">
+                  <svg class="og-icon" aria-hidden="true"><use href="#i-refresh"/></svg> Reset
+                </button>
                 <button type="button" class="og-btn og-btn--sm" data-doc-sample>
                   <svg class="og-icon" aria-hidden="true"><use href="#i-file"/></svg> Muat Contoh Surat Tugas
                 </button>
@@ -386,13 +488,13 @@
               <div class="og-stack">
                 <section class="og-card og-card--fold" aria-labelledby="h-dok-unggah">
                   <header class="og-card__head">
-                    <h2 class="og-card__title" id="h-dok-unggah">01 // Unggah &amp; Sidik Berkas</h2>
+                    <h2 class="og-card__title" id="h-dok-unggah">01 // Unggah, Kompresi &amp; Lampiran</h2>
                     <span class="og-badge og-badge--info">Lokal · Aman</span>
                   </header>
                   <div class="og-dropzone" id="docDropzone">
                     <svg class="og-icon" aria-hidden="true"><use href="#i-upload"/></svg>
                     <b>Tarik &amp; lepas berkas PDF/gambar ke sini</b>
-                    <p class="og-hint">Atau pilih berkas dari perangkat Anda. Sidik SHA-256 dihitung langsung di peramban.</p>
+                    <p class="og-hint">Gambar PNG/JPG otomatis dikompresi lokal via &lt;canvas&gt;. Sidik SHA-256 dihitung langsung di peramban.</p>
                     <label class="og-btn og-btn--primary og-btn--sm" for="docFileInput">
                       <svg class="og-icon" aria-hidden="true"><use href="#i-upload"/></svg> Pilih Berkas
                     </label>
@@ -406,28 +508,45 @@
                     </div>
                   </div>
                   <div class="og-hashbar og-mt-3" id="docHash">SHA-256: 7f8a9c2e41b0d5a6c3e8f1a29b4d70e1c6a8b5f9d2e4c7a1b3d5e7f902468ace</div>
+
+                  <div class="og-mt-3">
+                    <p class="og-eyebrow">Daftar Lampiran Terkait</p>
+                    <div class="og-att-list og-mt-2" id="docAttachmentList"></div>
+                  </div>
                 </section>
 
                 <section class="og-card og-card--fold" aria-labelledby="h-dok-meta">
                   <header class="og-card__head">
-                    <h2 class="og-card__title" id="h-dok-meta">02 // Verifikasi Metadata</h2>
+                    <h2 class="og-card__title" id="h-dok-meta">02 // Verifikasi Metadata &amp; Klasifikasi</h2>
                     <span class="og-badge og-badge--process">Siap Tinjau</span>
                   </header>
-                  <div class="og-form-grid">
+
+                  <div class="og-check-banner" id="docVerifyBanner">
+                    <svg class="og-icon" aria-hidden="true"><use href="#i-lock"/></svg>
+                    <div class="og-grow">
+                      <label class="og-check">
+                        <input type="checkbox" id="docSecretToggle">
+                        <span><b>Tandai sebagai Dokumen Rahasia / Terbatas</b></span>
+                      </label>
+                      <p class="og-hint">Menambahkan cap air merah RAHASIA · TERBATAS pada pratinjau lembar.</p>
+                    </div>
+                  </div>
+
+                  <div class="og-form-grid og-mt-3">
                     <div class="og-field">
                       <label class="og-label" for="docNumber">Nomor Surat</label>
-                      <input class="og-input" id="docNumber" type="text" value="042/OG-OPS/XII/2026">
+                      <input class="og-input" id="docNumber" type="text" autocomplete="off" value="042/OG-OPS/XII/2026">
                     </div>
                     <div class="og-field">
                       <label class="og-label" for="docDate">Tanggal Dokumen</label>
-                      <input class="og-input" id="docDate" type="date" value="2026-12-11">
+                      <input class="og-input" id="docDate" type="date" autocomplete="off" value="2026-12-11">
                     </div>
                     <div class="og-field og-span-all">
                       <label class="og-check"><input type="checkbox" id="docNoNumber"> <span>Dokumen ini tidak memiliki nomor surat resmi</span></label>
                     </div>
                     <div class="og-field og-span-all">
                       <label class="og-label" for="docTitle">Perihal / Judul Dokumen</label>
-                      <input class="og-input" id="docTitle" type="text" value="Surat Tugas Verifikasi Arsip Digital Triwulan IV">
+                      <input class="og-input" id="docTitle" type="text" autocomplete="off" value="Surat Tugas Verifikasi Arsip Digital Triwulan IV">
                     </div>
                     <div class="og-field">
                       <label class="og-label" for="docUnit">Unit Penerbit</label>
@@ -441,18 +560,30 @@
                     </div>
                     <div class="og-field">
                       <label class="og-label" for="docSigner">Penandatangan</label>
-                      <input class="og-input" id="docSigner" type="text" value="Budi Santoso">
+                      <input class="og-input" id="docSigner" type="text" autocomplete="off" value="Budi Santoso">
+                    </div>
+                    <div class="og-field og-span-all" id="docCloudField">
+                      <label class="og-label" for="docCloudUrl">Tautan Arsip Digital (Opsional)</label>
+                      <input class="og-input" id="docCloudUrl" type="url" autocomplete="off" placeholder="https://arsip.contoh.id/berkas/OG-2601">
+                      <span class="og-error">Format tautan harus diawali http:// atau https://</span>
                     </div>
                     <div class="og-field og-span-all">
                       <label class="og-label" for="docNotes">Catatan Pemeriksa</label>
-                      <textarea class="og-textarea" id="docNotes" placeholder="Tuliskan catatan pemeriksaan atau permintaan perbaikan...">Tanda tangan, tanggal, dan kode verifikasi sesuai dengan catatan arsip.</textarea>
+                      <textarea class="og-textarea" id="docNotes" autocomplete="off" placeholder="Tuliskan catatan pemeriksaan atau permintaan perbaikan...">Tanda tangan, tanggal, dan kode verifikasi sesuai dengan catatan arsip.</textarea>
+                    </div>
+                    <div class="og-field og-span-all og-dashed-box" id="docStmtField">
+                      <label class="og-check">
+                        <input type="checkbox" id="docVerifyStmt">
+                        <span>Saya menyatakan metadata, tanggal, dan sidik berkas telah diperiksa sesuai fisik dokumen.</span>
+                      </label>
+                      <span class="og-error">Centang pernyataan verifikasi sebelum menyetujui dokumen.</span>
                     </div>
                   </div>
                   <div class="og-row og-row--end og-mt-4">
                     <button type="button" class="og-btn og-btn--warning" data-toast="Permintaan revisi dikirim ke pengunggah." data-toast-type="warning">
                       <svg class="og-icon" aria-hidden="true"><use href="#i-alert"/></svg> Minta Revisi
                     </button>
-                    <button type="button" class="og-btn og-btn--primary" data-toast="Dokumen disetujui dan disimpan ke arsip." data-toast-type="success">
+                    <button type="button" class="og-btn og-btn--primary" id="btnDocApprove">
                       <svg class="og-icon" aria-hidden="true"><use href="#i-check-circle"/></svg> Setujui Dokumen
                     </button>
                   </div>
@@ -492,6 +623,7 @@
                         <h3 id="pvDocTitle">Surat Tugas Verifikasi Arsip Digital Triwulan IV</h3>
                         <p class="og-mono og-muted">Nomor: <span id="pvDocNumber">042/OG-OPS/XII/2026</span></p>
                       </div>
+                      <img id="pvDocImg" class="og-doc-img" alt="Pratinjau lampiran gambar terkompresi" hidden>
                       <p>Dalam rangka penertiban dokumen kerja akhir tahun 2026, dengan ini menugaskan tim verifikasi untuk memeriksa kelengkapan berkas unit Operasional, Keuangan, Layanan, Perencanaan, dan TI.</p>
                       <dl class="og-dl">
                         <dt>Tanggal terbit</dt><dd id="pvDocDate">2026-12-11</dd>
@@ -529,7 +661,7 @@
             <header class="og-page__head">
               <div>
                 <h1 class="og-page__title" id="h1-kalender" tabindex="-1">Kalender &amp; Jadwal Tim</h1>
-                <p class="og-page__sub">Desember 2026 · Klik tanggal untuk menyaring agenda atau pilih rentang periode</p>
+                <p class="og-page__sub">Navigasi antar-bulan, filter kategori, 3 mode tampilan (Bulan / Agenda 7 Hari / Daftar), dan tambah agenda</p>
               </div>
               <div class="og-row">
                 <button type="button" class="og-btn og-btn--sm" id="calShowAll">Tampilkan Semua Bulan Ini</button>
@@ -540,22 +672,36 @@
             </header>
 
             <div class="og-grid">
-              <!-- Kalender bulan penuh -->
+              <!-- Kalender utama -->
               <section class="og-card og-card--fold og-span-8" aria-labelledby="h-cal-utama">
                 <header class="og-card__head">
-                  <h2 class="og-card__title" id="h-cal-utama">Desember 2026</h2>
-                  <ul class="og-legend" aria-label="Legenda kategori jadwal">
-                    <li><span class="og-sw og-ser-1"></span> Koordinasi</li>
-                    <li><span class="og-sw og-ser-2"></span> Tenggat</li>
-                    <li><span class="og-sw og-ser-3"></span> Audit / TI</li>
-                  </ul>
+                  <div class="og-row">
+                    <button type="button" class="og-btn og-btn--xs og-btn--icon" id="calPrevMonth" aria-label="Bulan sebelumnya"><svg class="og-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                    <h2 class="og-card__title" id="h-cal-utama">Desember 2026</h2>
+                    <button type="button" class="og-btn og-btn--xs og-btn--icon" id="calNextMonth" aria-label="Bulan berikutnya"><svg class="og-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                    <button type="button" class="og-btn og-btn--xs" id="calTodayBtn">Hari Ini</button>
+                  </div>
+                  <div class="og-btn-group" role="group" aria-label="Mode tampilan kalender">
+                    <button type="button" class="og-btn og-btn--xs" data-cal-view="month" aria-pressed="true">Bulan</button>
+                    <button type="button" class="og-btn og-btn--xs" data-cal-view="week" aria-pressed="false">Agenda 7 Hari</button>
+                    <button type="button" class="og-btn og-btn--xs" data-cal-view="list" aria-pressed="false">Daftar</button>
+                  </div>
                 </header>
-                <div class="og-cal">
-                  <div class="og-cal__weekdays" aria-hidden="true">
+
+                <div class="og-row" role="group" aria-label="Filter kategori jadwal">
+                  <button type="button" class="og-chip is-active" data-cal-cat="all" aria-pressed="true">Semua</button>
+                  <button type="button" class="og-chip" data-cal-cat="primary" aria-pressed="false">Koordinasi</button>
+                  <button type="button" class="og-chip" data-cal-cat="accent" aria-pressed="false">Tenggat</button>
+                  <button type="button" class="og-chip" data-cal-cat="violet" aria-pressed="false">Audit / TI</button>
+                </div>
+
+                <div class="og-cal og-mt-3">
+                  <div class="og-cal__weekdays" id="calWeekdays" aria-hidden="true">
                     <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
                   </div>
                   <div class="og-cal__grid" id="calGrid"></div>
                 </div>
+                <div class="og-cal-alt og-mt-3" id="calAltPane" hidden></div>
               </section>
 
               <!-- Panel kanan: agenda, mini kalender, range picker -->
@@ -563,7 +709,7 @@
                 <section class="og-card og-card--fold" aria-labelledby="calAgendaLabel">
                   <header class="og-card__head">
                     <h2 class="og-card__title" id="calAgendaLabel">Agenda 11 Desember 2026</h2>
-                    <span class="og-badge og-badge--count">Des 2026</span>
+                    <span class="og-badge og-badge--count" id="calBadgeMonth">Des 2026</span>
                   </header>
                   <div class="og-stack" id="calAgendaList"></div>
                 </section>
@@ -571,7 +717,7 @@
                 <section class="og-card og-card--fold" aria-labelledby="h-cal-mini">
                   <header class="og-card__head">
                     <h2 class="og-card__title" id="h-cal-mini">Mini Kalender</h2>
-                    <span class="og-eyebrow">Des 2026</span>
+                    <span class="og-eyebrow" id="h-cal-mini-month">Des 2026</span>
                   </header>
                   <div class="og-cal og-cal--mini">
                     <div class="og-cal__weekdays" aria-hidden="true">
@@ -606,7 +752,7 @@
             <header class="og-page__head">
               <div>
                 <h1 class="og-page__title" id="h1-data" tabindex="-1">Data &amp; Formulir Interaktif</h1>
-                <p class="og-page__sub">Tabel dengan filter/urut/aksi massal, stepper 3 langkah, dan koleksi kontrol formulir Origami</p>
+                <p class="og-page__sub">Tabel dengan filter/urut/paginasi/drawer detail/aksi massal, stepper 3 langkah nyata, dan koleksi formulir Origami</p>
               </div>
               <div class="og-row">
                 <button type="button" class="og-btn og-btn--sm" data-open-dialog="dlgFilter">
@@ -619,7 +765,7 @@
             <section class="og-card og-card--fold" aria-labelledby="h-tbl-log">
               <header class="og-card__head">
                 <h2 class="og-card__title" id="h-tbl-log">01 // Daftar Aktivitas &amp; Berkas Unit</h2>
-                <span class="og-badge og-badge--neutral" id="logCount">Menampilkan 8 dari 8 catatan aktivitas</span>
+                <span class="og-badge og-badge--neutral" id="logCount">Menampilkan 5 dari 8 catatan aktivitas (Hal 1/2)</span>
               </header>
 
               <div class="og-toolbar">
@@ -651,13 +797,22 @@
                     <option value="TI">TI</option>
                   </select>
                 </div>
+                <div class="og-field og-mob-sort">
+                  <label class="og-sr-only" for="logMobSort">Urutkan tabel</label>
+                  <select class="og-select og-select--sm" id="logMobSort">
+                    <option value="1:asc">Urut: Kode (A–Z)</option>
+                    <option value="1:desc">Urut: Kode (Z–A)</option>
+                    <option value="2:asc">Urut: Penanggung Jawab (A–Z)</option>
+                    <option value="4:asc">Urut: Unit (A–Z)</option>
+                  </select>
+                </div>
               </div>
 
               <div class="og-bulkbar og-mt-3" id="logBulkBar" hidden>
                 <span id="logBulkCount">0 baris dipilih</span>
                 <div class="og-row">
-                  <button type="button" class="og-btn og-btn--xs og-btn--primary" data-bulk-action="disetujui secara massal">Setujui Terpilih</button>
-                  <button type="button" class="og-btn og-btn--xs" data-bulk-action="dipindahkan ke arsip">Arsipkan</button>
+                  <button type="button" class="og-btn og-btn--xs og-btn--primary" data-bulk-status="disetujui">Setujui Terpilih</button>
+                  <button type="button" class="og-btn og-btn--xs" data-bulk-status="arsip">Arsipkan</button>
                 </div>
               </div>
 
@@ -666,38 +821,33 @@
                   <caption class="og-sr-only">Daftar catatan aktivitas unit kerja contoh</caption>
                   <thead>
                     <tr>
-                      <th scope="col"><label class="og-check"><input type="checkbox" id="logCheckAll" aria-label="Pilih semua baris"></label></th>
-                      <th scope="col"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-sort-col="1">Kode</button></th>
-                      <th scope="col"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-sort-col="2">Penanggung Jawab</button></th>
-                      <th scope="col">Aktivitas</th>
-                      <th scope="col"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-sort-col="4">Unit</button></th>
-                      <th scope="col">Status</th>
+                      <th scope="col" data-col-idx="0"><label class="og-check"><input type="checkbox" id="logCheckAll" aria-label="Pilih semua baris"></label></th>
+                      <th scope="col" data-col-idx="1"><button type="button" class="og-sort-btn" data-sort-col="1">Kode</button></th>
+                      <th scope="col" data-col-idx="2"><button type="button" class="og-sort-btn" data-sort-col="2">Penanggung Jawab</button></th>
+                      <th scope="col" data-col-idx="3">Aktivitas</th>
+                      <th scope="col" data-col-idx="4"><button type="button" class="og-sort-btn" data-sort-col="4">Unit</button></th>
+                      <th scope="col" data-col-idx="5">Status</th>
+                      <th scope="col" data-col-idx="6" class="og-right">Aksi</th>
                     </tr>
                   </thead>
                   <tbody id="tblLogBody">
-                    <tr class="og-table__group"><th colspan="6" scope="colgroup">Pekan ke-2 · Desember 2026</th></tr>
-                    <tr data-row data-status="disetujui" data-unit="Keuangan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2601"></label></td><td data-label="Kode" class="og-mono">OG-2601</td><td data-label="PIC"><b>Sari Wulandari</b></td><td data-label="Aktivitas">Verifikasi laporan keuangan bulanan</td><td data-label="Unit">Keuangan</td><td data-label="Status"><span class="og-badge og-badge--approved">Disetujui</span></td></tr>
-                    <tr data-row data-status="proses" data-unit="TI"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2602"></label></td><td data-label="Kode" class="og-mono">OG-2602</td><td data-label="PIC"><b>Dimas Pratama</b></td><td data-label="Aktivitas">Pembaruan skema arsip digital &amp; pengujian</td><td data-label="Unit">TI</td><td data-label="Status"><span class="og-badge og-badge--process">Proses</span></td></tr>
-                    <tr data-row data-status="menunggu" data-unit="Layanan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2603"></label></td><td data-label="Kode" class="og-mono">OG-2603</td><td data-label="PIC"><b>Nadia Kusuma</b></td><td data-label="Aktivitas">Penyesuaian jadwal koordinasi layanan</td><td data-label="Unit">Layanan</td><td data-label="Status"><span class="og-badge og-badge--waiting">Menunggu</span></td></tr>
-                    <tr data-row data-status="arsip" data-unit="Perencanaan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2604"></label></td><td data-label="Kode" class="og-mono">OG-2604</td><td data-label="PIC"><b>Raka Wijaya</b></td><td data-label="Aktivitas">Pengunduhan rekap kinerja format PDF</td><td data-label="Unit">Perencanaan</td><td data-label="Status"><span class="og-badge og-badge--archive">Arsip</span></td></tr>
-                    <tr data-row data-status="disetujui" data-unit="Operasional"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2605"></label></td><td data-label="Kode" class="og-mono">OG-2605</td><td data-label="PIC"><b>Budi Santoso</b></td><td data-label="Aktivitas">Pengesahan surat tugas verifikasi Q4</td><td data-label="Unit">Operasional</td><td data-label="Status"><span class="og-badge og-badge--approved">Disetujui</span></td></tr>
-                    <tr data-row data-status="proses" data-unit="Operasional"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2606"></label></td><td data-label="Kode" class="og-mono">OG-2606</td><td data-label="PIC"><b>Citra Lestari</b></td><td data-label="Aktivitas">Digitalisasi 40 berkas inventaris lama</td><td data-label="Unit">Operasional</td><td data-label="Status"><span class="og-badge og-badge--process">Proses</span></td></tr>
-                    <tr data-row data-status="menunggu" data-unit="Keuangan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2607"></label></td><td data-label="Kode" class="og-mono">OG-2607</td><td data-label="PIC"><b>Hendra Saputra</b></td><td data-label="Aktivitas">Usulan revisi pos anggaran alat tulis</td><td data-label="Unit">Keuangan</td><td data-label="Status"><span class="og-badge og-badge--waiting">Menunggu</span></td></tr>
-                    <tr data-row data-status="arsip" data-unit="Layanan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2608"></label></td><td data-label="Kode" class="og-mono">OG-2608</td><td data-label="PIC"><b>Maya Putri</b></td><td data-label="Aktivitas">Rekap survei kepuasan layanan November</td><td data-label="Unit">Layanan</td><td data-label="Status"><span class="og-badge og-badge--archive">Arsip</span></td></tr>
-                    <tr id="tblLogEmpty" hidden><td colspan="6" class="og-center og-muted">Tidak ada catatan yang cocok dengan filter saat ini.</td></tr>
+                    <tr class="og-table__group"><th colspan="7" scope="colgroup">Pekan ke-2 · Desember 2026</th></tr>
+                    <tr data-row data-code="OG-2601" data-pic="Sari Wulandari" data-act="Verifikasi laporan keuangan bulanan" data-status="disetujui" data-unit="Keuangan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2601"></label></td><td data-label="Kode" class="og-mono">OG-2601</td><td data-label="PIC"><b>Sari Wulandari</b></td><td data-label="Aktivitas">Verifikasi laporan keuangan bulanan</td><td data-label="Unit">Keuangan</td><td data-label="Status"><span class="og-badge og-badge--approved">Disetujui</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr data-row data-code="OG-2602" data-pic="Dimas Pratama" data-act="Pembaruan skema arsip digital &amp; pengujian" data-status="proses" data-unit="TI"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2602"></label></td><td data-label="Kode" class="og-mono">OG-2602</td><td data-label="PIC"><b>Dimas Pratama</b></td><td data-label="Aktivitas">Pembaruan skema arsip digital &amp; pengujian</td><td data-label="Unit">TI</td><td data-label="Status"><span class="og-badge og-badge--process">Proses</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr data-row data-code="OG-2603" data-pic="Nadia Kusuma" data-act="Penyesuaian jadwal koordinasi layanan" data-status="menunggu" data-unit="Layanan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2603"></label></td><td data-label="Kode" class="og-mono">OG-2603</td><td data-label="PIC"><b>Nadia Kusuma</b></td><td data-label="Aktivitas">Penyesuaian jadwal koordinasi layanan</td><td data-label="Unit">Layanan</td><td data-label="Status"><span class="og-badge og-badge--waiting">Menunggu</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr data-row data-code="OG-2604" data-pic="Raka Wijaya" data-act="Pengunduhan rekap kinerja format PDF" data-status="arsip" data-unit="Perencanaan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2604"></label></td><td data-label="Kode" class="og-mono">OG-2604</td><td data-label="PIC"><b>Raka Wijaya</b></td><td data-label="Aktivitas">Pengunduhan rekap kinerja format PDF</td><td data-label="Unit">Perencanaan</td><td data-label="Status"><span class="og-badge og-badge--archive">Arsip</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr data-row data-code="OG-2605" data-pic="Budi Santoso" data-act="Pengesahan surat tugas verifikasi Q4" data-status="disetujui" data-unit="Operasional"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2605"></label></td><td data-label="Kode" class="og-mono">OG-2605</td><td data-label="PIC"><b>Budi Santoso</b></td><td data-label="Aktivitas">Pengesahan surat tugas verifikasi Q4</td><td data-label="Unit">Operasional</td><td data-label="Status"><span class="og-badge og-badge--approved">Disetujui</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr data-row data-code="OG-2606" data-pic="Citra Lestari" data-act="Digitalisasi 40 berkas inventaris lama" data-status="proses" data-unit="Operasional"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2606"></label></td><td data-label="Kode" class="og-mono">OG-2606</td><td data-label="PIC"><b>Citra Lestari</b></td><td data-label="Aktivitas">Digitalisasi 40 berkas inventaris lama</td><td data-label="Unit">Operasional</td><td data-label="Status"><span class="og-badge og-badge--process">Proses</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr data-row data-code="OG-2607" data-pic="Hendra Saputra" data-act="Usulan revisi pos anggaran alat tulis" data-status="menunggu" data-unit="Keuangan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2607"></label></td><td data-label="Kode" class="og-mono">OG-2607</td><td data-label="PIC"><b>Hendra Saputra</b></td><td data-label="Aktivitas">Usulan revisi pos anggaran alat tulis</td><td data-label="Unit">Keuangan</td><td data-label="Status"><span class="og-badge og-badge--waiting">Menunggu</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr data-row data-code="OG-2608" data-pic="Maya Putri" data-act="Rekap survei kepuasan layanan November" data-status="arsip" data-unit="Layanan"><td data-label="Pilih"><label class="og-check"><input type="checkbox" class="js-row-check" aria-label="Pilih OG-2608"></label></td><td data-label="Kode" class="og-mono">OG-2608</td><td data-label="PIC"><b>Maya Putri</b></td><td data-label="Aktivitas">Rekap survei kepuasan layanan November</td><td data-label="Unit">Layanan</td><td data-label="Status"><span class="og-badge og-badge--archive">Arsip</span></td><td data-label="Aksi" class="og-right"><button type="button" class="og-btn og-btn--xs og-btn--ghost" data-row-detail>Rincian</button></td></tr>
+                    <tr id="tblLogEmpty" hidden><td colspan="7" class="og-center og-muted">Tidak ada catatan yang cocok dengan filter saat ini.</td></tr>
                   </tbody>
                 </table>
               </div>
 
               <div class="og-row og-row--between og-mt-4">
-                <p class="og-hint">Gunakan tombol kolom untuk mengurutkan A–Z / Z–A.</p>
-                <nav class="og-pager" aria-label="Paginasi tabel">
-                  <button type="button" disabled aria-label="Halaman sebelumnya"><svg class="og-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
-                  <button type="button" aria-current="page">1</button>
-                  <button type="button" data-toast="Memuat halaman 2 (contoh)." data-toast-type="info">2</button>
-                  <button type="button" data-toast="Memuat halaman 3 (contoh)." data-toast-type="info">3</button>
-                  <button type="button" aria-label="Halaman berikutnya" data-toast="Memuat halaman berikutnya." data-toast-type="info"><svg class="og-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-                </nav>
+                <p class="og-hint">Klik tajuk kolom untuk mengurutkan A–Z / Z–A atau klik Rincian untuk membuka drawer detail.</p>
+                <nav class="og-pager" id="logPager" aria-label="Paginasi tabel"></nav>
               </div>
             </section>
 
@@ -705,6 +855,7 @@
             <section class="og-card og-card--fold" aria-labelledby="h-stepper">
               <header class="og-card__head">
                 <h2 class="og-card__title" id="h-stepper">02 // Alur Usulan Bertahap (Stepper 3 Langkah)</h2>
+                <span class="og-autosave" id="stepAutosave" role="status">Draf tersimpan otomatis</span>
               </header>
               <ol class="og-stepper" id="formStepper">
                 <li class="og-step is-active" aria-current="step"><span class="og-step__k">Langkah 01</span><span class="og-step__t">Identitas Usulan</span><span class="og-step__d">Judul &amp; unit pengusul</span></li>
@@ -740,7 +891,7 @@
                 <div data-step-pane="3" class="og-stack" hidden>
                   <div class="og-alert og-alert--info">
                     <svg class="og-icon" aria-hidden="true"><use href="#i-info"/></svg>
-                    <div><strong>Siap dikirim.</strong> Periksa ringkasan di bawah sebelum menekan tombol kirim.</div>
+                    <div><strong>Siap dikirim.</strong> Mengirim usulan ini akan langsung menambahkan baris baru ke tabel 01 di atas.</div>
                   </div>
                   <dl class="og-dl">
                     <dt>Judul Usulan</dt><dd id="revJudul">Usulan Digitalisasi Arsip Q4</dd>
@@ -766,12 +917,12 @@
                   <div class="og-field">
                     <label class="og-label" for="frmNama">Nama Lengkap <span class="og-req">*</span></label>
                     <input class="og-input" id="frmNama" type="text" required value="Budi Santoso" placeholder="Masukkan nama lengkap">
-                    <span class="og-error">Nama lengkap wajib diisi.</span>
+                    <span class="og-error" id="errFrmNama">Nama lengkap wajib diisi.</span>
                   </div>
                   <div class="og-field">
                     <label class="og-label" for="frmEmail">Surel Kerja <span class="og-req">*</span></label>
                     <input class="og-input" id="frmEmail" type="email" required value="budi.santoso@contoh.id" placeholder="nama@contoh.id">
-                    <span class="og-error">Format surel wajib diisi dengan benar.</span>
+                    <span class="og-error" id="errFrmEmail">Format surel wajib diisi dengan benar.</span>
                   </div>
                   <div class="og-field">
                     <label class="og-label" for="frmKode">Kode Sesi (Hanya Baca)</label>
@@ -1053,7 +1204,7 @@
               <!-- Tabel Audit Kontras WCAG Otomatis -->
               <section class="og-card og-card--fold og-span-12" aria-labelledby="h-kontras">
                 <header class="og-card__head">
-                  <h2 class="og-card__title" id="h-kontras">11 // Audit Kontras WCAG 2.1 Otomatis (72 Pasangan × 5 Tema)</h2>
+                  <h2 class="og-card__title" id="h-kontras">11 // Audit Kontras WCAG 2.1 Otomatis (91 Pasangan × 5 Tema)</h2>
                   <span class="og-badge og-badge--approved">100% Lulus</span>
                 </header>
                 <div class="og-table-wrap" tabindex="0" role="region" aria-label="Tabel audit kontras WCAG 2.1">
@@ -1062,7 +1213,8 @@
                     <thead>
                       <tr><th scope="col">Pasangan Token</th><th scope="col">Syarat</th><th scope="col">Momiji</th><th scope="col">Nila</th><th scope="col">Sakura</th><th scope="col">Sumi</th><th scope="col">Washi</th></tr>
                     </thead>
-                    <tbody><tr><th scope="row" data-label="Pasangan"><code>--og-ink</code> / <code>--og-paper</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">13,91:1</td><td data-label="Nila">14,30:1</td><td data-label="Sakura">14,21:1</td><td data-label="Sumi">15,88:1</td><td data-label="Washi">13,66:1</td></tr>
+                    <tbody>
+<tr><th scope="row" data-label="Pasangan"><code>--og-ink</code> / <code>--og-paper</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">13,91:1</td><td data-label="Nila">14,30:1</td><td data-label="Sakura">14,21:1</td><td data-label="Sumi">15,88:1</td><td data-label="Washi">13,66:1</td></tr>
 <tr><th scope="row" data-label="Pasangan"><code>--og-ink</code> / <code>--og-sheet</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">15,49:1</td><td data-label="Nila">16,04:1</td><td data-label="Sakura">15,96:1</td><td data-label="Sumi">14,22:1</td><td data-label="Washi">15,13:1</td></tr>
 <tr><th scope="row" data-label="Pasangan"><code>--og-ink</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">14,44:1</td><td data-label="Nila">14,71:1</td><td data-label="Sakura">14,38:1</td><td data-label="Sumi">12,59:1</td><td data-label="Washi">13,19:1</td></tr>
 <tr><th scope="row" data-label="Pasangan"><code>--og-ink</code> / <code>--og-field-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">16,06:1</td><td data-label="Nila">16,57:1</td><td data-label="Sakura">16,38:1</td><td data-label="Sumi">15,21:1</td><td data-label="Washi">15,92:1</td></tr>
@@ -1094,46 +1246,66 @@
 <tr><th scope="row" data-label="Pasangan"><code>--og-st-sakit-ink</code> / <code>--og-st-sakit-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">7,64:1</td><td data-label="Nila">7,64:1</td><td data-label="Sakura">7,64:1</td><td data-label="Sumi">8,84:1</td><td data-label="Washi">7,64:1</td></tr>
 <tr><th scope="row" data-label="Pasangan"><code>--og-st-alpa-ink</code> / <code>--og-st-alpa-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">6,95:1</td><td data-label="Nila">7,34:1</td><td data-label="Sakura">7,41:1</td><td data-label="Sumi">7,98:1</td><td data-label="Washi">7,43:1</td></tr>
 <tr><th scope="row" data-label="Pasangan"><code>--og-st-libur-ink</code> / <code>--og-st-libur-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">9,68:1</td><td data-label="Nila">9,92:1</td><td data-label="Sakura">10,58:1</td><td data-label="Sumi">9,23:1</td><td data-label="Washi">9,68:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink</code> / <code>--og-side-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">14,95:1</td><td data-label="Nila">15,48:1</td><td data-label="Sakura">15,29:1</td><td data-label="Sumi">15,00:1</td><td data-label="Washi">12,67:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink-2</code> / <code>--og-side-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">6,76:1</td><td data-label="Nila">7,45:1</td><td data-label="Sakura">7,96:1</td><td data-label="Sumi">9,18:1</td><td data-label="Washi">7,85:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink</code> / <code>--og-side-hover</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">14,44:1</td><td data-label="Nila">14,71:1</td><td data-label="Sakura">14,38:1</td><td data-label="Sumi">12,59:1</td><td data-label="Washi">10,45:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink-2</code> / <code>--og-side-hover</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">6,53:1</td><td data-label="Nila">7,08:1</td><td data-label="Sakura">7,49:1</td><td data-label="Sumi">7,70:1</td><td data-label="Washi">6,47:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-on-ribbon</code> / <code>--og-ribbon-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">8,07:1</td><td data-label="Nila">7,55:1</td><td data-label="Sakura">9,74:1</td><td data-label="Sumi">6,31:1</td><td data-label="Washi">5,40:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink</code> / <code>--og-side-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">14,95:1</td><td data-label="Nila">15,48:1</td><td data-label="Sakura">15,29:1</td><td data-label="Sumi">15,00:1</td><td data-label="Washi">14,21:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink-2</code> / <code>--og-side-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">6,76:1</td><td data-label="Nila">7,45:1</td><td data-label="Sakura">7,96:1</td><td data-label="Sumi">9,18:1</td><td data-label="Washi">8,80:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink</code> / <code>--og-side-hover</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">14,44:1</td><td data-label="Nila">14,71:1</td><td data-label="Sakura">14,38:1</td><td data-label="Sumi">12,59:1</td><td data-label="Washi">11,75:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-side-ink-2</code> / <code>--og-side-hover</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">6,53:1</td><td data-label="Nila">7,08:1</td><td data-label="Sakura">7,49:1</td><td data-label="Sumi">7,70:1</td><td data-label="Washi">7,28:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-on-ribbon</code> / <code>--og-ribbon-bg</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">8,07:1</td><td data-label="Nila">7,55:1</td><td data-label="Sakura">9,74:1</td><td data-label="Sumi">6,84:1</td><td data-label="Washi">4,65:1</td></tr>
 <tr><th scope="row" data-label="Pasangan"><code>--og-on-dark</code> / <code>--og-dark-surface</code></th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">12,61:1</td><td data-label="Nila">13,11:1</td><td data-label="Sakura">13,84:1</td><td data-label="Sumi">16,65:1</td><td data-label="Washi">14,04:1</td></tr>
 <tr><th scope="row" data-label="Pasangan"><code>#11161A</code> / <code>#FFFFFF</code> (Cetak)</th><td data-label="Jenis">Teks ≥ 4,5</td><td data-label="Momiji">18,21:1</td><td data-label="Nila">18,21:1</td><td data-label="Sakura">18,21:1</td><td data-label="Sumi">18,21:1</td><td data-label="Washi">18,21:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-control-border</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,57:1</td><td data-label="Nila">3,75:1</td><td data-label="Sakura">4,18:1</td><td data-label="Sumi">4,48:1</td><td data-label="Washi">4,61:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-control-border</code> / <code>--og-field-bg</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,70:1</td><td data-label="Nila">3,87:1</td><td data-label="Sakura">4,29:1</td><td data-label="Sumi">4,79:1</td><td data-label="Washi">4,85:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-control-border</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,21:1</td><td data-label="Nila">3,34:1</td><td data-label="Sakura">3,73:1</td><td data-label="Sumi">5,00:1</td><td data-label="Washi">4,16:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-focus</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">7,79:1</td><td data-label="Nila">7,31:1</td><td data-label="Sakura">9,49:1</td><td data-label="Sumi">9,22:1</td><td data-label="Washi">6,14:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-focus</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">6,99:1</td><td data-label="Nila">6,51:1</td><td data-label="Sakura">8,45:1</td><td data-label="Sumi">10,30:1</td><td data-label="Washi">5,54:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-focus</code> / <code>--og-field-bg</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">8,07:1</td><td data-label="Nila">7,55:1</td><td data-label="Sakura">9,74:1</td><td data-label="Sumi">9,87:1</td><td data-label="Washi">6,46:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-focus-dark</code> / <code>--og-dark-surface</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">8,70:1</td><td data-label="Nila">9,32:1</td><td data-label="Sakura">9,88:1</td><td data-label="Sumi">12,15:1</td><td data-label="Washi">10,06:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-primary</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">7,79:1</td><td data-label="Nila">7,31:1</td><td data-label="Sakura">9,49:1</td><td data-label="Sumi">6,48:1</td><td data-label="Washi">6,14:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-primary</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">7,26:1</td><td data-label="Nila">6,70:1</td><td data-label="Sakura">8,55:1</td><td data-label="Sumi">5,74:1</td><td data-label="Washi">5,35:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-primary</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">6,99:1</td><td data-label="Nila">6,51:1</td><td data-label="Sakura">8,45:1</td><td data-label="Sumi">7,23:1</td><td data-label="Washi">5,54:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-accent</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,94:1</td><td data-label="Nila">3,62:1</td><td data-label="Sakura">4,16:1</td><td data-label="Sumi">6,41:1</td><td data-label="Washi">3,83:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-accent-strong</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">5,65:1</td><td data-label="Nila">5,85:1</td><td data-label="Sakura">6,28:1</td><td data-label="Sumi">4,75:1</td><td data-label="Washi">5,13:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-accent-strong</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">5,27:1</td><td data-label="Nila">5,37:1</td><td data-label="Sakura">5,66:1</td><td data-label="Sumi">4,21:1</td><td data-label="Washi">4,47:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-accent-strong</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">5,07:1</td><td data-label="Nila">5,22:1</td><td data-label="Sakura">5,59:1</td><td data-label="Sumi">5,30:1</td><td data-label="Washi">4,63:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-danger</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">4,55:1</td><td data-label="Nila">4,68:1</td><td data-label="Sakura">4,68:1</td><td data-label="Sumi">6,41:1</td><td data-label="Washi">4,88:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-danger-strong</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">6,08:1</td><td data-label="Nila">6,42:1</td><td data-label="Sakura">6,37:1</td><td data-label="Sumi">5,27:1</td><td data-label="Washi">6,39:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-danger-strong</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">5,67:1</td><td data-label="Nila">5,89:1</td><td data-label="Sakura">5,74:1</td><td data-label="Sumi">4,67:1</td><td data-label="Washi">5,57:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-danger-strong</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">5,46:1</td><td data-label="Nila">5,73:1</td><td data-label="Sakura">5,67:1</td><td data-label="Sumi">5,88:1</td><td data-label="Washi">5,77:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-violet</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,48:1</td><td data-label="Nila">3,75:1</td><td data-label="Sakura">3,78:1</td><td data-label="Sumi">6,09:1</td><td data-label="Washi">5,57:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c1</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">7,79:1</td><td data-label="Nila">7,31:1</td><td data-label="Sakura">9,49:1</td><td data-label="Sumi">6,48:1</td><td data-label="Washi">6,14:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c2</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,94:1</td><td data-label="Nila">3,62:1</td><td data-label="Sakura">4,16:1</td><td data-label="Sumi">6,41:1</td><td data-label="Washi">3,83:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c3</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,48:1</td><td data-label="Nila">3,75:1</td><td data-label="Sakura">3,78:1</td><td data-label="Sumi">6,09:1</td><td data-label="Washi">5,57:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c4</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">5,91:1</td><td data-label="Nila">4,48:1</td><td data-label="Sakura">5,42:1</td><td data-label="Sumi">6,67:1</td><td data-label="Washi">5,66:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c5</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">4,09:1</td><td data-label="Nila">4,68:1</td><td data-label="Sakura">4,13:1</td><td data-label="Sumi">8,17:1</td><td data-label="Washi">4,03:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c6</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">7,00:1</td><td data-label="Nila">7,72:1</td><td data-label="Sakura">8,31:1</td><td data-label="Sumi">8,70:1</td><td data-label="Washi">7,72:1</td></tr>
-<tr><th scope="row" data-label="Pasangan">Fokus sidebar aktif / <code>--og-side-bg</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">7,51:1</td><td data-label="Nila">7,05:1</td><td data-label="Sakura">9,10:1</td><td data-label="Sumi">10,94:1</td><td data-label="Washi">9,08:1</td></tr>
-<tr><th scope="row" data-label="Pasangan">Fokus sidebar aktif / <code>--og-side-hover</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">7,26:1</td><td data-label="Nila">6,70:1</td><td data-label="Sakura">8,55:1</td><td data-label="Sumi">9,19:1</td><td data-label="Washi">7,48:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c1</code> (+6% putih) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">6,66:1</td><td data-label="Nila">6,29:1</td><td data-label="Sakura">8,05:1</td><td data-label="Sumi">6,85:1</td><td data-label="Washi">5,37:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c1</code> (+14% hitam) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">9,34:1</td><td data-label="Nila">8,78:1</td><td data-label="Sakura">11,01:1</td><td data-label="Sumi">4,88:1</td><td data-label="Washi">7,60:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c2</code> (+6% putih) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,66:1</td><td data-label="Nila">3,31:1</td><td data-label="Sakura">3,85:1</td><td data-label="Sumi">6,75:1</td><td data-label="Washi">3,55:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c2</code> (+14% hitam) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">5,08:1</td><td data-label="Nila">4,70:1</td><td data-label="Sakura">5,36:1</td><td data-label="Sumi">4,81:1</td><td data-label="Washi">4,96:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c3</code> (+6% putih) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">3,18:1</td><td data-label="Nila">3,40:1</td><td data-label="Sakura">3,42:1</td><td data-label="Sumi">6,52:1</td><td data-label="Washi">4,83:1</td></tr>
-<tr><th scope="row" data-label="Pasangan"><code>--og-c3</code> (+14% hitam) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3</td><td data-label="Momiji">4,53:1</td><td data-label="Nila">4,87:1</td><td data-label="Sakura">4,90:1</td><td data-label="Sumi">4,59:1</td><td data-label="Washi">6,88:1</td></tr></tbody>
+<tr><th scope="row" data-label="Pasangan"><code>--og-control-border</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,57:1</td><td data-label="Nila">3,75:1</td><td data-label="Sakura">4,18:1</td><td data-label="Sumi">4,48:1</td><td data-label="Washi">4,61:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-control-border</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,33:1</td><td data-label="Nila">3,44:1</td><td data-label="Sakura">3,77:1</td><td data-label="Sumi">3,97:1</td><td data-label="Washi">4,01:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-control-border</code> / <code>--og-field-bg</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,70:1</td><td data-label="Nila">3,87:1</td><td data-label="Sakura">4,29:1</td><td data-label="Sumi">4,79:1</td><td data-label="Washi">4,85:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-control-border</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,21:1</td><td data-label="Nila">3,34:1</td><td data-label="Sakura">3,73:1</td><td data-label="Sumi">5,00:1</td><td data-label="Washi">4,16:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-focus</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,79:1</td><td data-label="Nila">7,31:1</td><td data-label="Sakura">9,49:1</td><td data-label="Sumi">9,22:1</td><td data-label="Washi">6,14:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-focus</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">6,99:1</td><td data-label="Nila">6,51:1</td><td data-label="Sakura">8,45:1</td><td data-label="Sumi">10,30:1</td><td data-label="Washi">5,54:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-focus</code> / <code>--og-field-bg</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">8,07:1</td><td data-label="Nila">7,55:1</td><td data-label="Sakura">9,74:1</td><td data-label="Sumi">9,87:1</td><td data-label="Washi">6,46:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-focus-dark</code> / <code>--og-dark-surface</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">8,70:1</td><td data-label="Nila">9,32:1</td><td data-label="Sakura">9,88:1</td><td data-label="Sumi">12,15:1</td><td data-label="Washi">10,06:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-primary</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,79:1</td><td data-label="Nila">7,31:1</td><td data-label="Sakura">9,49:1</td><td data-label="Sumi">6,48:1</td><td data-label="Washi">6,14:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-primary</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,26:1</td><td data-label="Nila">6,70:1</td><td data-label="Sakura">8,55:1</td><td data-label="Sumi">5,74:1</td><td data-label="Washi">5,35:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-primary</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">6,99:1</td><td data-label="Nila">6,51:1</td><td data-label="Sakura">8,45:1</td><td data-label="Sumi">7,23:1</td><td data-label="Washi">5,54:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-primary</code> / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,51:1</td><td data-label="Nila">7,05:1</td><td data-label="Sakura">9,10:1</td><td data-label="Sumi">6,83:1</td><td data-label="Washi">5,84:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-accent</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,94:1</td><td data-label="Nila">3,62:1</td><td data-label="Sakura">4,16:1</td><td data-label="Sumi">6,41:1</td><td data-label="Washi">3,83:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-accent-strong</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,65:1</td><td data-label="Nila">5,85:1</td><td data-label="Sakura">6,28:1</td><td data-label="Sumi">4,75:1</td><td data-label="Washi">5,13:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-accent-strong</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,27:1</td><td data-label="Nila">5,37:1</td><td data-label="Sakura">5,66:1</td><td data-label="Sumi">4,21:1</td><td data-label="Washi">4,47:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-accent-strong</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,07:1</td><td data-label="Nila">5,22:1</td><td data-label="Sakura">5,59:1</td><td data-label="Sumi">5,30:1</td><td data-label="Washi">4,63:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-accent-strong</code> / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,45:1</td><td data-label="Nila">5,65:1</td><td data-label="Sakura">6,02:1</td><td data-label="Sumi">5,01:1</td><td data-label="Washi">4,88:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-danger</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">4,55:1</td><td data-label="Nila">4,68:1</td><td data-label="Sakura">4,68:1</td><td data-label="Sumi">6,41:1</td><td data-label="Washi">4,88:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-danger-strong</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">6,08:1</td><td data-label="Nila">6,42:1</td><td data-label="Sakura">6,37:1</td><td data-label="Sumi">5,27:1</td><td data-label="Washi">6,39:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-danger-strong</code> / <code>--og-sheet-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,67:1</td><td data-label="Nila">5,89:1</td><td data-label="Sakura">5,74:1</td><td data-label="Sumi">4,67:1</td><td data-label="Washi">5,57:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-danger-strong</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,46:1</td><td data-label="Nila">5,73:1</td><td data-label="Sakura">5,67:1</td><td data-label="Sumi">5,88:1</td><td data-label="Washi">5,77:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-violet</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,48:1</td><td data-label="Nila">3,75:1</td><td data-label="Sakura">3,78:1</td><td data-label="Sumi">6,09:1</td><td data-label="Washi">5,57:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-violet</code> / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,35:1</td><td data-label="Nila">3,62:1</td><td data-label="Sakura">3,62:1</td><td data-label="Sumi">6,43:1</td><td data-label="Washi">5,29:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-warning</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,28:1</td><td data-label="Nila">5,30:1</td><td data-label="Sakura">5,33:1</td><td data-label="Sumi">8,17:1</td><td data-label="Washi">5,20:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-warning</code> / <code>--og-line</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,89:1</td><td data-label="Nila">3,90:1</td><td data-label="Sakura">3,82:1</td><td data-label="Sumi">6,04:1</td><td data-label="Washi">3,69:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-warning</code> / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,09:1</td><td data-label="Nila">5,11:1</td><td data-label="Sakura">5,11:1</td><td data-label="Sumi">8,62:1</td><td data-label="Washi">4,95:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-success</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,12:1</td><td data-label="Nila">5,14:1</td><td data-label="Sakura">4,89:1</td><td data-label="Sumi">7,61:1</td><td data-label="Washi">5,05:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-info</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,91:1</td><td data-label="Nila">4,48:1</td><td data-label="Sakura">5,42:1</td><td data-label="Sumi">6,67:1</td><td data-label="Washi">5,66:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-ribbon-bg</code> / <code>--og-side-bg</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,51:1</td><td data-label="Nila">7,05:1</td><td data-label="Sakura">9,10:1</td><td data-label="Sumi">6,83:1</td><td data-label="Washi">3,47:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-ribbon-bg</code> / <code>--og-paper</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">6,99:1</td><td data-label="Nila">6,51:1</td><td data-label="Sakura">8,45:1</td><td data-label="Sumi">7,23:1</td><td data-label="Washi">3,99:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c1</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,79:1</td><td data-label="Nila">7,31:1</td><td data-label="Sakura">9,49:1</td><td data-label="Sumi">6,48:1</td><td data-label="Washi">6,14:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c2</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,94:1</td><td data-label="Nila">3,62:1</td><td data-label="Sakura">4,16:1</td><td data-label="Sumi">6,41:1</td><td data-label="Washi">3,83:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c3</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,48:1</td><td data-label="Nila">3,75:1</td><td data-label="Sakura">3,78:1</td><td data-label="Sumi">6,09:1</td><td data-label="Washi">5,57:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c4</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,91:1</td><td data-label="Nila">4,48:1</td><td data-label="Sakura">5,42:1</td><td data-label="Sumi">6,67:1</td><td data-label="Washi">5,66:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c5</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,28:1</td><td data-label="Nila">4,68:1</td><td data-label="Sakura">5,33:1</td><td data-label="Sumi">8,17:1</td><td data-label="Washi">5,20:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c6</code> / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,00:1</td><td data-label="Nila">7,72:1</td><td data-label="Sakura">8,31:1</td><td data-label="Sumi">8,70:1</td><td data-label="Washi">7,72:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c1</code> / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,51:1</td><td data-label="Nila">7,05:1</td><td data-label="Sakura">9,10:1</td><td data-label="Sumi">6,83:1</td><td data-label="Washi">5,84:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c2</code> / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,80:1</td><td data-label="Nila">3,49:1</td><td data-label="Sakura">3,98:1</td><td data-label="Sumi">6,76:1</td><td data-label="Washi">3,65:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c3</code> / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,35:1</td><td data-label="Nila">3,62:1</td><td data-label="Sakura">3,62:1</td><td data-label="Sumi">6,43:1</td><td data-label="Washi">5,29:1</td></tr>
+<tr><th scope="row" data-label="Pasangan">Fokus sidebar aktif / <code>--og-side-bg</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,51:1</td><td data-label="Nila">7,05:1</td><td data-label="Sakura">9,10:1</td><td data-label="Sumi">10,94:1</td><td data-label="Washi">10,18:1</td></tr>
+<tr><th scope="row" data-label="Pasangan">Fokus sidebar aktif / <code>--og-side-hover</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,26:1</td><td data-label="Nila">6,70:1</td><td data-label="Sakura">8,55:1</td><td data-label="Sumi">9,19:1</td><td data-label="Washi">8,42:1</td></tr>
+<tr><th scope="row" data-label="Pasangan">Logo sidebar / <code>--og-side-bg</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">7,51:1</td><td data-label="Nila">7,05:1</td><td data-label="Sakura">9,10:1</td><td data-label="Sumi">6,83:1</td><td data-label="Washi">14,21:1</td></tr>
+<tr><th scope="row" data-label="Pasangan">Logo Login / <code>--og-dark-surface</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">12,61:1</td><td data-label="Nila">13,11:1</td><td data-label="Sakura">13,84:1</td><td data-label="Sumi">16,65:1</td><td data-label="Washi">14,04:1</td></tr>
+<tr><th scope="row" data-label="Pasangan">Centang stepper / <code>--og-success</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,12:1</td><td data-label="Nila">5,14:1</td><td data-label="Sakura">4,89:1</td><td data-label="Sumi">7,61:1</td><td data-label="Washi">5,05:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-warning</code> (+7% lipatan) / <code>--og-line</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,37:1</td><td data-label="Nila">3,38:1</td><td data-label="Sakura">3,32:1</td><td data-label="Sumi">6,34:1</td><td data-label="Washi">3,20:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-warning</code> (+7% lipatan) / <code>--og-paper-2</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">4,42:1</td><td data-label="Nila">4,43:1</td><td data-label="Sakura">4,43:1</td><td data-label="Sumi">9,05:1</td><td data-label="Washi">4,29:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c1</code> (+6% putih) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">6,66:1</td><td data-label="Nila">6,29:1</td><td data-label="Sakura">8,05:1</td><td data-label="Sumi">6,85:1</td><td data-label="Washi">5,37:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c1</code> (+14% hitam) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">9,34:1</td><td data-label="Nila">8,87:1</td><td data-label="Sakura">11,01:1</td><td data-label="Sumi">4,88:1</td><td data-label="Washi">7,60:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c2</code> (+6% putih) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,66:1</td><td data-label="Nila">3,31:1</td><td data-label="Sakura">3,85:1</td><td data-label="Sumi">6,75:1</td><td data-label="Washi">3,55:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c2</code> (+14% hitam) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">5,08:1</td><td data-label="Nila">4,70:1</td><td data-label="Sakura">5,36:1</td><td data-label="Sumi">4,81:1</td><td data-label="Washi">4,96:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c3</code> (+6% putih) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">3,18:1</td><td data-label="Nila">3,40:1</td><td data-label="Sakura">3,42:1</td><td data-label="Sumi">6,52:1</td><td data-label="Washi">4,83:1</td></tr>
+<tr><th scope="row" data-label="Pasangan"><code>--og-c3</code> (+14% hitam) / <code>--og-sheet</code></th><td data-label="Jenis">Non-teks ≥ 3,0</td><td data-label="Momiji">4,53:1</td><td data-label="Nila">4,87:1</td><td data-label="Sakura">4,90:1</td><td data-label="Sumi">4,59:1</td><td data-label="Washi">6,88:1</td></tr>
+                    </tbody>
                   </table>
                 </div>
               </section>
@@ -1158,8 +1330,8 @@
                 <h2 class="og-card__title" id="h-kat-tema">01 // Pilihan Tema Warna, Layout, Gaya Menu &amp; Kerapatan</h2>
                 <div class="og-row">
                   <div class="og-btn-group" role="group" aria-label="Pilih gaya menu">
-                    <button type="button" class="og-btn og-btn--sm" data-set-nav-style="ribbon" aria-pressed="true">Pita Runcing</button>
-                    <button type="button" class="og-btn og-btn--sm" data-set-nav-style="wrap" aria-pressed="false">Pita Bungkus</button>
+                    <button type="button" class="og-btn og-btn--sm" data-set-nav-style="ribbon" aria-pressed="true">Nomor</button>
+                    <button type="button" class="og-btn og-btn--sm" data-set-nav-style="wrap" aria-pressed="false">Ikon</button>
                   </div>
                   <div class="og-btn-group" role="group" aria-label="Pilih kerapatan">
                     <button type="button" class="og-btn og-btn--sm" data-set-density="comfortable" aria-pressed="true">Nyaman</button>
@@ -1191,10 +1363,10 @@
                 <button type="button" class="og-theme-card" data-set-theme="washi" aria-pressed="false">
                   <b>Washi (Hangat)</b>
                   <span class="og-hint">Kertas krem hangat, sidebar arang, teal &amp; terakota</span>
-                  <span class="og-theme-dots" aria-hidden="true"><i style="background:#2E2926"></i><i style="background:#18686F"></i><i style="background:#D65532"></i></span>
+                  <span class="og-theme-dots" aria-hidden="true"><i style="background:#25201D"></i><i style="background:#18686F"></i><i style="background:#C94B26"></i></span>
                 </button>
               </div>
-              <div class="og-cols og-cols--2 og-mt-4">
+              <div class="og-cols og-cols--2 og-mt-4" data-embed-hide>
                 <button type="button" class="og-theme-card" data-set-layout="chassis" aria-pressed="true">
                   <span class="og-layout-preview" aria-hidden="true"><span class="og-layout-preview__in"></span></span>
                   <b>Layout Sasis (chassis)</b>
@@ -1226,9 +1398,9 @@
                 <p class="og-hint og-mt-2">Menonjolkan ringkasan prioritas atau rekomendasi tanpa mengorbankan kontras.</p>
               </article>
               <article class="og-card og-card--fold og-surface--dark">
-                <p class="og-eyebrow" style="color:var(--og-on-dark)">Permukaan Gelap</p>
+                <p class="og-eyebrow">Permukaan Gelap</p>
                 <h3 class="og-mt-2">Bento Tinta Gelap</h3>
-                <p class="og-mt-2" style="font-size:var(--og-fs-xs);opacity:.88">Kontras tinggi untuk kartu ringkasan utama, fokus keyboard otomatis terang.</p>
+                <p class="og-surface__desc og-mt-2">Kontras tinggi untuk kartu ringkasan utama, fokus keyboard otomatis terang.</p>
               </article>
             </div>
 
@@ -1301,7 +1473,7 @@
                   <div class="og-alert og-alert--warning"><svg class="og-icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Perhatian:</strong> 2 dokumen mendekati batas SLA.</div></div>
                   <div class="og-alert og-alert--danger"><svg class="og-icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Bahaya:</strong> 1 berkas gagal verifikasi sidik SHA-256.</div></div>
                   <div class="og-danger-zone">
-                    <div><b>Reset Cache Lokal</b><p style="font-size:var(--og-fs-xs)">Memerlukan 2 klik dalam 3,5 detik agar tidak terpencet tidak sengaja.</p></div>
+                    <div><b>Reset Cache Lokal</b><p>Memerlukan 2 klik dalam 3,5 detik agar tidak terpencet tidak sengaja.</p></div>
                     <button type="button" class="og-btn og-btn--danger og-btn--sm" data-confirm2="Cache lokal berhasil dibersihkan.">Bersihkan Cache</button>
                   </div>
                 </div>
@@ -1315,10 +1487,10 @@
                 </header>
                 <div class="og-profile">
                   <div class="og-profile__top">
-                    <span class="og-avatar og-avatar--lg">BS<span class="og-avatar__status" aria-hidden="true"></span></span>
+                    <span class="og-avatar og-avatar--lg" id="katUserAvatar">BS<span class="og-avatar__status" aria-hidden="true"></span></span>
                     <div>
-                      <p class="og-profile__name">Budi Santoso</p>
-                      <p class="og-hint">Koordinator Ruang Kerja · Unit Operasional</p>
+                      <p class="og-profile__name" id="katUserName">Budi Santoso</p>
+                      <p class="og-hint" id="katUserRole">Koordinator Ruang Kerja · Unit Operasional</p>
                     </div>
                   </div>
                   <div class="og-profile__stats">
@@ -1339,10 +1511,10 @@
                 </div>
               </section>
 
-              <!-- Tab, Akordeon, Menu & Skeleton -->
+              <!-- Tab, Akordeon, Menu, Copy Field & Skeleton -->
               <section class="og-card og-card--fold og-span-7" aria-labelledby="h-kat-inter">
                 <header class="og-card__head">
-                  <h2 class="og-card__title" id="h-kat-inter">06 // Tab, Akordeon, Menu &amp; Skeleton</h2>
+                  <h2 class="og-card__title" id="h-kat-inter">06 // Tab, Akordeon, Menu &amp; Copy Field</h2>
                   <div class="og-row">
                     <button type="button" class="og-btn og-btn--xs" id="btnToggleSkeleton">Toggle Skeleton</button>
                     <details class="og-menu">
@@ -1365,7 +1537,13 @@
                 <div class="og-tabpanel" role="tabpanel" id="panel1" aria-labelledby="tab1">
                   <div id="demoRealCard" class="og-stack og-stack--sm">
                     <p>Gunakan tombol panah kiri/kanan pada keyboard saat fokus di judul tab untuk berpindah panel.</p>
-                    <div class="og-row"><span class="og-spinner" aria-hidden="true"></span><span class="og-hint">Contoh indikator memuat (spinner CSS murni).</span></div>
+                    <div class="og-field og-mt-2">
+                      <label class="og-label" for="katCopyUrl">Tautan Sematan Google Sites (Copy Field)</label>
+                      <div class="og-copy-field">
+                        <input class="og-input og-input--sm" id="katCopyUrl" type="text" readonly value="https://script.google.com/macros/s/AKfycbx-origami-demo/exec?embed=1">
+                        <button type="button" class="og-btn og-btn--sm" id="btnKatCopyUrl"><svg class="og-icon" aria-hidden="true"><use href="#i-copy"/></svg> Salin</button>
+                      </div>
+                    </div>
                   </div>
                   <div id="demoSkeleton" class="og-stack og-stack--sm" hidden aria-label="Contoh skeleton memuat">
                     <span class="og-skeleton" style="height:18px;width:55%"></span>
@@ -1375,7 +1553,7 @@
                 </div>
                 <div class="og-tabpanel" role="tabpanel" id="panel2" aria-labelledby="tab2" hidden>
                   <details class="og-acc" open><summary>Mengapa Origami tidak memakai framework CSS?</summary><div class="og-acc__body">Agar ukuran berkas ringan, bebas langkah build, dan bisa langsung disalin ke Google Apps Script HtmlService.</div></details>
-                  <details class="og-acc"><summary>Apakah semua tema lulus kontras WCAG AA?</summary><div class="og-acc__body">Ya. Skrip tools/audit-kontras.js memeriksa 72 pasangan token dan komponen di 5 tema sekaligus (Momiji, Nila, Sakura, Sumi, dan Washi).</div></details>
+                  <details class="og-acc"><summary>Apakah semua tema lulus kontras WCAG AA?</summary><div class="og-acc__body">Ya. Skrip tools/audit-kontras.js memeriksa 91 pasangan token dan komponen di 5 tema sekaligus (Momiji, Nila, Sakura, Sumi, dan Washi).</div></details>
                 </div>
                 <div class="og-tabpanel" role="tabpanel" id="panel3" aria-labelledby="tab3" hidden>
                   <div class="og-empty">
@@ -1414,7 +1592,7 @@
               <header class="og-card__head og-no-print">
                 <div>
                   <h2 class="og-card__title" id="h-kat-a4">08 // Lembar Laporan A4 (Cetak, TSV &amp; CSV Excel)</h2>
-                  <p class="og-card__sub">Cetak mengisolasi lembar kertas putih A4 ini saja tanpa sidebar atau topbar</p>
+                  <p class="og-card__sub">Atur periode &amp; catatan laporan secara langsung; cetak mengisolasi lembar kertas putih A4 ini saja</p>
                 </div>
                 <div class="og-row">
                   <div class="og-segmented" role="group" aria-label="Orientasi kertas A4">
@@ -1427,11 +1605,26 @@
                 </div>
               </header>
 
+              <div class="og-a4-controls og-no-print">
+                <div class="og-field">
+                  <label class="og-label" for="a4Periode">Periode Laporan</label>
+                  <select class="og-select og-select--sm" id="a4Periode">
+                    <option value="DESEMBER 2026" selected>Desember 2026</option>
+                    <option value="TRIWULAN IV 2026">Triwulan IV 2026</option>
+                    <option value="TAHUN ANGGARAN 2026">Tahun Anggaran 2026</option>
+                  </select>
+                </div>
+                <div class="og-field">
+                  <label class="og-label" for="a4Catatan">Catatan Kaki Laporan (Opsional)</label>
+                  <input class="og-input og-input--sm" id="a4Catatan" type="text" placeholder="Ketik catatan tambahan untuk dicetak di lembar A4...">
+                </div>
+              </div>
+
               <div class="og-a4-wrap">
                 <article class="og-a4-sheet" id="a4Sheet" aria-label="Pratinjau lembar laporan A4">
                   <div class="og-a4-kop">
                     <div>
-                      <h2 style="font-size:16px">LAPORAN REKAP KINERJA UNIT — DESEMBER 2026</h2>
+                      <h2 style="font-size:16px">LAPORAN REKAP KINERJA UNIT — <span id="a4PeriodeText">DESEMBER 2026</span></h2>
                       <p>Ruang Kerja Origami · Contoh Laporan Administrasi Dummy</p>
                     </div>
                     <div class="og-right og-mono">
@@ -1457,6 +1650,7 @@
                       <tr><td>Unit E · TI &amp; Arsip</td><td>Dimas Pratama</td><td>30</td><td>27</td><td>89</td><td>On Track</td></tr>
                     </tbody>
                   </table>
+                  <div class="og-a4-note" id="a4NoteBox" hidden></div>
                   <div class="og-a4-sign">
                     <div><p>Diperiksa oleh,</p><div class="og-a4-sign__space"></div><b>Sari Wulandari</b><p>Verifikator Dokumen</p></div>
                     <div><p>Disahkan oleh,</p><div class="og-a4-sign__space"></div><b>Budi Santoso</b><p>Koordinator Ruang Kerja</p></div>
@@ -1473,8 +1667,8 @@
           <section class="og-page" id="page-dokumentasi" data-page="dokumentasi" data-title="Dokumentasi" aria-labelledby="h1-dokumentasi">
             <header class="og-page__head">
               <div>
-                <h1 class="og-page__title" id="h1-dokumentasi" tabindex="-1">Dokumentasi Origami UI Kit</h1>
-                <p class="og-page__sub">Arsitektur berkas CSS/JS, cara kustomisasi tema &amp; layout, serta panduan Google Apps Script</p>
+                <h1 class="og-page__title" id="h1-dokumentasi" tabindex="-1">Dokumentasi Origami UI Kit v1.1</h1>
+                <p class="og-page__sub">Arsitektur berkas CSS/JS, API JavaScript <code>OG.*</code>, kustomisasi tema &amp; layout, serta panduan Google Apps Script</p>
               </div>
             </header>
 
@@ -1485,11 +1679,11 @@
                   <table class="og-table og-table--stack">
                     <thead><tr><th scope="col">Berkas</th><th scope="col">Peran</th></tr></thead>
                     <tbody>
-                      <tr><td data-label="Berkas"><code>css/00-tokens.css</code></td><td data-label="Peran">Semua variabel <code>--og-*</code>, 4 tema, layout sasis/penuh, &amp; kerapatan.</td></tr>
+                      <tr><td data-label="Berkas"><code>css/00-tokens.css</code></td><td data-label="Peran">Semua variabel <code>--og-*</code>, 5 tema, layout sasis/penuh, &amp; kerapatan.</td></tr>
                       <tr><td data-label="Berkas"><code>css/01-base.css</code></td><td data-label="Peran">Reset, tipografi, fokus keyboard, utilitas grid &amp; spasi.</td></tr>
                       <tr><td data-label="Berkas"><code>css/02-layout.css</code></td><td data-label="Peran">Bingkai <code>.og-frame</code>, sidebar pita, topbar, login, &amp; bottom-nav HP.</td></tr>
-                      <tr><td data-label="Berkas"><code>css/03-components.css</code></td><td data-label="Peran">Kartu lipat, tombol, badge, formulir, tabel, tab, dokumen, &amp; kalender.</td></tr>
-                      <tr><td data-label="Berkas"><code>css/04-charts.css</code></td><td data-label="Peran">Grafik garis lipat, donat facet, gauge, batang, heatmap, &amp; matriks.</td></tr>
+                      <tr><td data-label="Berkas"><code>css/03-components.css</code></td><td data-label="Peran">Kartu lipat, tombol, badge, formulir, tabel, tab, popover, dokumen, &amp; kalender.</td></tr>
+                      <tr><td data-label="Berkas"><code>css/04-charts.css</code></td><td data-label="Peran">Grafik garis lipat, callout titik, donat facet, gauge, batang, heatmap, &amp; matriks.</td></tr>
                       <tr><td data-label="Berkas"><code>css/05-overlays.css</code></td><td data-label="Peran">Dialog native, drawer, sheet, command palette, chat, &amp; toast.</td></tr>
                       <tr><td data-label="Berkas"><code>css/06-print.css</code></td><td data-label="Peran">Pratinjau A4 dan aturan <code>@media print</code> terisolasi.</td></tr>
                     </tbody>
@@ -1513,39 +1707,64 @@
                   <dt><code>data-theme</code></dt><dd><code>momiji</code>, <code>nila</code>, <code>sakura</code>, <code>sumi</code>, <code>washi</code></dd>
                   <dt><code>data-layout</code></dt><dd><code>chassis</code> (sasis) atau <code>full</code> (layar penuh)</dd>
                   <dt><code>data-density</code></dt><dd><code>comfortable</code> atau <code>compact</code></dd>
-                  <dt><code>data-nav-style</code></dt><dd><code>ribbon</code> (pita runcing) atau <code>wrap</code> (pita bungkus)</dd>
+                  <dt><code>data-nav-style</code></dt><dd><code>ribbon</code> (bernomor) atau <code>wrap</code> (berikon)</dd>
                   <dt><code>?embed=1</code></dt><dd>Mode penuh tanpa bingkai + tombol Buka Penuh untuk Google Sites</dd>
                 </dl>
               </section>
 
+              <section class="og-card og-card--fold og-span-12" aria-labelledby="h-doc-api">
+                <header class="og-card__head"><h2 class="og-card__title" id="h-doc-api">03 // Referensi API JavaScript (<code>window.OG</code>)</h2></header>
+                <div class="og-table-wrap og-table-wrap--bare" tabindex="0" role="region" aria-label="Tabel referensi API JavaScript OG">
+                  <table class="og-table og-table--stack">
+                    <thead><tr><th scope="col">Fungsi / Properti</th><th scope="col">Parameter</th><th scope="col">Kegunaan</th></tr></thead>
+                    <tbody>
+                      <tr><td data-label="API"><code>OG.setPref(k, v)</code></td><td data-label="Parameter"><code>'theme'|'layout'|'density'|'nav-style'</code></td><td data-label="Kegunaan">Mengubah preferensi tampilan aktif dan menyimpannya ke <code>OG.storage</code>.</td></tr>
+                      <tr><td data-label="API"><code>OG.go(rute, opsi)</code></td><td data-label="Parameter"><code>rute, { scrollTo }</code></td><td data-label="Kegunaan">Berpindah halaman SPA tanpa reload sambil menjaga fokus keyboard &amp; keamanan form.</td></tr>
+                      <tr><td data-label="API"><code>OG.openDialog(id)</code></td><td data-label="Parameter"><code>id</code> elemen <code>&lt;dialog&gt;</code></td><td data-label="Kegunaan">Membuka modal, drawer, sheet, atau command palette di top-layer native.</td></tr>
+                      <tr><td data-label="API"><code>OG.toast(pesan, opsi)</code></td><td data-label="Parameter"><code>{ type, undo, onUndo, duration }</code></td><td data-label="Kegunaan">Menampilkan notifikasi toast (maks. 3) dengan tombol Urungkan yang dilindungi.</td></tr>
+                      <tr><td data-label="API"><code>OG.copy(teks, pesan)</code></td><td data-label="Parameter"><code>string, string</code></td><td data-label="Kegunaan">Menyalin teks ke papan klip lengkap dengan fallback <code>execCommand</code> untuk iframe.</td></tr>
+                      <tr><td data-label="API"><code>OG.fetch(fn, ...args)</code></td><td data-label="Parameter">Nama fungsi server GAS</td><td data-label="Kegunaan">Adapter <code>google.script.run</code> berbasis Promise + timeout 15 detik + mock lokal.</td></tr>
+                      <tr><td data-label="API"><code>OG.imageToDataURL(file, opsi)</code></td><td data-label="Parameter"><code>File, { maxWidth, quality }</code></td><td data-label="Kegunaan">Mengompresi gambar lokal di peramban menggunakan <code>&lt;canvas&gt;</code> sebelum pratinjau/unggah.</td></tr>
+                      <tr><td data-label="API"><code>OG.storage.get / set</code></td><td data-label="Parameter"><code>key, value</code></td><td data-label="Kegunaan">Wrapper <code>localStorage</code> dengan cadangan memori untuk iframe sandboxed.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
               <section class="og-card og-card--fold og-span-7" aria-labelledby="h-doc-gas">
-                <header class="og-card__head"><h2 class="og-card__title" id="h-doc-gas">03 // Integrasi Google Apps Script (HtmlService)</h2></header>
+                <header class="og-card__head"><h2 class="og-card__title" id="h-doc-gas">04 // Integrasi Google Apps Script &amp; Pemecahan Masalah Iframe</h2></header>
                 <p class="og-hint">Gunakan pola <code>include()</code> di <code>gas/Code.gs</code> dan <code>gas/Index.html</code> agar CSS &amp; JS modular tetap terpisah rapi di editor Apps Script:</p>
                 <div class="og-copybox og-mt-3">
                   <button type="button" class="og-btn og-btn--xs og-copybox__btn" data-copy-target="codeGasSnippet"><svg class="og-icon" aria-hidden="true"><use href="#i-copy"/></svg> Salin</button>
-                  <pre id="codeGasSnippet"><code>function doGet() {
-  return HtmlService.createTemplateFromFile('Index')
-    .evaluate()
+                  <pre id="codeGasSnippet"><code>function doGet(e) {
+  var tpl = HtmlService.createTemplateFromFile('Index');
+  tpl.embedAwal = !!(e &amp;&amp; e.parameter &amp;&amp; String(e.parameter.embed) === '1');
+  return tpl.evaluate()
     .setTitle('Origami Workspace')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 function include(nama) {
   return HtmlService.createHtmlOutputFromFile(nama).getContent();
 }</code></pre>
                 </div>
+                <dl class="og-dl og-mt-3">
+                  <dt>Iframe memblokir storage</dt><dd>Otomatis ditangani oleh <code>OG.storage</code> (fallback memori tanpa error).</dd>
+                  <dt>Embed di Google Sites</dt><dd>Tambahkan <code>?embed=1</code> pada URL Web App agar bingkai hilang &amp; muncul tombol Buka Penuh.</dd>
+                </dl>
               </section>
 
               <section class="og-card og-card--fold og-span-5" aria-labelledby="h-doc-a11y">
-                <header class="og-card__head"><h2 class="og-card__title" id="h-doc-a11y">04 // Aksesibilitas &amp; Pintasan</h2></header>
+                <header class="og-card__head"><h2 class="og-card__title" id="h-doc-a11y">05 // Aksesibilitas &amp; Pintasan</h2></header>
                 <dl class="og-dl">
                   <dt><span class="og-kbd">Ctrl</span> + <span class="og-kbd">K</span></dt><dd>Buka Command Palette</dd>
                   <dt><span class="og-kbd">?</span></dt><dd>Tampilkan daftar pintasan</dd>
                   <dt><span class="og-kbd">Esc</span></dt><dd>Tutup dialog, popover, atau laci menu</dd>
-                  <dt><span class="og-kbd">←</span> / <span class="og-kbd">→</span></dt><dd>Pindah tab pada daftar tab aktif</dd>
+                  <dt><span class="og-kbd">←</span> / <span class="og-kbd">→</span></dt><dd>Pindah tab atau titik grafik aktif</dd>
                 </dl>
                 <div class="og-alert og-alert--success og-mt-4">
                   <svg class="og-icon" aria-hidden="true"><use href="#i-check-circle"/></svg>
-                  <div>Semua pasangan teks ≥ 4,5:1 dan batas/grafik ≥ 3,0:1 di 5 tema, diverifikasi oleh <code>tools/audit-kontras.js</code>.</div>
+                  <div>Semua pasangan teks ≥ 4,5:1 dan batas/grafik ≥ 3,0:1 di 5 tema (91 pasangan), diverifikasi oleh <code>tools/audit-kontras.js</code>.</div>
                 </div>
               </section>
             </div>
@@ -1556,8 +1775,8 @@ function include(nama) {
       </div>
     </div>
 
-    <!-- ===== LAYAR PRATINJAU LOGIN (di dalam .og-frame) ===== -->
-    <section class="og-login" id="page-login" aria-labelledby="h1-login">
+    <!-- ===== LAYAR PRATINJAU LOGIN (2 Tab, bebas Save Password browser) ===== -->
+    <section class="og-login" id="page-login" aria-labelledby="h1-login" hidden inert>
       <div class="og-login__box">
         <div class="og-login__hero">
           <div class="og-row">
@@ -1568,7 +1787,7 @@ function include(nama) {
             </svg>
             <div>
               <strong class="og-brand__name">ORIGAMI</strong>
-              <small style="opacity:.8">Workspace UI Kit v1.0</small>
+              <small class="og-login__ver">Workspace UI Kit v1.1</small>
             </div>
           </div>
           <div class="og-stack">
@@ -1576,24 +1795,47 @@ function include(nama) {
             <p>Antarmuka HTML &amp; CSS murni bertema lipatan kertas untuk dasbor web dan Google Apps Script.</p>
           </div>
           <ul class="og-login__list">
-            <li><svg class="og-icon" aria-hidden="true"><use href="#i-check"/></svg> 4 tema warna lulus kontras WCAG AA</li>
+            <li><svg class="og-icon" aria-hidden="true"><use href="#i-check"/></svg> 5 tema warna lulus kontras WCAG AA</li>
             <li><svg class="og-icon" aria-hidden="true"><use href="#i-check"/></svg> Pilihan layout Sasis &amp; Layar Penuh</li>
             <li><svg class="og-icon" aria-hidden="true"><use href="#i-check"/></svg> Data contoh 100% dummy (tanpa data asli)</li>
           </ul>
         </div>
-        <form class="og-login__form" id="loginForm">
+        <form class="og-login__form" id="loginForm" autocomplete="off">
           <div>
             <p class="og-eyebrow">Pratinjau Autentikasi</p>
             <h2 class="og-mt-2">Masuk Sesi Demo</h2>
           </div>
-          <div class="og-field">
-            <label class="og-label" for="loginUser">Nama Pengguna / Surel</label>
-            <input class="og-input" id="loginUser" type="text" value="Budi Santoso" required>
+
+          <div class="og-tabs__list" role="tablist" aria-label="Metode masuk demo">
+            <button type="button" class="og-tab" role="tab" id="tabLoginPin" aria-selected="true" aria-controls="panelLoginPin" tabindex="0">Login Cepat PIN</button>
+            <button type="button" class="og-tab" role="tab" id="tabLoginEmail" aria-selected="false" aria-controls="panelLoginEmail" tabindex="-1">Email &amp; Sandi</button>
           </div>
-          <div class="og-field">
-            <label class="og-label" for="loginPass">Kata Sandi Contoh</label>
-            <input class="og-input" id="loginPass" type="password" value="origami-demo" required>
+
+          <div id="panelLoginPin" role="tabpanel" aria-labelledby="tabLoginPin" class="og-stack">
+            <div class="og-field">
+              <label class="og-label" for="loginPin">Kode PIN Operator (6 Digit Demo)</label>
+              <div class="og-pin-wrap">
+                <input class="og-input og-secret-input" id="loginPin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" data-secret-field data-lpignore="true" data-1p-ignore="true" value="123456">
+                <button type="button" class="og-btn og-btn--xs og-btn--ghost og-pin-toggle" data-toggle-secret="loginPin" aria-pressed="false">Tampilkan</button>
+              </div>
+              <span class="og-hint">Gunakan PIN contoh <code>123456</code> untuk masuk langsung ke Dasbor.</span>
+            </div>
           </div>
+
+          <div id="panelLoginEmail" role="tabpanel" aria-labelledby="tabLoginEmail" class="og-stack" hidden>
+            <div class="og-field">
+              <label class="og-label" for="loginUser">Nama Pengguna / Surel Demo</label>
+              <input class="og-input" id="loginUser" type="text" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value="Budi Santoso">
+            </div>
+            <div class="og-field">
+              <label class="og-label" for="loginPass">Kata Sandi Demo</label>
+              <div class="og-pin-wrap">
+                <input class="og-input og-secret-input" id="loginPass" type="text" autocomplete="off" spellcheck="false" data-secret-field data-lpignore="true" data-1p-ignore="true" value="origami-demo">
+                <button type="button" class="og-btn og-btn--xs og-btn--ghost og-pin-toggle" data-toggle-secret="loginPass" aria-pressed="false">Tampilkan</button>
+              </div>
+            </div>
+          </div>
+
           <label class="og-check"><input type="checkbox" checked> <span>Ingat preferensi tampilan di perangkat ini</span></label>
           <button type="submit" class="og-btn og-btn--primary og-btn--block">
             <svg class="og-icon" aria-hidden="true"><use href="#i-login"/></svg> Masuk ke Dasbor
@@ -1622,7 +1864,7 @@ function include(nama) {
     <div class="og-palette__search">
       <svg class="og-icon" aria-hidden="true"><use href="#i-search"/></svg>
       <label class="og-sr-only" for="paletteInput">Cari halaman atau perintah</label>
-      <input class="og-palette__input" id="paletteInput" type="search" placeholder="Ketik halaman, tema, atau layout...">
+      <input class="og-palette__input" id="paletteInput" type="search" placeholder="Ketik halaman, tema, atau layout..." autofocus>
       <button type="button" class="og-btn og-btn--xs og-btn--ghost" data-close-dialog>Esc</button>
     </div>
     <div class="og-palette__list" id="paletteList">
@@ -1634,35 +1876,43 @@ function include(nama) {
       <button type="button" class="og-palette__item" data-route="katalog" data-close-dialog><span>06 / Katalog UI Kit</span><span class="og-kbd">Halaman</span></button>
       <button type="button" class="og-palette__item" data-route="dokumentasi" data-close-dialog><span>07 / Dokumentasi</span><span class="og-kbd">Halaman</span></button>
       <button type="button" class="og-palette__item" data-route="login" data-close-dialog><span>Pratinjau Login</span><span class="og-kbd">Halaman</span></button>
-      <button type="button" class="og-palette__item" data-set-layout="chassis" data-close-dialog><span>Layout: Sasis (chassis)</span><span class="og-kbd">Layout</span></button>
-      <button type="button" class="og-palette__item" data-set-layout="full" data-close-dialog><span>Layout: Layar Penuh (full)</span><span class="og-kbd">Layout</span></button>
+      <button type="button" class="og-palette__item" data-set-layout="chassis" data-close-dialog data-embed-hide><span>Layout: Sasis (chassis)</span><span class="og-kbd">Layout</span></button>
+      <button type="button" class="og-palette__item" data-set-layout="full" data-close-dialog data-embed-hide><span>Layout: Layar Penuh (full)</span><span class="og-kbd">Layout</span></button>
       <button type="button" class="og-palette__item" data-set-theme="momiji" data-close-dialog><span>Tema: Momiji (Bawaan)</span><span class="og-kbd">Tema</span></button>
       <button type="button" class="og-palette__item" data-set-theme="nila" data-close-dialog><span>Tema: Nila</span><span class="og-kbd">Tema</span></button>
       <button type="button" class="og-palette__item" data-set-theme="sakura" data-close-dialog><span>Tema: Sakura</span><span class="og-kbd">Tema</span></button>
       <button type="button" class="og-palette__item" data-set-theme="sumi" data-close-dialog><span>Tema: Sumi (Mode Gelap)</span><span class="og-kbd">Tema</span></button>
       <button type="button" class="og-palette__item" data-set-theme="washi" data-close-dialog><span>Tema: Washi (Nuansa Hangat)</span><span class="og-kbd">Tema</span></button>
-      <button type="button" class="og-palette__item" data-set-nav-style="ribbon" data-close-dialog><span>Gaya Menu: Pita Runcing</span><span class="og-kbd">Menu</span></button>
-      <button type="button" class="og-palette__item" data-set-nav-style="wrap" data-close-dialog><span>Gaya Menu: Pita Bungkus</span><span class="og-kbd">Menu</span></button>
+      <button type="button" class="og-palette__item" data-set-nav-style="ribbon" data-close-dialog><span>Gaya Menu: Nomor</span><span class="og-kbd">Menu</span></button>
+      <button type="button" class="og-palette__item" data-set-nav-style="wrap" data-close-dialog><span>Gaya Menu: Ikon</span><span class="og-kbd">Menu</span></button>
       <button type="button" class="og-palette__item" data-set-density="comfortable" data-close-dialog><span>Kerapatan: Nyaman</span><span class="og-kbd">Tampilan</span></button>
       <button type="button" class="og-palette__item" data-set-density="compact" data-close-dialog><span>Kerapatan: Ringkas</span><span class="og-kbd">Tampilan</span></button>
-      <p class="og-hint og-center" id="paletteEmpty" hidden style="padding:14px">Perintah atau halaman tidak ditemukan.</p>
+      <p class="og-hint og-center og-palette__empty" id="paletteEmpty" hidden>Perintah atau halaman tidak ditemukan.</p>
     </div>
   </dialog>
 
   <dialog class="og-dialog" id="dlgAsisten" aria-labelledby="t-asisten">
     <header class="og-dialog__head">
       <h2 class="og-dialog__title" id="t-asisten">Tanya Asisten Origami</h2>
-      <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup asisten"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div class="og-row">
+        <button type="button" class="og-btn og-btn--xs og-btn--ghost" id="btnChatReset">Reset</button>
+        <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup asisten"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
     </header>
     <div class="og-dialog__body og-stack">
       <div class="og-chat-log" id="chatLog">
-        <div class="og-chat-msg">Halo Budi! Tanyakan soal tema, layout sasis/penuh, atau cara pasang di Google Apps Script.</div>
+        <div class="og-chat-msg" data-welcome-chat>Halo Budi! Tanyakan soal tema, layout sasis/penuh, atau cara pasang di Google Apps Script.</div>
       </div>
       <form class="og-row og-row--nowrap" id="chatForm">
         <label class="og-sr-only" for="chatInput">Ketik pertanyaan ke asisten</label>
         <input class="og-input og-grow" id="chatInput" type="text" placeholder="Ketik pertanyaan contoh...">
         <button type="submit" class="og-btn og-btn--primary" aria-label="Kirim pesan"><svg class="og-icon" aria-hidden="true"><use href="#i-send"/></svg></button>
       </form>
+    </div>
+    <div class="og-chat-chips" style="padding-bottom:12px">
+      <button type="button" class="og-chat-chip" data-chat-prompt="Apa saja 5 tema warna Origami?">5 Tema Warna</button>
+      <button type="button" class="og-chat-chip" data-chat-prompt="Bagaimana cara embed di Google Sites?">Mode Embed GAS</button>
+      <button type="button" class="og-chat-chip" data-chat-prompt="Bagaimana cara mencetak Laporan A4?">Cetak Laporan A4</button>
     </div>
   </dialog>
 
@@ -1688,7 +1938,7 @@ function include(nama) {
         <dt><span class="og-kbd">Ctrl</span>+<span class="og-kbd">K</span></dt><dd>Command Palette</dd>
         <dt><span class="og-kbd">?</span></dt><dd>Buka dialog pintasan ini</dd>
         <dt><span class="og-kbd">Esc</span></dt><dd>Tutup dialog / popover</dd>
-        <dt><span class="og-kbd">←</span> / <span class="og-kbd">→</span></dt><dd>Pindah tab</dd>
+        <dt><span class="og-kbd">←</span> / <span class="og-kbd">→</span></dt><dd>Pindah tab atau titik grafik</dd>
       </dl>
     </div>
     <footer class="og-dialog__foot"><button type="button" class="og-btn og-btn--sm og-btn--primary" data-close-dialog>Mengerti</button></footer>
@@ -1696,17 +1946,59 @@ function include(nama) {
 
   <dialog class="og-dialog" id="dlgStandar" aria-labelledby="t-standar">
     <header class="og-dialog__head">
-      <h2 class="og-dialog__title" id="t-standar">Tambah Jadwal / Catatan Baru</h2>
+      <h2 class="og-dialog__title" id="t-standar">Tambah Jadwal / Agenda Baru</h2>
       <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup dialog"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </header>
-    <div class="og-dialog__body og-stack">
-      <div class="og-field"><label class="og-label" for="mdlJudul">Judul Kegiatan</label><input class="og-input" id="mdlJudul" type="text" placeholder="Mis. Rapat Koordinasi Unit A"></div>
-      <div class="og-field"><label class="og-label" for="mdlTgl">Tanggal</label><input class="og-input" id="mdlTgl" type="date" value="2026-12-15"></div>
-    </div>
-    <footer class="og-dialog__foot">
-      <button type="button" class="og-btn og-btn--sm" data-close-dialog>Batal</button>
-      <button type="button" class="og-btn og-btn--sm og-btn--primary" data-close-dialog data-toast="Jadwal baru berhasil ditambahkan (contoh)." data-toast-type="success">Simpan</button>
-    </footer>
+    <form id="formTambahAgenda">
+      <div class="og-dialog__body og-stack">
+        <div class="og-field"><label class="og-label" for="mdlJudul">Judul Kegiatan</label><input class="og-input" id="mdlJudul" type="text" required placeholder="Mis. Rapat Koordinasi Unit A"></div>
+        <div class="og-form-grid">
+          <div class="og-field"><label class="og-label" for="mdlTgl">Tanggal</label><input class="og-input" id="mdlTgl" type="date" value="2026-12-15" required></div>
+          <div class="og-field"><label class="og-label" for="mdlJam">Waktu</label><input class="og-input" id="mdlJam" type="text" value="09:30–11:00" placeholder="09:30–11:00"></div>
+          <div class="og-field">
+            <label class="og-label" for="mdlKat">Kategori</label>
+            <select class="og-select" id="mdlKat">
+              <option value="primary">Koordinasi</option>
+              <option value="accent">Tenggat</option>
+              <option value="violet">Audit / TI</option>
+            </select>
+          </div>
+          <div class="og-field">
+            <label class="og-label" for="mdlUnit">Unit</label>
+            <select class="og-select" id="mdlUnit">
+              <option value="Operasional">Operasional</option>
+              <option value="Keuangan">Keuangan</option>
+              <option value="Layanan">Layanan</option>
+              <option value="Perencanaan">Perencanaan</option>
+              <option value="TI">TI</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <footer class="og-dialog__foot">
+        <button type="button" class="og-btn og-btn--sm" data-close-dialog>Batal</button>
+        <button type="submit" class="og-btn og-btn--sm og-btn--primary">Simpan Agenda</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="og-dialog og-dialog--sm" id="dlgEditProfil" aria-labelledby="t-edit-profil">
+    <header class="og-dialog__head">
+      <h2 class="og-dialog__title" id="t-edit-profil">Sunting Profil Pengguna</h2>
+      <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup dialog"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <form id="formEditProfil">
+      <div class="og-dialog__body og-stack">
+        <div class="og-field"><label class="og-label" for="prfNama">Nama Tampilan</label><input class="og-input" id="prfNama" type="text" required value="Budi Santoso"></div>
+        <div class="og-field"><label class="og-label" for="prfJabatan">Peran / Jabatan</label><input class="og-input" id="prfJabatan" type="text" required value="Koordinator Ruang Kerja"></div>
+        <div class="og-field"><label class="og-label" for="prfUnit">Unit Kerja</label><input class="og-input" id="prfUnit" type="text" required value="Unit Operasional"></div>
+        <div class="og-field"><label class="og-label" for="prfEmail">Surel</label><input class="og-input" id="prfEmail" type="email" required value="budi.santoso@contoh.id"></div>
+      </div>
+      <footer class="og-dialog__foot">
+        <button type="button" class="og-btn og-btn--sm" data-close-dialog>Batal</button>
+        <button type="submit" class="og-btn og-btn--sm og-btn--primary">Simpan Profil</button>
+      </footer>
+    </form>
   </dialog>
 
   <dialog class="og-dialog og-dialog--sm" id="dlgHapus" aria-labelledby="t-hapus">
@@ -1727,16 +2019,19 @@ function include(nama) {
       <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup drawer"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </header>
     <div class="og-dialog__body og-stack">
-      <p class="og-eyebrow">Kode OG-2601</p>
-      <h3>Verifikasi Laporan Keuangan Bulanan</h3>
+      <p class="og-eyebrow" id="drwKode">Kode OG-2601</p>
+      <h3 id="drwAktivitas">Verifikasi Laporan Keuangan Bulanan</h3>
       <dl class="og-dl">
-        <dt>Penanggung jawab</dt><dd>Sari Wulandari</dd>
-        <dt>Unit</dt><dd>Keuangan</dd>
-        <dt>Status</dt><dd><span class="og-badge og-badge--approved">Disetujui</span></dd>
+        <dt>Penanggung jawab</dt><dd id="drwPic">Sari Wulandari</dd>
+        <dt>Unit</dt><dd id="drwUnit">Keuangan</dd>
+        <dt>Status</dt><dd id="drwStatus"><span class="og-badge og-badge--approved">Disetujui</span></dd>
         <dt>Diperbarui</dt><dd>11 Des 2026 · 09:42</dd>
       </dl>
     </div>
-    <footer class="og-dialog__foot"><button type="button" class="og-btn og-btn--sm og-btn--primary" data-close-dialog>Tutup</button></footer>
+    <footer class="og-dialog__foot">
+      <button type="button" class="og-btn og-btn--sm og-btn--success" id="btnDrwSetujui"><svg class="og-icon" aria-hidden="true"><use href="#i-check"/></svg> Setujui Berkas</button>
+      <button type="button" class="og-btn og-btn--sm og-btn--primary" data-close-dialog>Tutup</button>
+    </footer>
   </dialog>
 
   <dialog class="og-dialog og-dialog--drawer" id="dlgNotif" aria-labelledby="t-notif">
@@ -1744,7 +2039,7 @@ function include(nama) {
       <h2 class="og-dialog__title" id="t-notif">Notifikasi Tim</h2>
       <button type="button" class="og-btn og-btn--xs og-btn--icon" data-close-dialog aria-label="Tutup notifikasi"><svg class="og-icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </header>
-    <div class="og-dialog__body" style="padding:0">
+    <div class="og-dialog__body og-dialog__body--flush">
       <div class="og-notif-item is-unread"><span class="og-avatar og-avatar--sm">SW</span><div><b>Sari Wulandari</b> menyelesaikan verifikasi laporan keuangan.<p class="og-hint">12 menit lalu</p></div></div>
       <div class="og-notif-item is-unread"><span class="og-avatar og-avatar--sm og-avatar--accent">DP</span><div><b>Dimas Pratama</b> memperbarui skema arsip unit TI.<p class="og-hint">48 menit lalu</p></div></div>
       <div class="og-notif-item"><span class="og-avatar og-avatar--sm og-avatar--violet">NK</span><div><b>Nadia Kusuma</b> mengajukan penyesuaian jadwal.<p class="og-hint">2 jam lalu</p></div></div>
